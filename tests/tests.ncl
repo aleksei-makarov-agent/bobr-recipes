@@ -165,21 +165,25 @@ fun pkgs =>
   }
   in
 
-  # Per-rootfs approved failures: substring patterns of failure lines that the
-  # check reports as INFO instead of failing on. These are irreducible blind
-  # spots of a static per-ELF scan -- private-prefix libraries resolved only via
-  # the loading binary's RUNPATH or a build-time LD_LIBRARY_PATH, which the scan
-  # cannot see. Each entry is (specific rootfs -> specific problem); ANY other
-  # failure on the same rootfs still fails. Keyed by the rootfs node name (so a
-  # version bump forces a re-review, which is intended).
+  # AGENTS: Both bootstrap trees use the external buildpack-deps image;
+  # glibc-bootstrap adds gawk and bison. Recheck these exceptions on image
+  # updates: rootfs-check.sh matches literal substrings, not whole lines.
+  let buildpack_deps_suppress = [
+    # Subversion's optional desktop auth plugins need KDE/Qt/libsecret
+    # only for interactive authentication, never during the build.
+    "libsvn_auth_kwallet",
+    "libsvn_auth_gnome_keyring",
+    # Trixie's libopenjp2-7-dev ships these links without the JPIP library
+    # or the old CMake directory (the config lives under cmake/openjpeg-2.5).
+    "broken symlink /usr/lib/x86_64-linux-gnu/libopenjpip.so -> libopenjpip.so.7",
+    "broken symlink /usr/lib/x86_64-linux-gnu/openjpeg-2.1 -> openjpeg-2.5",
+    # liblzma-dev points to THANKS, but liblzma5 ships THANKS.gz.
+    "broken symlink /usr/share/doc/liblzma-dev/THANKS -> ../liblzma5/THANKS",
+  ]
+  in
   let suppress_by_rootfs = {
-    # buildpack-deps (external Debian OCI image) ships Subversion's optional
-    # kwallet/gnome-keyring auth plugins, which dlopen KDE/Qt/libsecret only for
-    # interactive auth -- never in a build. Those libs aren't in the image, so
-    # the plugins have dangling NEEDED, but they are never loaded. Not our
-    # recipe. glibc-bootstrap is the same buildpack image plus gawk/bison.
-    "oci-buildpack-deps-rootfs" = ["libsvn_auth_kwallet", "libsvn_auth_gnome_keyring"],
-    "glibc-bootstrap-rootfs" = ["libsvn_auth_kwallet", "libsvn_auth_gnome_keyring"],
+    "oci-buildpack-deps-rootfs" = buildpack_deps_suppress,
+    "glibc-bootstrap-rootfs" = buildpack_deps_suppress,
   }
   in
 
