@@ -29,10 +29,10 @@ fun pkgs =>
   in
 
   let glibc_src = {
-    version | default = "2.42",
+    version | default = "2.44",
     name = "glibc-src-%{version}",
     tag = "Source",
-    object_hash | default = "d1775e32e4628e64ef930f435b67bb63af7599acb6be2b335b9f19f16509f17f",
+    object_hash | default = "37f600f2bef3c5e8300147059568b2a2e40a7ad6ccc65ce942556d49429cc667",
     origin = {
       tag = "Http",
       url = [
