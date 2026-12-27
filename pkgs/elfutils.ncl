@@ -2,10 +2,10 @@ let recipe = import "../recipe-lib.ncl" in
 
 fun pkgs =>
   let elfutils_src = {
-    version | default = "0.193",
+    version | default = "0.197",
     name = "elfutils-src-%{version}",
     tag = "Source",
-    object_hash | default = "7857f44b624f4d8d421df851aaae7b1402cfe6bcdd2d8049f15fc07d3dde7635",
+    object_hash | default = "1fdf525f22dcf796d99a99ba3ea00a1f7b1ae5421bc62e8443a708920b99b904",
     origin = {
       tag = "Http",
       url = "https://sourceware.org/ftp/elfutils/%{version}/elfutils-%{version}.tar.bz2",
