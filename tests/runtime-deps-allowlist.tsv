@@ -7,17 +7,17 @@
 # exception to be reviewed. The same entry can approve either an unobserved or
 # a content-redundant edge when its non-static direct use is documented.
 autoconf-2.73	grep-3.12	autom4te probes the external M4 executable through grep
-autoconf-2.73	m4-1.4.20	autom4te and autoupdate execute GNU M4
+autoconf-2.73	m4-1.4.21	autom4te and autoupdate execute GNU M4
 accountsservice-23.13.9	dbus-1.16.2	AccountsService provides a service on the system D-Bus
 automake-1.18.1	autoconf-2.73	aclocal executes autom4te and automake executes autoconf
 bindgen-0.72.1	llvm-bin-22.1.8	bindgen loads libclang dynamically through clang-sys
-bison-3.8.2	m4-1.4.20	bison executes GNU M4 to expand its parser skeletons
+bison-3.8.2	m4-1.4.21	bison executes GNU M4 to expand its parser skeletons
 blueprint-compiler-v0.22.2	glib-2.88.2	blueprintcompiler imports the GLib GI namespace
 blueprint-compiler-v0.22.2	gobject-introspection-1.86.0	blueprintcompiler loads the GIRepository typelib
 blueprint-compiler-v0.22.2	pygobject-3.56.3	blueprintcompiler imports the gi Python module
 dconf-0.40.0	dbus-1.16.2	dconf-service is activated and contacted through D-Bus
 dejagnu-1.6.3	expect-5.45.4	runtest executes Expect to interpret the test suite
-flex-2.6.4	m4-1.4.20	flex executes GNU M4 to expand its scanner skeleton
+flex-2.6.4	m4-1.4.21	flex executes GNU M4 to expand its scanner skeleton
 gdk-pixbuf-2.44.7	shared-mime-info-2.5.1	GIO MIME sniffing reads the shared MIME database
 gdm-50.1	dconf-0.40.0	GDM uses dconf as its GSettings backend and session launcher
 glmark2-2023.01	libglvnd-1.7.0	glmark2 loads the GLVND EGL and OpenGL dispatch libraries
@@ -47,7 +47,7 @@ libgweather-4.6.0	gweather-locations-2026.2	libgweather reads the compiled locat
 libnma-1.10.6	iso-codes-4.20.1	libnma reads ISO 3166 country data and translations
 libtool-2.5.4	autoconf-2.73	libtool and libtoolize execute autoconf
 libtool-2.5.4	grep-3.12	libtool and libtoolize execute grep
-libtool-2.5.4	m4-1.4.20	libtoolize executes GNU M4
+libtool-2.5.4	m4-1.4.21	libtoolize executes GNU M4
 libtool-2.5.4	sed-4.9	libtool and libtoolize execute sed
 libxkbcommon-1.13.2	xcompose-data-1.8.13	libxkbcommon reads X11 locale and Compose data
 libxkbcommon-1.13.2	xkeyboard-config-2.44	libxkbcommon reads the XKB rules and symbols database
