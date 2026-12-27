@@ -3,10 +3,10 @@ let recipe = import "../recipe-lib.ncl" in
 fun pkgs =>
   # Configure version and hash through pkgs.attr_src.
   let attr_src = {
-    version | default = "2.5.2",
+    version | default = "2.6.0",
     name = "attr-src-%{version}",
     tag = "Source",
-    object_hash | default = "f2e97b0ab7ce293681ab701915766190d607a1dba7fae8a718138150b700a70b",
+    object_hash | default = "6c8a2148a7b85043b68492bce43316b0e2e214fc4e628c7ede078e76e216330b",
     origin = {
       tag = "Http",
       url = [
