@@ -1,9 +1,9 @@
 fun pkgs =>
   let shadow_src = {
-    version | default = "4.19.4",
+    version | default = "4.21.1",
     name = "shadow-src-%{version}",
     tag = "Source",
-    object_hash | default = "ce57a313e315a0a7cb04a8f50cc20753e994e487bbe9b78a2a824ca75cb486c0",
+    object_hash | default = "152995040083fff50aab77be76e674efe1dab32958e03deb37f8cbd06efb0e5a",
     origin = {
       tag = "Http",
       url = "https://github.com/shadow-maint/shadow/releases/download/%{version}/shadow-%{version}.tar.xz",
