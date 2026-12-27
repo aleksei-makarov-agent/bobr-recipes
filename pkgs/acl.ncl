@@ -3,10 +3,10 @@ let recipe = import "../recipe-lib.ncl" in
 fun pkgs =>
   # Configure version and hash through pkgs.acl_src.
   let acl_src = {
-    version | default = "2.3.2",
+    version | default = "2.4.0",
     name = "acl-src-%{version}",
     tag = "Source",
-    object_hash | default = "97203a72cae99ab89a067fe2210c1cbf052bc492b479eca7d226d9830883b0bd",
+    object_hash | default = "e661131456d2708a01c614a0f400e11d7d1bfaeb6f3e74b75bb980b72f0161a3",
     origin = {
       tag = "Http",
       url = [
@@ -26,7 +26,6 @@ fun pkgs =>
       ],
       runtime = [
         pkgs.c_runtime,
-        pkgs.attr_libs,
       ],
     },
     config = {
@@ -48,7 +47,6 @@ fun pkgs =>
         build = [],
         runtime = [
           pkgs.c_runtime,
-          pkgs.attr_libs,
         ],
       },
     }
