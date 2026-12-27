@@ -1,10 +1,10 @@
 fun pkgs =>
   # Configure version and hash through pkgs.gettext_src.
   let gettext_src = {
-    version | default = "0.26",
+    version | default = "1.0",
     name = "gettext-src-%{version}",
     tag = "Source",
-    object_hash | default = "d1fb86e260cfe7da6031f94d2e44c0da55903dbae0a2fa0fae78c91ae1b56f00",
+    object_hash | default = "71132a3fb71e68245b8f2ac4e9e97137d3e5c02f415636eb508ae607bc01add7",
     origin = {
       tag = "Http",
       url = [
