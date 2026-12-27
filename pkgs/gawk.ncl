@@ -2,10 +2,10 @@ let recipe = import "../recipe-lib.ncl" in
 
 fun pkgs =>
   let gawk_src = {
-    version | default = "5.3.2",
+    version | default = "5.4.2",
     name = "gawk-src-%{version}",
     tag = "Source",
-    object_hash | default = "f8c3486509de705192138b00ef2c00bbbdd0e84c30d5c07d23fc73a9dc4cc9cc",
+    object_hash | default = "b95e4909533b5f988c6b5e5539b3b3ddf76e7d7df02ca2e5b5b7d6f62db78e6a",
     origin = {
       tag = "Http",
       url = [
