@@ -2,10 +2,10 @@ let recipe = import "../recipe-lib.ncl" in
 
 fun pkgs =>
   let coreutils_src = {
-    version | default = "9.7",
+    version | default = "9.13",
     name = "coreutils-src-%{version}",
     tag = "Source",
-    object_hash | default = "e8bb26ad0293f9b5a1fc43fb42ba970e312c66ce92c1b0b16713d7500db251bf",
+    object_hash | default = "10eecd69e248a3c78c8103acbedb28eaa40e8d411f0f2bc779ba1c016daa78f9",
     origin = {
       tag = "Http",
       url = [
