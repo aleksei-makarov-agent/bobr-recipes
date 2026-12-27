@@ -54,7 +54,7 @@ libxkbcommon-1.13.2	xkeyboard-config-2.44	libxkbcommon reads the XKB rules and s
 llvm-bin-22.1.8	libxml2-2.15.3	LLVM static link metadata exposes LibXml2 for LLVMWindowsManifest
 llvm-bin-22.1.8	zstd-1.6.0	LLVMConfig resolves the zstd package for static consumers
 llvm-bin-22.1.8	zstd-static-1.6.0	LLVM static link metadata requires libzstd.a
-man-db-2.13.1	groff-1.25.0	man executes groff or nroff to format manual pages
+man-db-2.13.3	groff-1.25.0	man executes groff or nroff to format manual pages
 mesa-26.1.4	libglvnd-1.7.0	Mesa installs a GLVND vendor library and its registration metadata
 mesa-26.1.4	vulkan-loader-1.4.350.0	Mesa Zink dlopens libvulkan.so.1
 mesa-demos-9.0.0	mesa-26.1.4	Mesa demos need Mesa as their EGL and OpenGL vendor implementation

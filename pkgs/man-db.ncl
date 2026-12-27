@@ -1,10 +1,10 @@
 fun pkgs =>
   # Configure version and hash through pkgs.man_db_src.
   let man_db_src = {
-    version | default = "2.13.1",
+    version | default = "2.13.3",
     name = "man-db-src-%{version}",
     tag = "Source",
-    object_hash | default = "8afebb6f7eb6bb8542929458841f5c7e6f240e30c86358c1fbcefbea076c87d9",
+    object_hash | default = "7c10ac705433c740af91264fc29eee471090ead63a408541ab9736284a8c9deb",
     origin = {
       tag = "Http",
       url = [
