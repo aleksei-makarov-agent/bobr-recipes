@@ -3,10 +3,10 @@
 # Configure version and hash through `pkgs.pcre2_src`.
 fun pkgs =>
   let pcre2_src = {
-    version | default = "10.45",
+    version | default = "10.50",
     name = "pcre2-src-%{version}",
     tag = "Source",
-    object_hash | default = "21547f3516120c75597e5b30a992e27a592a31950b5140e7b8bfde3f192033c4",
+    object_hash | default = "7fab184d17d8f24f52deb4eb3782af7484541913cbc75295c5d292b1cf9e1a1d",
     origin = {
       tag = "Http",
       url = "https://github.com/PCRE2Project/pcre2/releases/download/pcre2-%{version}/pcre2-%{version}.tar.bz2",
