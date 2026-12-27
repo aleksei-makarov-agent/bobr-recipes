@@ -45,10 +45,10 @@ libepoxy-1.5.10	mesa-guest-26.1.4	libepoxy dlopens Mesa-provided EGL, OpenGL, an
 libepoxy-host-1.5.10	libglvnd-1.7.0	libepoxy dlopens GLVND EGL, OpenGL, and GLES libraries
 libgweather-4.6.0	gweather-locations-2026.2	libgweather reads the compiled locations database
 libnma-1.10.6	iso-codes-4.20.1	libnma reads ISO 3166 country data and translations
-libtool-2.5.4	autoconf-2.73	libtool and libtoolize execute autoconf
-libtool-2.5.4	grep-3.12	libtool and libtoolize execute grep
-libtool-2.5.4	m4-1.4.21	libtoolize executes GNU M4
-libtool-2.5.4	sed-4.10	libtool and libtoolize execute sed
+libtool-2.6.2	autoconf-2.73	libtool and libtoolize execute autoconf
+libtool-2.6.2	grep-3.12	libtool and libtoolize execute grep
+libtool-2.6.2	m4-1.4.21	libtoolize executes GNU M4
+libtool-2.6.2	sed-4.10	libtool and libtoolize execute sed
 libxkbcommon-1.13.2	xcompose-data-1.8.13	libxkbcommon reads X11 locale and Compose data
 libxkbcommon-1.13.2	xkeyboard-config-2.44	libxkbcommon reads the XKB rules and symbols database
 llvm-bin-22.1.8	libxml2-2.15.3	LLVM static link metadata exposes LibXml2 for LLVMWindowsManifest

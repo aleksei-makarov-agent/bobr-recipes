@@ -1,9 +1,9 @@
 fun pkgs =>
   let libtool_src = {
-    version | default = "2.5.4",
+    version | default = "2.6.2",
     name = "libtool-src-%{version}",
     tag = "Source",
-    object_hash | default = "f81f5860666b0bc7d84baddefa60d1cb9fa6fceb2398cc3baca6afaa60266675",
+    object_hash | default = "2ef1067c16c97db930fd740cc9bc3d3ba9a583804ae5ac42cc3e8719e49e191e",
     origin = {
       tag = "Http",
       url = [
