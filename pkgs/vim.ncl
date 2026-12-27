@@ -5,10 +5,10 @@ in
 
 fun pkgs =>
   let vim_src = {
-    version | default = "9.2.0680",
+    version | default = "9.2.1600",
     name = "vim-src-%{version}",
     tag = "Source",
-    object_hash | default = "9f306d8a25fc688ad2b814c1c420833ed20ff86deca907a81db0af08dde51a6f",
+    object_hash | default = "3a3c61eb631256b2eb20f19a4f5e5b2cf1b835a992e73ca48730908c56d5b7d0",
     origin = {
       tag = "Http",
       url = "https://github.com/vim/vim/archive/v%{version}/vim-%{version}.tar.gz",
