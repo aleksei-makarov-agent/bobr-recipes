@@ -7,10 +7,10 @@ fun pkgs =>
   let series = recipe.version_prefix 2 in
 
   let krb5_src = {
-    version | default = "1.22.2",
+    version | default = "1.22.5",
     name = "krb5-src-%{version}",
     tag = "Source",
-    object_hash | default = "3243ffbc8ea4d4ac22ddc7dd2a1dc54c57874c40648b60ff97009763554eaf13",
+    object_hash | default = "b46a99a5e56ea8f027e9315dd0a149f37b72257d56c61d415d6293d43674f43d",
     origin = {
       tag = "Http",
       url = "https://kerberos.org/dist/krb5/%{series version}/krb5-%{version}.tar.gz",
