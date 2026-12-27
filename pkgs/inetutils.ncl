@@ -1,14 +1,14 @@
 fun pkgs =>
   let inetutils_src = {
-    version | default = "2.6",
+    version | default = "2.8",
     name = "inetutils-src-%{version}",
     tag = "Source",
-    object_hash | default = "68bedbfeaf73f7d86be2a7d99bcfbd4093d829f52770893919ae174c0b2357ca",
+    object_hash | default = "57b3cf4f77555992881e5ba2a09a63b05aa2c56342a60ed4305b5f45938390b5",
     origin = {
       tag = "Http",
       url = [
-        "https://ftp.gnu.org/gnu/inetutils/inetutils-%{version}.tar.xz",
-        "https://mirrors.kernel.org/gnu/inetutils/inetutils-%{version}.tar.xz",
+        "https://ftp.gnu.org/gnu/inetutils/inetutils-%{version}.tar.gz",
+        "https://mirrors.kernel.org/gnu/inetutils/inetutils-%{version}.tar.gz",
       ],
     },
   }
