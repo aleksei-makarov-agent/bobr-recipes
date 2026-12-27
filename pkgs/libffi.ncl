@@ -1,9 +1,9 @@
 fun pkgs =>
   let libffi_src = {
-    version | default = "3.6.0",
+    version | default = "3.8.3",
     name = "libffi-src-%{version}",
     tag = "Source",
-    object_hash | default = "31ff1fe32deaebfbb388727f32677bb254bf2a41382c51464c0b1837c9ee9828",
+    object_hash | default = "ec4eced49619165c5a18a66b00a0a501250e74eb1b0e7b6547c8beabf95a98e2",
     origin = {
       tag = "Http",
       url = "https://github.com/libffi/libffi/releases/download/v%{version}/libffi-%{version}.tar.gz",
