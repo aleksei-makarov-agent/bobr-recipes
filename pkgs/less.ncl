@@ -1,9 +1,9 @@
 fun pkgs =>
   let less_src = {
-    version | default = "679",
+    version | default = "710",
     name = "less-src-%{version}",
     tag = "Source",
-    object_hash | default = "9b68820c34fa8a0af6b0e01b74f0298bcdd40a0489c61649b47058908a153d78",
+    object_hash | default = "d1008fb78dcae1323ddab664bcb352a61f022b1b131bd8018548e021d975ec7a",
     origin = {
       tag = "Http",
       url = "https://www.greenwoodsoftware.com/less/less-%{version}.tar.gz",
