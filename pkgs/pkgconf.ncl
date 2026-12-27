@@ -3,10 +3,10 @@ let recipe = import "../recipe-lib.ncl" in
 fun pkgs =>
   # Configure version and hash through pkgs.pkgconf_src.
   let pkgconf_src = {
-    version | default = "2.5.1",
+    version | default = "3.0.11",
     name = "pkgconf-src-%{version}",
     tag = "Source",
-    object_hash | default = "cd05c9589b9f86ecf044c10a2269822bc9eb001eced2582cfffd658b0a50c243",
+    object_hash | default = "d0cd841bc8e55b9da888106c00dc256d05b7d1d8e5a46f4be4eb4c5125bd2dc4",
     origin = {
       tag = "Http",
       url = "https://distfiles.ariadne.space/pkgconf/pkgconf-%{version}.tar.xz",
