@@ -2,10 +2,10 @@ let recipe = import "../recipe-lib.ncl" in
 
 fun pkgs =>
   let kmod_src = {
-    version | default = "34.2",
+    version | default = "34.4",
     name = "kmod-src-%{version}",
     tag = "Source",
-    object_hash | default = "5a5d5073070cc7e0c7a7a3c6ec2a0e1780850c8b47b3e3892226b93ffcb9cb54",
+    object_hash | default = "4c7942dda4793d08f975270322db582c9701438afd4d76ed9e6e7cf4094cb967",
     origin = {
       tag = "Http",
       url = "https://www.kernel.org/pub/linux/utils/kernel/kmod/kmod-%{version}.tar.xz",
