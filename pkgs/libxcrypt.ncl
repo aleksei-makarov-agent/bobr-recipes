@@ -34,6 +34,15 @@ fun pkgs =>
     },
     inputs = {
       source = pkgs.libxcrypt_src,
+      patch_strchr = {
+        name = "libxcrypt-4.5.2-strchr-patch",
+        tag = "Source",
+        object_hash = import "libxcrypt/libxcrypt-4.5.2-strchr.patch.fsobj-hash" as 'Text,
+        origin = {
+          tag = "RecipePath",
+          path = "pkgs/libxcrypt/libxcrypt-4.5.2-strchr.patch",
+        },
+      },
     },
   }
   in
