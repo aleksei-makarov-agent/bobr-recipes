@@ -1,10 +1,10 @@
 fun pkgs =>
   # Configure version and hash through pkgs.procps_ng_src.
   let procps_ng_src = {
-    version | default = "4.0.5",
+    version | default = "4.0.8",
     name = "procps-ng-src-%{version}",
     tag = "Source",
-    object_hash | default = "c2e6d193cc78f84cd6ddb72aaf6d5c6a9162f0470e5992092057f5ff518562fa",
+    object_hash | default = "a809a371a568a35d7d827ab585061e0cea344b2967c3af864cfd3d3ba3c2d0b3",
     origin = {
       tag = "Http",
       url = [
