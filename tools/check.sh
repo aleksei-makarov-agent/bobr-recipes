@@ -9,7 +9,8 @@ usage() {
 Usage: tools/check.sh
 
 Check formatting, shell scripts, request configuration, recipe
-contracts, synthetic source preparation, and store-comparison behavior.
+contracts, lowering, runtime closures, synthetic source preparation,
+and store-comparison behavior.
 EOF
 }
 
@@ -62,6 +63,12 @@ tools/test/test-bobr-repo-script.sh
 
 step "recipe contracts"
 tools/test/test-recipe-contract.sh
+
+step "recipe lowering and runtime wiring"
+tools/test/test-recipe-lib.sh
+
+step "runtime closure analyzer, audit and gate"
+tools/test/test-runtime-closure.sh
 
 step "recipe overlays"
 tools/test/test-recipe-overlays.sh
