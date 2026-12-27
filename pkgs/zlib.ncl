@@ -2,10 +2,10 @@ let recipe = import "../recipe-lib.ncl" in
 
 fun pkgs =>
   let zlib_src = {
-    version | default = "1.3.1",
+    version | default = "1.4",
     name = "zlib-src-%{version}",
     tag = "Source",
-    object_hash | default = "9a93b2b7dfdac77ceba5a558a580e74667dd6fede4585b91eefb60f03b72df23",
+    object_hash | default = "02dd159783677a749c04adbdd02b55b8a2bcc7e054f51b76b549199a916ad584",
     origin = {
       tag = "Http",
       url = "https://zlib.net/fossils/zlib-%{version}.tar.gz",
