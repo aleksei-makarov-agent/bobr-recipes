@@ -2,10 +2,10 @@ let recipe = import "../recipe-lib.ncl" in
 
 fun pkgs =>
   let binutils_src = {
-    version | default = "2.45",
+    version | default = "2.47",
     name = "binutils-src-%{version}",
     tag = "Source",
-    object_hash | default = "c50c0e7f9cb188980e2cc97e4537626b1672441815587f1eab69d2a1bfbef5d2",
+    object_hash | default = "154ab23b60070e8f27013c22977f1129425d67d1e8acd6e13010e617811e4cff",
     origin = {
       tag = "Http",
       url = [
