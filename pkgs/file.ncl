@@ -1,9 +1,9 @@
 fun pkgs =>
   let file_src = {
-    version | default = "5.46",
+    version | default = "5.48",
     name = "file-src-%{version}",
     tag = "Source",
-    object_hash | default = "c9cc77c7c560c543135edc555af609d5619dbef011997e988ce40a3d75d86088",
+    object_hash | default = "ed14656883b23a364b4057c05595d93252da9bc473d30106519519d0da141283",
     origin = {
       tag = "Http",
       url = "https://astron.com/pub/file/file-%{version}.tar.gz",
