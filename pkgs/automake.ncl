@@ -1,10 +1,10 @@
 fun pkgs =>
   # Configure version and hash through pkgs.automake_src.
   let automake_src = {
-    version | default = "1.18.1",
+    version | default = "1.20",
     name = "automake-src-%{version}",
     tag = "Source",
-    object_hash | default = "168aa363278351b89af56684448f525a5bce5079d0b6842bd910fdd3f1646887",
+    object_hash | default = "f6f34dad4cbe395715762b0710f7c511e39bd5cf777e6b95818ccbecf7714248",
     origin = {
       tag = "Http",
       url = [
