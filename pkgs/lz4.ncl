@@ -1,9 +1,9 @@
 fun pkgs =>
   let lz4_src = {
-    version | default = "1.10.0",
+    version | default = "1.12.0",
     name = "lz4-src-%{version}",
     tag = "Source",
-    object_hash | default = "537512904744b35e232912055ccf8ec66d768639ff3abe5788d90d792ec5f48b",
+    object_hash | default = "90da509d3f0e5d4c6457ab1046a32c986a8e0785ab899086df1cffbcc2220954",
     origin = {
       tag = "Http",
       url = "https://github.com/lz4/lz4/releases/download/v%{version}/lz4-%{version}.tar.gz",
