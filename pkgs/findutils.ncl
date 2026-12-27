@@ -2,10 +2,10 @@ let recipe = import "../recipe-lib.ncl" in
 
 fun pkgs =>
   let findutils_src = {
-    version | default = "4.10.0",
+    version | default = "4.11.0",
     name = "findutils-src-%{version}",
     tag = "Source",
-    object_hash | default = "1387e0b67ff247d2abde998f90dfbf70c1491391a59ddfecb8ae698789f0a4f5",
+    object_hash | default = "bfd19cb06cc71f3352d567e90284d8cdac02ac89774bbeadf0b533b0c11432fd",
     origin = {
       tag = "Http",
       url = [
