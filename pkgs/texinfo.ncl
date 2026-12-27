@@ -1,9 +1,9 @@
 fun pkgs =>
   let texinfo_src = {
-    version | default = "7.2",
+    version | default = "7.3",
     name = "texinfo-src-%{version}",
     tag = "Source",
-    object_hash | default = "0329d7788fbef113fa82cb80889ca197a344ce0df7646fe000974c5d714363a6",
+    object_hash | default = "51f74eb0f51cfa9873b85264dfdd5d46e8957ec95b88f0fb762f63d9e164c72e",
     origin = {
       tag = "Http",
       url = [
@@ -28,15 +28,6 @@ fun pkgs =>
       ],
     },
     config = {
-      pre_configure = {
-        name = "patch_texinfo_sources",
-        run_as = "build-user",
-        argv = [
-          "/bin/sh",
-          "-ec",
-          "sed 's/! $output_file eq/$output_file ne/' -i tp/Texinfo/Convert/*.pm",
-        ],
-      },
       post_install = [
         {
           name = "install_tex_support",
