@@ -2,10 +2,10 @@ let recipe = import "../../recipe-lib.ncl" in
 
 fun pkgs =>
   let man_pages_src = {
-    version | default = "6.15",
+    version | default = "6.21",
     name = "man-pages-src-%{version}",
     tag = "Source",
-    object_hash | default = "03d8ebf618bd5df57cb4bf355efa3f4cd3a00b771efd623d4fd042b5dceb4465",
+    object_hash | default = "074b40760c7cf9ad5c8c26e92616435d433870a5d78cbaf6269aeea11b833aa6",
     origin = {
       tag = "Http",
       url = "https://www.kernel.org/pub/linux/docs/man-pages/man-pages-%{version}.tar.xz",
@@ -32,6 +32,8 @@ fun pkgs =>
         pkgs.coreutils,
         pkgs.findutils,
         pkgs.make,
+        pkgs.grep,
+        pkgs.sed,
       ],
       runtime = [],
     },
