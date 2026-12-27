@@ -1,9 +1,9 @@
 fun pkgs =>
   let groff_src = {
-    version | default = "1.23.0",
+    version | default = "1.25.0",
     name = "groff-src-%{version}",
     tag = "Source",
-    object_hash | default = "6b9757f592b7518b4902eb6af7e54570bdccba37a871fddb2d30ae3863511c13",
+    object_hash | default = "24d103a07eb79e418963bce206c8771b649871f83bda2fd4c2e65529c1c56921",
     origin = {
       tag = "Http",
       url = [
