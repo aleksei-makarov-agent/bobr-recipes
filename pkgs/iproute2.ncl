@@ -1,10 +1,10 @@
 fun pkgs =>
   # Configure version and hash through pkgs.iproute2_src.
   let iproute2_src = {
-    version | default = "7.1.0",
+    version | default = "7.4.0",
     name = "iproute2-src-%{version}",
     tag = "Source",
-    object_hash | default = "fd9fa1b95809417157ca83dd72957e3261bdbce896353cb936f80af0b33a4b5c",
+    object_hash | default = "4aeec92e1997e8a01ed67dd3677f243dd8c4342f972e82e7cd57dfdad92ec250",
     origin = {
       tag = "Http",
       url = "https://www.kernel.org/pub/linux/utils/net/iproute2/iproute2-%{version}.tar.xz",
