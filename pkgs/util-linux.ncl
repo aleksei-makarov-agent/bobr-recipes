@@ -2,10 +2,10 @@ let recipe = import "../recipe-lib.ncl" in
 
 fun pkgs =>
   let util_linux_src = {
-    version | default = "2.41.5",
+    version | default = "2.42.4",
     name = "util-linux-src-%{version}",
     tag = "Source",
-    object_hash | default = "f586e35d320ff537aab3ffeca37e9ecd482ccbe013590db4429a414d8aa6a728",
+    object_hash | default = "fbd62a100ab7bb8746ba0661255c3c48185b1e9021507c624da01fbc696330ec",
     origin = {
       tag = "Http",
       url = "https://www.kernel.org/pub/linux/utils/util-linux/v%{recipe.version_prefix 2 version}/util-linux-%{version}.tar.xz",
