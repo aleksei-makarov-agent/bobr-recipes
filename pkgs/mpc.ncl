@@ -1,15 +1,15 @@
 fun pkgs =>
   # Configure version and hash through pkgs.mpc_src.
   let mpc_src = {
-    version | default = "1.3.1",
+    version | default = "1.4.1",
     name = "mpc-src-%{version}",
     tag = "Source",
-    object_hash | default = "ab642492f5cf882b74aa0cb730cd410a81edcdbec895183ce930e706c1c759b8",
+    object_hash | default = "91204cd32f164bd3b7c992d4a6a8ce6519511aadab30f78b6982d0bf8d73e931",
     origin = {
       tag = "Http",
       url = [
-        "https://ftp.gnu.org/gnu/mpc/mpc-%{version}.tar.gz",
-        "https://mirrors.kernel.org/gnu/mpc/mpc-%{version}.tar.gz",
+        "https://ftp.gnu.org/gnu/mpc/mpc-%{version}.tar.xz",
+        "https://mirrors.kernel.org/gnu/mpc/mpc-%{version}.tar.xz",
       ],
     },
   }
