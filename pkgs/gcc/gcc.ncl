@@ -2,10 +2,10 @@ let recipe = import "../../recipe-lib.ncl" in
 
 fun pkgs =>
   let gcc_src = {
-    version | default = "15.2.0",
+    version | default = "16.2.0",
     name = "gcc-src-%{version}",
     tag = "Source",
-    object_hash | default = "438fd996826b0c82485a29da03a72d71d6e3541a83ec702df4271f6fe025d24e",
+    object_hash | default = "e6738e29597f733270731aa90600f37ffdc045079dfc27ec7e8192cc81085c3e",
     origin = {
       tag = "Http",
       url = [
@@ -17,12 +17,12 @@ fun pkgs =>
   in
 
   let gcc_x86_64_libdir_patch = {
-    name = "gcc-15.2.0-use-lib-patch",
+    name = "gcc-16.2.0-use-lib-patch",
     tag = "Source",
-    object_hash = import "gcc-15.2.0-use-lib.patch.fsobj-hash" as 'Text,
+    object_hash = import "gcc-16.2.0-use-lib.patch.fsobj-hash" as 'Text,
     origin = {
       tag = "RecipePath",
-      path = "pkgs/gcc/gcc-15.2.0-use-lib.patch",
+      path = "pkgs/gcc/gcc-16.2.0-use-lib.patch",
     },
   }
   in

@@ -1627,22 +1627,22 @@ jq -e '
   and .c_runtime.tag == "TreeMerge"
   and .c_runtime.runtime == []
   and .c_runtime.inputs.glibc == .libgcc.runtime[0]
-  and .c_runtime.inputs.libgcc == "gcc-libgcc-15.2.0"
-  and .libgcc.input == "gcc-15.2.0"
+  and .c_runtime.inputs.libgcc == "gcc-libgcc-16.2.0"
+  and .libgcc.input == "gcc-16.2.0"
   and .libgcc.include == ["usr/lib/libgcc_s.so.1"]
   and .libstdcxx.runtime == [.c_runtime.name]
   and .libstdcxx.include == ["usr/lib/libstdc++.so.6*"]
   and .libgomp.runtime == [.c_runtime.name]
   and .libgomp.include == ["usr/lib/libgomp.so.1*"]
   and .popt_runtime == [.c_runtime.name]
-  and .gperf_runtime == [.c_runtime.name, "gcc-libstdcxx-15.2.0"]
+  and .gperf_runtime == [.c_runtime.name, "gcc-libstdcxx-16.2.0"]
   and .gettext_runtime == [
     .c_runtime.name,
-    "gcc-libstdcxx-15.2.0",
-    "gcc-libgomp-15.2.0"
+    "gcc-libstdcxx-16.2.0",
+    "gcc-libgomp-16.2.0"
   ]
-  and (.harfbuzz_runtime | index("gcc-libstdcxx-15.2.0")) != null
-  and (.shared_mime_info_runtime | index("gcc-libstdcxx-15.2.0")) != null
+  and (.harfbuzz_runtime | index("gcc-libstdcxx-16.2.0")) != null
+  and (.shared_mime_info_runtime | index("gcc-libstdcxx-16.2.0")) != null
   and .gweather_locations_runtime == []
   and (.dejagnu_runtime | index($c_runtime)) == null
   and (.gsettings_desktop_schemas_runtime | index($c_runtime)) == null
@@ -1650,7 +1650,7 @@ jq -e '
   and (.llvm_bin_build | index("ncurses-6.6")) == null
   and .llvm_bin_runtime == [
     $c_runtime,
-    "gcc-libstdcxx-15.2.0",
+    "gcc-libstdcxx-16.2.0",
     "zlib-1.3.1",
     "zstd-1.5.7",
     "zstd-static-1.5.7",
@@ -1658,7 +1658,7 @@ jq -e '
   ]
   and .spirv_llvm_translator_runtime == [
     $c_runtime,
-    "gcc-libstdcxx-15.2.0",
+    "gcc-libstdcxx-16.2.0",
     "zlib-1.3.1"
   ]
   and .libxml2_build == ["zlib-1.3.1", "pkgconf-2.5.1"]
