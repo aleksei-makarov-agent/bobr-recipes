@@ -2,10 +2,10 @@ let recipe = import "../../recipe-lib.ncl" in
 
 fun pkgs =>
   let e2fsprogs_src = {
-    version | default = "1.47.3",
+    version | default = "1.47.4",
     name = "e2fsprogs-src-%{version}",
     tag = "Source",
-    object_hash | default = "2f5164e64dd7d91eadd1e0e8a77d92c06dd7837bb19f1d9189ce1939b363d2b4",
+    object_hash | default = "2cec05f39c20ee621f14926195664e66e6017190ac8e4bbdb16d86082e43c5da",
     origin = {
       tag = "Http",
       url = "https://downloads.sourceforge.net/project/e2fsprogs/e2fsprogs/v%{version}/e2fsprogs-%{version}.tar.gz",
