@@ -27,7 +27,7 @@ gjs-1.88.1	gobject-introspection-1.86.0	GJS loads the base GIRepository typelib 
 gnome-control-center-50.3	gnome-settings-daemon-50.1	settings panels consume GNOME Settings Daemon services
 gnome-control-center-50.3	gsettings-desktop-schemas-50.1	settings panels read org.gnome.desktop schemas
 gnome-control-center-50.3	tecla-50.0	the keyboard panel executes Tecla as its layout previewer
-gnome-desktop-44.5	fontconfig-2.16.0	the thumbnail sandbox exposes the fontconfig cache
+gnome-desktop-44.5	fontconfig-2.19.0	the thumbnail sandbox exposes the fontconfig cache
 gnome-desktop-44.5	gsettings-desktop-schemas-50.1	libgnome-desktop reads org.gnome.desktop GSettings schemas
 gnome-desktop-44.5	iso-codes-4.20.1	libgnome-desktop reads ISO language and territory data
 gnome-settings-daemon-50.1	dbus-1.16.6	GNOME settings plugins expose and consume D-Bus services

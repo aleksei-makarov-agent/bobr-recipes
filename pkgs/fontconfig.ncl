@@ -1,13 +1,13 @@
 fun pkgs =>
   let fontconfig_src = {
-    version | default = "2.16.0",
+    version | default = "2.19.0",
     name = "fontconfig-src-%{version}",
     tag = "Source",
-    object_hash | default = "6a33dc555cc9ba8b10caf7695878ef134eeb36d0af366041f639b1da9b6ed220",
+    object_hash | default = "726aa8ef573c08ae3a721ed537dea45070bd23f531b369a5b65034f4e3553227",
     origin = {
       tag = "Http",
       url = [
-        "https://www.freedesktop.org/software/fontconfig/release/fontconfig-%{version}.tar.xz",
+        "https://gitlab.freedesktop.org/api/v4/projects/890/packages/generic/fontconfig/%{version}/fontconfig-%{version}.tar.xz",
         "https://sources.buildroot.net/fontconfig/fontconfig-%{version}.tar.xz",
       ],
     },
