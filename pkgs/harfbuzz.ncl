@@ -7,10 +7,10 @@
 # Configure version and hash through `pkgs.harfbuzz_src`.
 fun pkgs =>
   let harfbuzz_src = {
-    version | default = "14.2.1",
+    version | default = "15.2.0",
     name = "harfbuzz-src-%{version}",
     tag = "Source",
-    object_hash | default = "a54a5d8e9380a41fbb762ce367bcbf7704792dfca0d93f1bbca86c5a57902e0e",
+    object_hash | default = "e2ec49090744383cdbe7df808c1cedaafba06a97be8dc4211fe546ba585f12cb",
     origin = {
       tag = "Http",
       url = "https://github.com/harfbuzz/harfbuzz/releases/download/%{version}/harfbuzz-%{version}.tar.xz",
