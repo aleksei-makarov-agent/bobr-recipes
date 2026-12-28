@@ -2,10 +2,10 @@
 # ecosystem (meson imports it). flit_core backend. Build-only module.
 fun pkgs =>
   let python_packaging_src = {
-    version | default = "25.0",
+    version | default = "26.4",
     name = "python-packaging-src-%{version}",
     tag = "Source",
-    object_hash | default = "d443872c98d677bf60f6a1f2f8c1cb748e8fe762d2bf9d3148b5599295b0fc4f",
+    object_hash | default = "c4b671c41ddb9bf26e543c37723610d28fb6bf7affc4da17cf048d419d2c062a",
     origin = {
       tag = "Http",
       url = "https://files.pythonhosted.org/packages/source/p/packaging/packaging-%{version}.tar.gz",
