@@ -6,10 +6,10 @@
 # Configure version and hash through `pkgs.libnotify_src`.
 fun pkgs =>
   let libnotify_src = {
-    version | default = "0.8.8",
+    version | default = "0.8.9",
     name = "libnotify-src-%{version}",
     tag = "Source",
-    object_hash | default = "23420ef619dc2cb5aebad613f4823a2fa41c07e5a1d05628d40f6ec4b35bfddd",
+    object_hash | default = "c906bb084027ea512f94a60fbfc0cc8d4f17e4b4d525bed370d07a6d8714c923",
     origin = {
       tag = "Http",
       url = "https://download.gnome.org/sources/libnotify/0.8/libnotify-%{version}.tar.xz",
