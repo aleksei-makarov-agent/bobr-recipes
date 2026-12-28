@@ -9,10 +9,10 @@ let branch = recipe.version_prefix 1 in
 
 fun pkgs =>
   let adwaita_icon_theme_src = {
-    version | default = "50.0",
+    version | default = "51.0",
     name = "adwaita-icon-theme-src-%{version}",
     tag = "Source",
-    object_hash | default = "fac6e0401fca714780561a081b8f7e27c3bc1db34ebda4da175081f26b24d460",
+    object_hash | default = "ba561cf3c96305a47179fa5605856ad695c9238ea07f7093aebd9ba80c4e323b",
     origin = {
       tag = "Http",
       url = "https://download.gnome.org/sources/adwaita-icon-theme/%{branch version}/adwaita-icon-theme-%{version}.tar.xz",
