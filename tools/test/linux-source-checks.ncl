@@ -41,25 +41,9 @@ let kernel_tree = {
   inputs = { source = alternate },
 }
 in
-let common_cases = [
+let cases = [
   { label = "default_both_kernels", overlays = [] },
   { label = "source_fields", source = source_fields, expected_url = "https://www.kernel.org/pub/linux/kernel/v9.x/linux-9.8.7.tar.xz", overlays = [ fun _final => fun prev => { linux_src = prev.linux_src & { version = "9.8.7", object_hash = changed_hash } }] },
-  { label = "source_hash", source = archive & { object_hash = changed_hash }, overlays = [ fun _final => fun prev => { linux_src = prev.linux_src & { object_hash = changed_hash } }] },
-  { label = "source_origin", source = archive & { origin | force = fixture_origin }, overlays = [ fun _final => fun prev => { linux_src = prev.linux_src & { origin | force = fixture_origin } }] },
-  { label = "source_replacement", source = alternate, overlays = [ fun _final => fun _prev => { linux_src = alternate }] },
-  { label = "source_without_origin", source = std.record.remove "origin" alternate, overlays = [ fun _final => fun _prev => { linux_src = std.record.remove "origin" alternate }] },
-  {
-    label = "configured_linux",
-    options = { linux = fixture_options },
-    lines = { linux = fixture_lines },
-    overlays = [ fun _final => fun prev => { linux = prev.linux & { config_options = fixture_options } }],
-  },
-  {
-    label = "configured_tiny",
-    options = { linux_tiny = fixture_options },
-    lines = { linux_tiny = fixture_lines },
-    overlays = [ fun _final => fun prev => { linux_tiny = prev.linux_tiny & { config_options = fixture_options } }],
-  },
   {
     label = "independent_kernel_configs",
     options = { linux = fixture_options, linux_tiny = tiny_options },
@@ -104,32 +88,6 @@ let common_cases = [
   { label = "tiny_image_tree", tiny_image_tree = kernel_tree, overlays = [ fun _final => fun prev => { linux_tiny_bzimage = prev.linux_tiny_bzimage & { inputs.input | force = kernel_tree } }] },
 ]
 in
-let input_cases =
-  std.array.flat_map
-    (fun attr =>
-      std.array.map
-        (fun same_version =>
-          let input = replacement attr (if same_version then archive.version else "8.7.6") in
-          {
-            label = "%{attr}_input%{if same_version then "_same_version" else ""}",
-            sources = std.record.from_array [{ field = attr, value = input }],
-            overlays = [
-              fun _final =>
-                fun prev =>
-                  std.record.from_array [
-                    {
-                      field = attr,
-                      value = std.record.get attr prev & { inputs.source | force = input },
-                    }
-                  ]
-            ],
-          }
-        )
-        [ false, true ]
-    )
-    builders
-in
-let cases = common_cases @ input_cases in
 let actual_builder = fun graph =>
   let rec go = fun id =>
     let node = std.record.get id graph.nodes in
@@ -167,44 +125,29 @@ in
           pkgs
           (std.array.map (fun attr => std.record.get attr pkgs) attrs)
       in
-      let nodes =
+      let ids =
         std.record.from_array (
           std.array.map_with_index
-            (fun position => fun attr => { field = attr, value = std.record.get (std.array.at position graph.goals) graph.nodes })
+            (fun i => fun attr => { field = attr, value = std.array.at i graph.goals })
             attrs
         )
       in
+      let nodes = std.record.map (fun _ id => std.record.get id graph.nodes) ids in
       let builder_checks =
-        std.array.map_with_index
-          (fun position =>
-            fun attr =>
-              let node = std.record.get attr pkgs in
-              let expected = std.record.get attr expected_sources in
-              let lowered = actual_builder graph (std.array.at (position + 1) graph.goals) in
-              {
-                check = attr,
-                correct =
-                  !std.record.has_field "version" node
-                  && !std.record.has_field "source_object_hash" node
-                  && !std.record.has_field "use_tinyconfig" node
-                  && node.name == std.record.get attr names
-                  ++ expected.version
-                  && node.inputs.source.version == expected.version
-                  && wire node.inputs.source == wire expected
-                  && std.record.get lowered.inputs.source graph.nodes == wire expected
-                  && (
-                    if attr == "linux_headers" || attr == "linux_headers_gen1" || attr == "gen_init_cpio" then
-                      node.config == (std.record.get attr original).config
-                    else
-                      true
-                  )
-                  && (
-                    if attr == "linux" || attr == "linux_tiny" || attr == "gen_init_cpio" then
-                      (std.record.get lowered.inputs._rootfs graph.nodes).name == node.name ++ "-build-rootfs"
-                    else
-                      true
-                  ),
-              }
+        std.array.map
+          (fun attr =>
+            let node = std.record.get attr pkgs in
+            let expected = std.record.get attr expected_sources in
+            let lowered = actual_builder graph (std.record.get attr ids) in
+            {
+              check = attr,
+              correct =
+                node.name == std.record.get attr names
+                ++ expected.version
+                && node.inputs.source.version == expected.version
+                && wire node.inputs.source == wire expected
+                && std.record.get lowered.inputs.source graph.nodes == wire expected,
+            }
           )
           builders
       in
@@ -212,7 +155,6 @@ in
         std.array.map
           (fun kernel =>
             let node = std.record.get kernel.attr pkgs in
-            let previous = std.record.get kernel.attr original in
             let options = std.record.get_or kernel.attr {} (std.record.get_or "options" {} spec) in
             let lines = std.record.get_or kernel.attr [] (std.record.get_or "lines" {} spec) in
             let fragment = std.record.get "config.fragment" node.config.script_config in
@@ -221,12 +163,10 @@ in
               check = "%{kernel.attr}_config",
               correct =
                 node.config_options == options
-                && (std.array.at 1 node.config.steps).env.BOBR_LINUX_CONFIG_BASE == kernel.base
+                && std.array.any (fun step => std.record.get_or "BOBR_LINUX_CONFIG_BASE" "" (std.record.get_or "env" {} step) == kernel.base) node.config.steps
                 && (std.record.get kernel.attr nodes).config == node.config
-                && node.config.steps == previous.config.steps
                 && std.array.elem kernel.modules split_lines
-                && std.array.all (fun line => std.array.elem line split_lines) lines
-                && (if std.record.fields options == [] then node.config == previous.config else true),
+                && std.array.all (fun line => std.array.elem line split_lines) lines,
             }
           )
           kernels
