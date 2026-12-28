@@ -1,18 +1,20 @@
+let recipe = import "../recipe-lib.ncl" in
 # libadwaita -- GNOME's GTK4 building blocks (Adwaita widgets). Needed by
 # gnome-control-center and gnome-bluetooth, and provides the Adw-1 typelib.
-# Meson build against GTK4; fribidi and AppStream (for AdwAboutDialog metainfo)
-# are the other real deps. Introspection is on (the typelib); Vala bindings,
-# docs, tests and examples are off.
+# AdwAboutDialog reads metainfo with the bundled ministream parser.
+# Introspection is on; Vala bindings, docs, tests and examples are off.
 # Configure version and hash through `pkgs.libadwaita_src`.
 fun pkgs =>
+  let series = recipe.version_prefix 2 in
+
   let libadwaita_src = {
-    version | default = "1.9.2",
+    version | default = "1.10.0",
     name = "libadwaita-src-%{version}",
     tag = "Source",
-    object_hash | default = "6920f813a76c4856591ca56ee842e94efbbe736e8ca2f445c9e9fc3b4e7076f0",
+    object_hash | default = "b1bf56239269d101a6391ad4553c910eff9cc6170b803916405477ef60a66c84",
     origin = {
       tag = "Http",
-      url = "https://download.gnome.org/sources/libadwaita/1.9/libadwaita-%{version}.tar.xz",
+      url = "https://download.gnome.org/sources/libadwaita/%{series version}/libadwaita-%{version}.tar.xz",
     },
   }
   in
@@ -25,7 +27,6 @@ fun pkgs =>
         pkgs.glib,
         pkgs.gtk4,
         pkgs.fribidi,
-        pkgs.appstream,
         pkgs.sassc,
         pkgs.gobject_introspection,
         pkgs.python,
@@ -37,7 +38,6 @@ fun pkgs =>
         pkgs.glib,
         pkgs.gtk4,
         pkgs.fribidi,
-        pkgs.appstream,
       ],
     },
     config = {
