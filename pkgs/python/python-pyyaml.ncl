@@ -3,10 +3,10 @@
 # skipped rather than failing. setuptools backend. Build-only module.
 fun pkgs =>
   let python_pyyaml_src = {
-    version | default = "6.0.3",
+    version | default = "6.0.5",
     name = "python-pyyaml-src-%{version}",
     tag = "Source",
-    object_hash | default = "d76623373421df22fb4cf8817020cbb7ef15c725b9d5e45f17e189bfc384190f",
+    object_hash | default = "0a4ff1cc504d5eb9d6b29df2b701379809d9a98a6d30c09a0ae135feb9b3b5f4",
     origin = {
       tag = "Http",
       url = "https://files.pythonhosted.org/packages/source/P/PyYAML/pyyaml-%{version}.tar.gz",
