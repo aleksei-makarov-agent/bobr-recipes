@@ -3,10 +3,10 @@
 # Configure version and hash through `pkgs.libunistring_src`.
 fun pkgs =>
   let libunistring_src = {
-    version | default = "1.4.2",
+    version | default = "1.5",
     name = "libunistring-src-%{version}",
     tag = "Source",
-    object_hash | default = "5b46e74377ed7409c5b75e7a96f95377b095623b689d8522620927964a41499c",
+    object_hash | default = "fe89007a8a414ae4790b816b86859e877d3ab135db3c37f06541ff7e85ac344b",
     origin = {
       tag = "Http",
       url = [
