@@ -4,10 +4,10 @@
 # Configure version and hash through `pkgs.libtiff_src`.
 fun pkgs =>
   let libtiff_src = {
-    version | default = "4.7.0",
+    version | default = "4.7.2",
     name = "libtiff-src-%{version}",
     tag = "Source",
-    object_hash | default = "273a0a73b1f0bed640afee4a5df0337357ced5b53d3d5d1c405b936501f71017",
+    object_hash | default = "4996f0c4f93094719b1ca5c6279b20e588773ba8a247533e486416fb662ddb88",
     origin = {
       tag = "Http",
       url = "https://download.osgeo.org/libtiff/tiff-%{version}.tar.xz",
