@@ -1,9 +1,9 @@
 fun pkgs =>
   let freetype_src = {
-    version | default = "2.14.3",
+    version | default = "2.15.0",
     name = "freetype-src-%{version}",
     tag = "Source",
-    object_hash | default = "36bc4f1cc413335368ee656c42afca65c5a3987e8768cc28cf11ba775e785a5f",
+    object_hash | default = "93cd47eb719c325107f2d3cf087d06299e944c3b48a40b55537302304dea1dd5",
     origin = {
       tag = "Http",
       # SourceForge is freetype's other upstream home. Use the canonical project
