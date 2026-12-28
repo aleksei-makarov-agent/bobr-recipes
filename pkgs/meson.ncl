@@ -5,10 +5,10 @@
 # Configure version and hash through `pkgs.meson_src`.
 fun pkgs =>
   let meson_src = {
-    version | default = "1.8.3",
+    version | default = "1.13.1",
     name = "meson-src-%{version}",
     tag = "Source",
-    object_hash | default = "f118aa910fc0a137cc2dd0122232dbf82153d9a12fb5b0f5bb64896f6a157abf",
+    object_hash | default = "5d9174368bcbd90902a8283311ac28f8d8a4aca7e0a01a8da4d547917add3cf2",
     origin = {
       tag = "Http",
       url = "https://github.com/mesonbuild/meson/releases/download/%{version}/meson-%{version}.tar.gz",
