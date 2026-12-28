@@ -3,10 +3,10 @@
 # build dep). setuptools backend. Build-only module.
 fun pkgs =>
   let python_markupsafe_src = {
-    version | default = "3.0.2",
+    version | default = "3.0.4",
     name = "python-markupsafe-src-%{version}",
     tag = "Source",
-    object_hash | default = "ee55d3edf80167e48ea11a923c7386f4669df67d7994554387f84e7d8b0a2bf0",
+    object_hash | default = "2e9ad7dd851bf45fab9f75cbff4cb493fee9979e8d8c7c9c3ee119022518edd6",
     origin = {
       tag = "Http",
       url = "https://files.pythonhosted.org/packages/source/M/MarkupSafe/markupsafe-%{version}.tar.gz",
