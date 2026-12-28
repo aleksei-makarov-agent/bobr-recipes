@@ -12,7 +12,7 @@ accountsservice-23.13.9	dbus-1.16.6	AccountsService provides a service on the sy
 automake-1.20	autoconf-2.73	aclocal executes autom4te and automake executes autoconf
 bindgen-0.72.1	llvm-bin-22.1.8	bindgen loads libclang dynamically through clang-sys
 bison-3.8.2	m4-1.4.21	bison executes GNU M4 to expand its parser skeletons
-blueprint-compiler-v0.22.2	glib-2.88.2	blueprintcompiler imports the GLib GI namespace
+blueprint-compiler-v0.22.2	glib-2.90.3	blueprintcompiler imports the GLib GI namespace
 blueprint-compiler-v0.22.2	gobject-introspection-1.86.0	blueprintcompiler loads the GIRepository typelib
 blueprint-compiler-v0.22.2	pygobject-3.56.3	blueprintcompiler imports the gi Python module
 dconf-0.40.0	dbus-1.16.6	dconf-service is activated and contacted through D-Bus

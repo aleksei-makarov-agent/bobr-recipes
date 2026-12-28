@@ -9,10 +9,10 @@ let branch = recipe.version_prefix 2 in
 
 fun pkgs =>
   let glib_src = {
-    version | default = "2.88.2",
+    version | default = "2.90.3",
     name = "glib-src-%{version}",
     tag = "Source",
-    object_hash | default = "cf3f215a640c8a4257f14317586b8f1fdd25a10a93cb4bdda147c0f9ad88e74f",
+    object_hash | default = "03210c169b2e5f122fd7e12070c7423f4fbf9139cecdeb9c6a11ef4d46773574",
     origin = {
       tag = "Http",
       url = "https://download.gnome.org/sources/glib/%{branch version}/glib-%{version}.tar.xz",
