@@ -1,9 +1,9 @@
 fun pkgs =>
   let libevdev_src = {
-    version | default = "1.13.4",
+    version | default = "1.14.0",
     name = "libevdev-src-%{version}",
     tag = "Source",
-    object_hash | default = "f00ab8d42ad8b905296fab67e13b871f1a424839331516642100f82ad88127cd",
+    object_hash | default = "5a0966c7110648665983848bad696c7acba614a2160d2865d535397101007332",
     origin = {
       tag = "Http",
       url = [
