@@ -6,10 +6,10 @@ fun pkgs =>
   let series = recipe.version_prefix 2 in
 
   let libgtop_src = {
-    version | default = "2.41.3",
+    version | default = "2.41.5",
     name = "libgtop-src-%{version}",
     tag = "Source",
-    object_hash | default = "775676df958e2ea2452f7568f28b2ea581063d312773dd5c0b7624c1b9b2da8c",
+    object_hash | default = "e23e58345c8cd4db99138ca4fd68ea9030f8f68f74cca9d5a88dd480e5d42482",
     origin = {
       tag = "Http",
       url = "https://download.gnome.org/sources/libgtop/%{series version}/libgtop-%{version}.tar.xz",
