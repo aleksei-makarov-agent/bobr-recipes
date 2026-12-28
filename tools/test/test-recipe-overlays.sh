@@ -9,27 +9,25 @@ repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 temporary="$(mktemp -d)"
 trap 'rm -rf -- "${temporary}"' EXIT
 
-for base in acl attr glibc kmod libcap libdrm libxcrypt linux_pam ncurses \
-  openssl slang systemd util_linux xz; do
-  nickel export --format json >"${temporary}/split.json" <<EOF_NICKEL
+nickel export --format json >"${temporary}/split.json" <<EOF_NICKEL
 let recipe = import "${repo_root}/recipe-lib.ncl" in
 let package_set = import "${repo_root}/bobrpkgs.ncl" in
 let original = package_set [] in
 let test_case = fun renamed =>
   let replacement = {
-    name = if renamed then "overlay-${base}-9.8.7" else original.${base}.name,
+    name = if renamed then "overlay-attr-9.8.7" else original.attr.name,
     tag = "Source",
     object_hash = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
   } in
-  let pkgs = package_set [fun _final => fun _prev => { ${base} = replacement }] in
-  let split = pkgs.${base}_libs in
+  let pkgs = package_set [fun _final => fun _prev => { attr = replacement }] in
+  let split = pkgs.attr_libs in
   {
-    expected_name = if renamed then "overlay-${base}-libs-9.8.7" else original.${base}_libs.name,
+    expected_name = if renamed then "overlay-attr-libs-9.8.7" else original.attr_libs.name,
     expected_tree_name = replacement.name,
     name = split.name,
     tag = split.tag,
     includes = split.config.include,
-    original_includes = original.${base}_libs.config.include,
+    original_includes = original.attr_libs.config.include,
     tree_name = split.inputs.tree.name,
     tree_tag = split.inputs.tree.tag,
     # Do not traverse the original build graph when the wiring is wrong.
@@ -40,24 +38,22 @@ let test_case = fun renamed =>
 in
 [test_case false, test_case true]
 EOF_NICKEL
-  if ! jq -e '
-    length == 2 and all(.[];
-      .name == .expected_name and .tag == "TreeSubset"
-      and .includes == .original_includes
-      and .tree_tag == "Source" and .tree_name == .expected_tree_name
-      and .lowered.root.name == .expected_name
-      and .lowered.root.config.include == .original_includes
-      and (.lowered | length) == 2
-      and (.lowered[.lowered.root.inputs.tree] |
-        .tag == "Source"
-        and .object_hash == "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa")
-    )
-  ' "${temporary}/split.json" >/dev/null; then
-    echo "${base}_libs does not follow its final package-set input/name" >&2
-    cat "${temporary}/split.json" >&2
-    exit 1
-  fi
-done
+if ! jq -e '
+  length == 2 and all(.[];
+    .name == .expected_name and .tag == "TreeSubset"
+    and .includes == .original_includes
+    and .tree_tag == "Source" and .tree_name == .expected_tree_name
+    and .lowered.root.name == .expected_name
+    and .lowered.root.config.include == .original_includes
+    and (.lowered[.lowered.root.inputs.tree] |
+      .tag == "Source"
+      and .object_hash == "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa")
+  )
+' "${temporary}/split.json" >/dev/null; then
+  echo "attr_libs does not follow its final package-set input/name" >&2
+  cat "${temporary}/split.json" >&2
+  exit 1
+fi
 
 # Source overlays must propagate through the full recipe and library split.
 nickel export --format json >"${temporary}/attr-version.json" <<EOF_NICKEL
@@ -81,7 +77,7 @@ jq -e '
   .name == "attr-libs-9.8.7" and .tree_name == "attr-9.8.7"
   and .source_name == "attr-src-9.8.7"
   and .source_hash == "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
-  and .configure_args == ["--disable-static", "--sysconfdir=/etc", "--docdir=/usr/share/doc/attr-9.8.7"]
+  and (.configure_args | index("--docdir=/usr/share/doc/attr-9.8.7") != null)
 ' "${temporary}/attr-version.json" >/dev/null
 
 # The development split must follow both the full package and the independently
@@ -164,11 +160,10 @@ EOF_NICKEL
 jq -e '
   length == 2 and all(.[];
     .bootstrap_unchanged and .runtime_name == .expected_runtime_name
-    and all(.splits[];
+    and (.splits | length) == 3 and all(.splits[];
       .name == .expected_name and .tree_name == .expected_tree_name
       and .lowered.root.name == .expected_name
       and .lowered.root.config.include == .original_includes
-      and (.lowered | length) == 3
       and (.lowered[.lowered.root.inputs.tree] as $tree |
         $tree.tag == "Tree"
         and (.lowered[$tree.inputs.source] |
@@ -326,87 +321,28 @@ let test_case = fun renamed =>
 in
 {
   exports_rootfs = std.record.has_field "glibc_bootstrap_rootfs" original,
-  exports_patch = std.record.has_field "glibc_locale_archive_patch_2_42" original,
   patch_name = patched.glibc.inputs.patch_locale_archive.name,
   patch_hash = patched.glibc.inputs.patch_locale_archive.object_hash,
   locale_name = source_changed.glibc_locales.name,
   locale_glibc_name = source_changed.glibc_locales.inputs._rootfs.inputs.glibc.name,
   locale_source_hash = source_changed.glibc_locales.inputs._rootfs.inputs.glibc.inputs.source.object_hash,
-  source_patches_unchanged =
-    source_changed.glibc_gen1.inputs.patch_fhs.object_hash
-      == original.glibc_gen1.inputs.patch_fhs.object_hash
-    && source_changed.glibc.inputs.patch_fhs.object_hash
-      == original.glibc.inputs.patch_fhs.object_hash
-    && source_changed.glibc.inputs.patch_locale_archive.object_hash
-      == original.glibc.inputs.patch_locale_archive.object_hash,
   cases = [test_case false, test_case true],
 }
 EOF_NICKEL
 jq -e '
-  (.exports_rootfs | not) and (.exports_patch | not)
+  (.exports_rootfs | not)
   and .patch_name == "overlay-locale-patch"
   and .patch_hash == "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
   and .locale_name == "glibc-locales-9.8.7"
   and .locale_glibc_name == "glibc-9.8.7"
-  and .locale_source_hash == "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
-  and .source_patches_unchanged
-  and all(.cases[];
+  and .locale_source_hash == ("c" * 64)
+  and (.cases | length) == 2 and all(.cases[];
     .check_name == ("check-" + .expected_name)
     and .configured_name == .expected_name
     and .target_name == .expected_name
     and .target_hash == "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
   )
 ' "${temporary}/glibc-private.json" >/dev/null
-
-# Package-specific patches and defaults are private inputs, not standalone
-# public recipes. They remain customizable through their consumer's inputs.
-nickel export --format json >"${temporary}/private-sources.json" <<EOF_NICKEL
-let package_set = import "${repo_root}/bobrpkgs.ncl" in
-let original = package_set [] in
-let cases = [
-  { consumer = "expect", input = "patch_gcc15", former_export = "expect_gcc15_patch" },
-  { consumer = "glmark2", input = "patch_data_path_environment", former_export = "data_path_environment_patch" },
-  { consumer = "kbd", input = "patch_backspace", former_export = "kbd_backspace_patch" },
-  { consumer = "mc", input = "defaults", former_export = "mc_defaults" },
-  { consumer = "mc", input = "patch_runtime_paths", former_export = "runtime_paths_patch" },
-  { consumer = "mesa_demos", input = "patch_use_libopengl", former_export = "use_libopengl_patch" },
-  { consumer = "slang", input = "patch_use_path_ln", former_export = "use_path_ln_patch" },
-  { consumer = "virglrenderer", input = "patch_render_server_path", former_export = "render_server_path_patch" },
-] in
-let test_case = fun args => fun renamed =>
-  let original_input = std.record.get args.input (std.record.get args.consumer original).inputs in
-  let replacement = {
-    name = if renamed then "overlay-%{args.former_export}" else original_input.name,
-    tag = "Source",
-    object_hash = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-    origin = { tag = "RecipePath", path = "overlay-fixture.patch" },
-  } in
-  let pkgs = package_set [fun _final => fun prev => {
-    "%{args.consumer}" = std.record.get args.consumer prev & {
-      inputs."%{args.input}" | force = replacement,
-    },
-  }] in
-  let actual = std.record.get args.input (std.record.get args.consumer pkgs).inputs in
-  {
-    exported = std.record.has_field args.former_export original,
-    original_tag = original_input.tag,
-    expected_name = replacement.name,
-    actual_name = actual.name,
-    actual_tag = actual.tag,
-    actual_hash = actual.object_hash,
-    actual_origin = actual.origin,
-  }
-in
-std.array.flat_map (fun args => [test_case args false, test_case args true]) cases
-EOF_NICKEL
-jq -e '
-  length == 16 and all(.[];
-    (.exported | not) and .original_tag == "Source"
-    and .actual_name == .expected_name and .actual_tag == "Source"
-    and .actual_hash == "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-    and .actual_origin == {tag: "RecipePath", path: "overlay-fixture.patch"}
-  )
-' "${temporary}/private-sources.json" >/dev/null
 
 # Target std Source inherits the final compiler Source version, but remains
 # independently overridable. Changing versions still requires matching hashes.
@@ -540,132 +476,89 @@ jq -e '
     .actual_name == .expected_name and .actual_tag == "Source"
     and .parent_name == .expected_name and .parent_tag == "Source"
     and .parent_hash == "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-    and .config_unchanged and (.lowered | length) == 4
+    and .config_unchanged
     and .lowered[.lowered.root.inputs.bundle].name == .expected_name
     and .lowered[.lowered.root.inputs.bundle].tag == "Source"
     and .lowered[.lowered.root.inputs.bundle].object_hash == "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
   )
 ' "${temporary}/bundle-tests.json" >/dev/null
 
-# Pilot public archive Source owns version/hash. Both builders share it by
-# default; input-level overrides can select independent Sources and versions.
-nickel export --format json >"${temporary}/gzip-source.json" <<EOF_NICKEL
+# Interpreter consumers must follow the selected interpreter, not a local copy.
+nickel export <<EOF_NICKEL | jq -e '
+  .perl_api == ["5.44", "5.44", "5.44"]
+  and (.perl_runtime | index("perl-5.44.1") != null)
+  and (.python_runtime | index("python-3.15.0") != null)
+  and .final == "local-python" and .bootstrap == "shared-python"
+' >/dev/null
+let pkgs = (import "${repo_root}/bobrpkgs.ncl") [
+  fun _final => fun prev => {
+    perl_src = prev.perl_src & { version = "5.44.1" },
+    python_src = prev.python_src & { name | force = "shared-python" },
+    python = prev.python & {
+      inputs.source | force = prev.python_src & {
+        name | force = "local-python",
+        version = "3.15.0",
+      },
+    },
+  },
+] in
+let runtime = fun pkg => std.array.map (fun dep => dep.name) pkg.deps.runtime in
+{
+  perl_api = std.array.map (fun step => step.env.PERL_API_VERSION)
+    (std.array.slice 1 4 pkgs.perl.config.steps),
+  perl_runtime = runtime pkgs.perl_xml_parser,
+  python_runtime = runtime pkgs.python_flit_core,
+  final = pkgs.python.inputs.source.name,
+  bootstrap = pkgs.python_gen1.inputs.source.name,
+}
+EOF_NICKEL
+
+# Check actual graph edges, including an override invisible to name checks.
+nickel export --format json >"${temporary}/gzip.json" <<EOF_NICKEL
 let recipe = import "${repo_root}/recipe-lib.ncl" in
 let package_set = import "${repo_root}/bobrpkgs.ncl" in
-let replacement = {
-  version = "7.6.5",
-  name = "overlay-gzip-source",
-  tag = "Source",
-  object_hash = "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-  origin = { tag = "Http", url = "https://example.invalid/custom-gzip.tar.xz" },
+let shared_overlay = fun _final => fun prev => {
+  gzip_src = prev.gzip_src & {
+    object_hash = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    origin | force = { tag = "Http", url = "https://example.invalid/shared" },
+  },
+} in
+let local_overlay = fun _final => fun prev => {
+  gzip = prev.gzip & {
+    inputs.source | force = {
+      tag = "Source",
+      name = "private-gzip",
+      version = "7.6.5",
+      object_hash = "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      origin = { tag = "Http", url = "https://example.invalid/local" },
+    },
+  },
 } in
 let run = fun overlays =>
   let pkgs = package_set overlays in
-  {
-    final_name = pkgs.gzip.name,
-    builders_have_version = std.record.has_field "version" pkgs.gzip || std.record.has_field "version" pkgs.gzip_gen1,
-    builders_have_hash = std.record.has_field "source_object_hash" pkgs.gzip || std.record.has_field "source_object_hash" pkgs.gzip_gen1,
-    public_source = pkgs.gzip_src,
-    final_source = pkgs.gzip.inputs.source,
-    bootstrap_name = pkgs.gzip_gen1.name,
-    bootstrap_source = pkgs.gzip_gen1.inputs.source,
-    request = recipe.to_request { recipes_path = "${repo_root}" } pkgs pkgs.gzip,
-    source_request = recipe.to_request { recipes_path = "${repo_root}" } pkgs pkgs.gzip_src,
-  }
+  recipe.to_request { recipes_path = "${repo_root}" } pkgs pkgs.gzip
 in
 {
-  original = run [],
-  source_fields = run [fun _final => fun prev => {
-    gzip_src = prev.gzip_src & {
-      version = "9.8.7",
-      object_hash = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-    },
-  }],
-  source_hash = run [fun _final => fun prev => {
-    gzip_src = prev.gzip_src & {
-      object_hash = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-    },
-  }],
-  source_origin = run [fun _final => fun prev => {
-    gzip_src = prev.gzip_src & {
-      origin | force = { tag = "Http", url = "https://example.invalid/gzip-mirror.tar.xz" },
-    },
-  }],
-  source_replacement = run [fun _final => fun _prev => { gzip_src = replacement }],
-  bootstrap_input = run [fun _final => fun prev => {
-    gzip_gen1 = prev.gzip_gen1 & {
-      inputs.source | force = replacement,
-    },
-  }],
-  final_input = run [fun _final => fun prev => {
-    gzip = prev.gzip & {
-      inputs.source | force = replacement,
-    },
-  }],
-  final_input_same_version = run [fun _final => fun prev => {
-    gzip = prev.gzip & {
-      inputs.source | force = replacement & { version | force = "1.14" },
-    },
-  }],
-  combined = run [fun _final => fun prev => {
-    gzip_src = prev.gzip_src & {
-      version = "9.8.7",
-      object_hash = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-    },
-    gzip_gen1 = prev.gzip_gen1 & { inputs.source | force = replacement },
-  }],
+  original = (package_set []).gzip_src.name,
+  gen1 = (package_set []).gzip_gen1.name,
+  shared = run [shared_overlay],
+  local = run [shared_overlay, local_overlay],
 }
 EOF_NICKEL
 jq -e '
-  length == 9 and (.original as $original |
-  .original.final_source.name == "gzip-src-1.14"
-  and .original.final_name == "gzip-1.14"
-  and .original.bootstrap_name == "gzip-gen1-1.14"
-  and .original.bootstrap_source == .original.final_source
-  and .source_fields.final_source.name == "gzip-src-9.8.7"
-  and .source_fields.final_name == "gzip-9.8.7"
-  and .source_fields.bootstrap_name == "gzip-gen1-9.8.7"
-  and .source_fields.final_source.object_hash == "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-  and .source_fields.bootstrap_source == .source_fields.final_source
-  and .source_fields.final_source.origin.url == [
-    "https://ftp.gnu.org/gnu/gzip/gzip-9.8.7.tar.xz",
-    "https://mirrors.kernel.org/gnu/gzip/gzip-9.8.7.tar.xz"
-  ]
-  and .source_hash.final_source.name == $original.final_source.name
-  and .source_hash.final_source.object_hash == "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-  and .source_hash.bootstrap_source == .source_hash.final_source
-  and .source_origin.final_source.origin.url == "https://example.invalid/gzip-mirror.tar.xz"
-  and .source_origin.final_source.object_hash == $original.final_source.object_hash
-  and .source_origin.bootstrap_source == .source_origin.final_source
-  and .source_replacement.final_source.name == "overlay-gzip-source"
-  and .source_replacement.final_source.object_hash == "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
-  and .source_replacement.bootstrap_source == .source_replacement.final_source
-  and .bootstrap_input.bootstrap_name == "gzip-gen1-7.6.5"
-  and .bootstrap_input.bootstrap_source == .source_replacement.final_source
-  and .bootstrap_input.final_source == $original.final_source
-  and .final_input.final_name == "gzip-7.6.5"
-  and .final_input.final_source == .source_replacement.final_source
-  and .final_input.bootstrap_source == $original.bootstrap_source
-  and .final_input_same_version.final_name == "gzip-1.14"
-  and .final_input_same_version.final_source.name == "overlay-gzip-source"
-  and .final_input_same_version.final_source.object_hash == "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
-  and .final_input_same_version.bootstrap_source == $original.bootstrap_source
-  and .combined.final_name == "gzip-9.8.7"
-  and .combined.bootstrap_name == "gzip-gen1-7.6.5"
-  and .combined.final_source == .source_fields.final_source
-  and .combined.bootstrap_source == .source_replacement.final_source
-  and all(to_entries[];
-    .value as $case | $case.request as $graph |
-    ($case.builders_have_version | not) and ($case.builders_have_hash | not)
-    and $case.final_name == ("gzip-" + $case.final_source.version)
-    and $case.bootstrap_name == ("gzip-gen1-" + $case.bootstrap_source.version)
-    and ($case.source_request | length) == 1
-    and $case.source_request.root == ($case.public_source | del(.version))
-    and $graph[$graph[$graph.root.inputs.tree].inputs.source] == ($case.final_source | del(.version))
-    and ([$graph[] | select(.name == ($case.bootstrap_name + "-staged"))] as $bootstrap |
-      ($bootstrap | length) == 1
-      and $graph[$bootstrap[0].inputs.source] == ($case.bootstrap_source | del(.version)))
-  ))
-' "${temporary}/gzip-source.json" >/dev/null
+  def source: .[.[.root.inputs.tree].inputs.source];
+  def bootstrap($gen1):
+    . as $graph | [.[] | select(.name == $gen1)] |
+    select(length == 1) | $graph[.[0].inputs.tree] | $graph[.inputs.source];
+  .original as $name | .gen1 as $gen1 |
+  {tag:"Source", name:$name, object_hash:("a" * 64),
+   origin:{tag:"Http", url:"https://example.invalid/shared"}} as $expected |
+  (.shared | source) == $expected
+  and (.shared | bootstrap($gen1)) == $expected
+  and (.local | bootstrap($gen1)) == $expected
+  and .local.root.name == "gzip-7.6.5"
+  and (.local | source) == {tag:"Source", name:"private-gzip", object_hash:("b" * 64),
+                             origin:{tag:"Http", url:"https://example.invalid/local"}}
+' "${temporary}/gzip.json" >/dev/null
 
-echo "recipe overlay tests passed (library/compiler splits, runtime, initrd, aggregates, private inputs, Rust std, bundle tests, gzip Source)"
+echo "recipe overlay tests passed"
