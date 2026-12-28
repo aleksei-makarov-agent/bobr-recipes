@@ -6,10 +6,10 @@ let branch = recipe.version_prefix 2 in
 
 fun pkgs =>
   let gdk_pixbuf_src = {
-    version | default = "2.44.7",
+    version | default = "2.44.8",
     name = "gdk-pixbuf-src-%{version}",
     tag = "Source",
-    object_hash | default = "172f80e3626ec31520a970400f1a3694e04718f6c2cd2885f75250fb5a6995a4",
+    object_hash | default = "919f529512961a12e81cd4b4b466a48c3933469e7f9a310c6513cd4fb252ba3c",
     origin = {
       tag = "Http",
       url = "https://download.gnome.org/sources/gdk-pixbuf/%{branch version}/gdk-pixbuf-%{version}.tar.xz",
