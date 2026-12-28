@@ -1,3 +1,4 @@
+let recipe = import "../recipe-lib.ncl" in
 # pygobject -- Python bindings for GObject-Introspection (the `gi` module). Not
 # part of the GNOME session runtime; we build it purely as a build tool, because
 # gweather-locations' Locations.bin generator runs `python3` with
@@ -6,14 +7,16 @@
 # dependency set to python + glib + libffi.
 # Configure version and hash through `pkgs.pygobject_src`.
 fun pkgs =>
+  let series = recipe.version_prefix 2 in
+
   let pygobject_src = {
-    version | default = "3.56.3",
+    version | default = "3.58.2",
     name = "pygobject-src-%{version}",
     tag = "Source",
-    object_hash | default = "12760e4a0e3d04b6eb95e06f7a27e362c826d567ea613373a92c003b6c70d2d6",
+    object_hash | default = "8247a76cf09b259e604d2d57320aecd5f4e904c20ce85604030f8678e3ea49e9",
     origin = {
       tag = "Http",
-      url = "https://download.gnome.org/sources/pygobject/3.56/pygobject-%{version}.tar.gz",
+      url = "https://download.gnome.org/sources/pygobject/%{series version}/pygobject-%{version}.tar.gz",
     },
   }
   in
