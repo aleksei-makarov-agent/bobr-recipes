@@ -9,10 +9,10 @@ let series = recipe.version_prefix 2 in
 
 fun pkgs =>
   let libsoup_src = {
-    version | default = "3.6.6",
+    version | default = "3.8.2",
     name = "libsoup-src-%{version}",
     tag = "Source",
-    object_hash | default = "51ed0ae06f9d5a40f401ff459e2e5f652f9a510b7730e1359ee66d14d4872740",
+    object_hash | default = "9e15633566bf262f052a7cd5b873538df83477b966ac5c7ca9705b2d0bad9570",
     origin = {
       tag = "Http",
       url = "https://download.gnome.org/sources/libsoup/%{series version}/libsoup-%{version}.tar.xz",
