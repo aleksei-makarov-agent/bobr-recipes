@@ -4,10 +4,10 @@ fun pkgs =>
   # Both stages share this Source unless an overlay replaces inputs.source
   # on one consumer. Version is recipe metadata, not a Source wire field.
   let gzip_src = {
-    version | default = "1.14",
+    version | default = "1.15",
     name = "gzip-src-%{version}",
     tag = "Source",
-    object_hash | default = "01a7b881bd220bfdf615f97b8718f80bdfd3f6add385b993dcf6efd14e8c0ac6",
+    object_hash | default = "9aa0cc780dec156b8282844833b342ab7cb08c25d2cd9a1869cdd0df31deff48",
     origin = {
       tag = "Http",
       url = [
