@@ -5,10 +5,10 @@
 # Configure version and hash through `pkgs.docutils_src`.
 fun pkgs =>
   let docutils_src = {
-    version | default = "0.21.2",
+    version | default = "0.23.2",
     name = "docutils-src-%{version}",
     tag = "Source",
-    object_hash | default = "3a6b18732edf182daa3cd12775bbb338cf5691468f91eeeb109deff6ebfa986f",
+    object_hash | default = "fec9e0c783ddf63dd47727924e28382f5ba2ceae089eb68f150781cd8c4a8bee",
     origin = {
       tag = "Http",
       url = "https://files.pythonhosted.org/packages/source/d/docutils/docutils-%{version}.tar.gz",
