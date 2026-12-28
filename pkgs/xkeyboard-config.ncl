@@ -1,9 +1,9 @@
 fun pkgs =>
   let xkeyboard_config_src = {
-    version | default = "2.44",
+    version | default = "2.48",
     name = "xkeyboard-config-src-%{version}",
     tag = "Source",
-    object_hash | default = "54d2c33eeebb031d48fa590c543e54c9bcbd0f00386ebc6489b2f47a0da4342a",
+    object_hash | default = "b77041324f0109f77161ee43743fe04baa485866af8460d31e476ad3f7648fd5",
     origin = {
       tag = "Http",
       url = [
