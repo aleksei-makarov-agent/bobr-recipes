@@ -2,10 +2,10 @@
 # backend. Build-only module.
 fun pkgs =>
   let python_wheel_src = {
-    version | default = "0.46.1",
+    version | default = "0.48.0",
     name = "python-wheel-src-%{version}",
     tag = "Source",
-    object_hash | default = "fd477efb5da0f7df1d3c76c73c14394002c844451bd63229d8570f376f5e6a38",
+    object_hash | default = "94800765601e9171bf5d58d066e640662842bcedcbab982b2c90787a2c987322",
     origin = {
       tag = "Http",
       url = "https://files.pythonhosted.org/packages/source/w/wheel/wheel-%{version}.tar.gz",
