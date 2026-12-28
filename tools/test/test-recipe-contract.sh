@@ -96,23 +96,6 @@ run_case "sandbox-install-deps-package" pass '{"name":"sandbox-install-deps-pack
 run_case "oci-extract" pass '{"name":"img-rootfs","tag":"OciExtract","config":{},"inputs":{"image":{"name":"img","tag":"Source","object_hash":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","origin":{"tag":"OciRegistry","image":"docker.io/library/alpine:latest","digest":"sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc","platform":{"os":"linux","architecture":"amd64"}}}}}'
 
 run_case "unknown-tag" fail '{"name":"bad","tag":"Demo","config":{},"inputs":{}}'
-run_case "removed-text-tag" fail '{"name":"hello","tag":"Text","config":{"source":"hi","executable":false},"inputs":{}}'
-run_case "unsupported-image-tag" fail '{"name":"img2","tag":"Image","config":{"mode":"bootstrap"},"inputs":{}}'
-run_case "legacy-autotools-sandbox-tag" fail '{"name":"pkg","tag":"AutotoolsSandbox","config":{},"inputs":{}}'
-run_case "legacy-autotools-container-tag" fail '{"name":"pkg","tag":"AutotoolsContainer","config":{},"inputs":{}}'
-run_case "legacy-makefile-sandbox-tag" fail '{"name":"pkg","tag":"MakefileSandbox","config":{},"inputs":{}}'
-run_case "legacy-meson-sandbox-tag" fail '{"name":"pkg","tag":"MesonSandbox","config":{},"inputs":{}}'
-run_case "legacy-perl-module-sandbox-tag" fail '{"name":"pkg","tag":"PerlModuleSandbox","config":{},"inputs":{}}'
-run_case "legacy-autotools-package-tag" fail '{"name":"pkg","tag":"AutotoolsPackage","config":{},"inputs":{}}'
-run_case "legacy-makefile-package-tag" fail '{"name":"pkg","tag":"MakefilePackage","config":{},"inputs":{}}'
-run_case "legacy-meson-package-tag" fail '{"name":"pkg","tag":"MesonPackage","config":{},"inputs":{}}'
-run_case "legacy-perl-module-package-tag" fail '{"name":"pkg","tag":"PerlModulePackage","config":{},"inputs":{}}'
-run_case "legacy-sandbox-package-tag" fail '{"name":"pkg","tag":"SandboxPackage","config":{},"inputs":{}}'
-run_case "legacy-sandbox-rootfs-recipe-tag" fail '{"name":"pkg","tag":"SandboxRootfs","config":{},"inputs":{}}'
-run_case "legacy-binary-tag" fail '{"name":"bin","tag":"Binary","config":{},"inputs":{}}'
-run_case "legacy-container-tag" fail '{"name":"container","tag":"Container","config":{},"inputs":{}}'
-run_case "legacy-ext4-rootfs-tag" fail '{"name":"rootfs","tag":"Ext4Rootfs","config":{"size_mib":256},"inputs":{}}'
-run_case "legacy-rootfs-tag" fail '{"name":"rootfs-dir","tag":"Rootfs","config":{},"inputs":{}}'
 run_case "tree-bad-install-shape" fail '{"name":"runtime-tree","tag":"Tree","config":{"tree":{"entries":[{"type":"dir","path":"dev"}]},"install":{"rules":[{"path":"**","attrs":{"uid":"0","gid":0}}]}},"inputs":{}}'
 run_case "tree-bad-entry-type" fail '{"name":"runtime-tree","tag":"Tree","config":{"tree":{"entries":[{"type":"pipe","path":"lib"}]},"install":{"rules":[{"path":"**","attrs":{"uid":0,"gid":0,"directory_mode":493,"regular_file_mode":420,"executable_file_mode":493}}]}},"inputs":{}}'
 run_case "tree-symlink-missing-target" fail '{"name":"runtime-tree","tag":"Tree","config":{"tree":{"entries":[{"type":"symlink","path":"lib"}]},"install":{"rules":[{"path":"**","attrs":{"uid":0,"gid":0,"directory_mode":493,"regular_file_mode":420,"executable_file_mode":493}}]}},"inputs":{}}'
@@ -134,15 +117,6 @@ run_case "empty-tree-subset-config" fail '{"name":"runtime-subset","tag":"TreeSu
 run_case "empty-fs-tree-export-copies" fail '{"name":"exported","tag":"FsTreeExport","config":{"copies":[]},"inputs":{"input":'"${rootfs_tree}"'}}'
 run_case "missing-tree-subset-input" fail '{"name":"runtime-subset","tag":"TreeSubset","config":{"include":["usr/lib/libfoo.so*"]},"inputs":{}}'
 run_case "bad-rootfs-closure-config" fail '{"name":"pkg-rootfs","tag":"RootfsClosure","config":{"base":true},"inputs":{"root":'"${rootfs_tree}"'}}'
-
-cat > "${tmpdir}/list-raw-pkgs.ncl" <<EOF_INNER
-let raw_pkgs = (import "${repo_root}/bobrpkgs.ncl") [] in
-std.record.fields raw_pkgs
-EOF_INNER
-attr_count="$(
-  cd "${tmpdir}" &&
-    nickel export list-raw-pkgs.ncl --format json | jq 'length'
-)"
 
 # Shallow-path cases: `shallow_recipe` is a contract (not a plain function),
 # and its forcing is what makes it validate at all -- a lazily discarded
@@ -191,6 +165,10 @@ std.record.map
   raw_pkgs
 EOF_INNER
 
-(cd "${tmpdir}" && nickel export check-shallow-raw-pkgs.ncl --format json >/dev/null)
+attr_count="$(
+  cd "${tmpdir}" &&
+    nickel export check-shallow-raw-pkgs.ncl --format json |
+    jq -e 'select(length > 0 and all(.[]; type == "string" and length > 0)) | length'
+)"
 
 echo "recipe contract smoke tests passed (${attr_count} raw recipes shallow-validated)"

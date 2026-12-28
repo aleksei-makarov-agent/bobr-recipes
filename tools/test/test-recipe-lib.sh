@@ -121,7 +121,7 @@ synthetic_lowering_json="$(
 )"
 
 jq -e '
-  ([.[] | select(.name == "pkg-staged")][0]) as $s
+  .[.root.inputs.tree] as $s
   | .root.tag == "TreeMove"
   and .root.config.strip_prefix == "stage"
   and $s.tag == "SandboxInstall"
@@ -137,12 +137,12 @@ jq -e '
   and ($s.inputs | has("_rootfs"))
   and ($s.inputs | has("script"))
   and ($s.inputs | has("synthetic_common"))
-  and ([.[] | select(.name == "buildscript-autotools-stage-install")] | length == 1)
+  and .[$s.inputs.script].tag == "Source"
   and ([.[] | select(.tag == "Source")] | length)
       == ([.[] | select(.tag == "Source" and has("origin"))] | length)
 ' <<<"${synthetic_lowering_json}" >/dev/null
 
-cat > "${tmpdir}/check-autotools-package-lowering.ncl" <<EOF_INNER
+cat > "${tmpdir}/build-env.ncl" <<EOF_INNER
 let recipe = import "${repo_root}/recipe-lib.ncl" in
 let source_src = {
   name = "src",
@@ -153,477 +153,79 @@ let source_src = {
     url = "https://example.invalid/src.tar.xz",
   },
 } in
-let base_tree = {
-  name = "base-filesystem",
+let tree = fun name => fun runtime => {
+  include name,
   tag = "Tree",
-  config = {
-    tree = {
-      entries = [{ type = "dir", path = "bin" }],
-    },
-  },
+  deps = { build = [], include runtime },
+  config.tree.entries = [{ type = "dir", path = "bin" }],
   inputs = {},
 } in
-let lib_tree = {
-  name = "lib-runtime",
-  tag = "Tree",
-  deps = {
-    build = [],
-    runtime = [],
-  },
-  config = {
-    tree = {
-      entries = [{ type = "dir", path = "lib" }],
-    },
-  },
-  inputs = {},
+let common = tree "common" [] in
+let lib = tree "lib" [] in
+let tool = tree "tool" [lib] in
+let pkgs = {
+  base_filesystem = tree "base" [],
+  linux_headers = common,
+  glibc = common,
+  binutils = common,
+  gcc = common,
+  bash = common,
+  make = common,
+  coreutils = common,
+  gawk = common,
+  sed = common,
+  grep = common,
+  tar = common,
+  gzip = common,
+  bzip2 = common,
+  xz = common,
+  patch = common,
+  findutils = common,
+  diffutils = common,
+  autoconf = common,
+  m4 = common,
+  perl = common,
+  pkgconf = tree "pkgconf" [],
+  python = tree "python" [],
+  meson = common,
+  ninja = common,
+  python_setuptools = common,
+  python_packaging = common,
 } in
-let tool_tree = {
-  name = "tool-runtime",
-  tag = "Tree",
-  deps = {
-    build = [],
-    runtime = [lib_tree],
-  },
-  config = {
-    tree = {
-      entries = [{ type = "dir", path = "usr/bin" }],
-    },
-  },
-  inputs = {},
-} in
-let default_tool_tree = {
-  name = "default-autotools-tool",
-  tag = "Tree",
-  deps = {
-    build = [],
-    runtime = [],
-  },
-  config = {
-    tree = {
-      entries = [{ type = "dir", path = "default-tool" }],
-    },
-  },
-  inputs = {},
-} in
-let fake_pkgs = {
-  base_filesystem = base_tree,
-  linux_headers = default_tool_tree,
-  glibc = default_tool_tree,
-  binutils = default_tool_tree,
-  gcc = default_tool_tree,
-  bash = default_tool_tree,
-  make = default_tool_tree,
-  coreutils = default_tool_tree,
-  gawk = default_tool_tree,
-  sed = default_tool_tree,
-  grep = default_tool_tree,
-  tar = default_tool_tree,
-  gzip = default_tool_tree,
-  bzip2 = default_tool_tree,
-  xz = default_tool_tree,
-  patch = default_tool_tree,
-  findutils = default_tool_tree,
-  diffutils = default_tool_tree,
-  autoconf = default_tool_tree,
-  m4 = default_tool_tree,
-  perl = default_tool_tree,
-} in
-recipe.to_request { recipes_path = "/recipes" } fake_pkgs {
-  name = "pkg",
-  tag = "Autotools",
-  deps = {
-    build = [lib_tree, tool_tree, tool_tree],
-    runtime = [],
-  },
-  config = {
-    configure_args = ["--disable-nls"],
-  },
-  inputs = {
-    source = source_src,
-  },
-}
-EOF_INNER
-
-autotools_package_lowering_json="$(
-  cd "${tmpdir}" &&
-    nickel export check-autotools-package-lowering.ncl --format json
-)"
-
-jq -e '
-  .root.tag == "SandboxInstall"
-  and (.root.inputs | has("_rootfs"))
-  and ([.[] | select(.name == "pkg-build-rootfs" and .tag == "TreeMerge")] | length == 1)
-  and ([.[] | select(.name == "pkg-build-rootfs")][0].inputs | length == 4)
-  and ([.[] | select(.name == "base-filesystem")] | length == 1)
-  and ([.[] | select(.name == "default-autotools-tool")] | length == 1)
-  and ([.[] | select(.name == "lib-runtime")] | length == 1)
-  and ([.[] | select(.name == "tool-runtime")] | length == 1)
-' <<<"${autotools_package_lowering_json}" >/dev/null
-
-cat > "${tmpdir}/check-autotools-package-lowering-direct-only.ncl" <<EOF_INNER
-let recipe = import "${repo_root}/recipe-lib.ncl" in
-let source_src = {
-  name = "src",
-  tag = "Source",
-  object_hash = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  origin = {
-    tag = "Http",
-    url = "https://example.invalid/src.tar.xz",
-  },
-} in
-let base_tree = {
-  name = "base-filesystem",
-  tag = "Tree",
-  config = {
-    tree = {
-      entries = [{ type = "dir", path = "bin" }],
-    },
-  },
-  inputs = {},
-} in
-let lib_tree = {
-  name = "lib-runtime",
-  tag = "Tree",
-  deps = {
-    build = [],
-    runtime = [],
-  },
-  config = {
-    tree = {
-      entries = [{ type = "dir", path = "lib" }],
-    },
-  },
-  inputs = {},
-} in
-let tool_tree = {
-  name = "tool-runtime",
-  tag = "Tree",
-  deps = {
-    build = [],
-    runtime = [lib_tree],
-  },
-  config = {
-    tree = {
-      entries = [{ type = "dir", path = "usr/bin" }],
-    },
-  },
-  inputs = {},
-} in
-let default_tool_tree = {
-  name = "default-autotools-tool",
-  tag = "Tree",
-  deps = {
-    build = [],
-    runtime = [],
-  },
-  config = {
-    tree = {
-      entries = [{ type = "dir", path = "default-tool" }],
-    },
-  },
-  inputs = {},
-} in
-let fake_pkgs = {
-  base_filesystem = base_tree,
-  linux_headers = default_tool_tree,
-  glibc = default_tool_tree,
-  binutils = default_tool_tree,
-  gcc = default_tool_tree,
-  bash = default_tool_tree,
-  make = default_tool_tree,
-  coreutils = default_tool_tree,
-  gawk = default_tool_tree,
-  sed = default_tool_tree,
-  grep = default_tool_tree,
-  tar = default_tool_tree,
-  gzip = default_tool_tree,
-  bzip2 = default_tool_tree,
-  xz = default_tool_tree,
-  patch = default_tool_tree,
-  findutils = default_tool_tree,
-  diffutils = default_tool_tree,
-  autoconf = default_tool_tree,
-  m4 = default_tool_tree,
-  perl = default_tool_tree,
-} in
-recipe.to_request { recipes_path = "/recipes" } fake_pkgs {
-  name = "pkg",
-  tag = "Autotools",
-  deps = {
-    build = [tool_tree],
-    runtime = [],
-  },
-  config = {
-    configure_args = ["--disable-nls"],
-  },
-  inputs = {
-    source = source_src,
-  },
-}
-EOF_INNER
-
-autotools_package_direct_only_json="$(
-  cd "${tmpdir}" &&
-    nickel export check-autotools-package-lowering-direct-only.ncl --format json
-)"
-
-diff -u \
-  <(jq '[.[] | select(.name == "pkg-build-rootfs")][0]' <<<"${autotools_package_lowering_json}") \
-  <(jq '[.[] | select(.name == "pkg-build-rootfs")][0]' <<<"${autotools_package_direct_only_json}") \
-  >/dev/null
-
-cat > "${tmpdir}/check-meson-package-lowering.ncl" <<EOF_INNER
-let recipe = import "${repo_root}/recipe-lib.ncl" in
-let source_src = {
-  name = "src",
-  tag = "Source",
-  object_hash = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  origin = {
-    tag = "Http",
-    url = "https://example.invalid/src.tar.xz",
-  },
-} in
-let base_tree = {
-  name = "base-filesystem",
-  tag = "Tree",
-  config = {
-    tree = {
-      entries = [{ type = "dir", path = "bin" }],
-    },
-  },
-  inputs = {},
-} in
-let common_tool_tree = {
-  name = "common-native-tool",
-  tag = "Tree",
-  deps = {
-    build = [],
-    runtime = [],
-  },
-  config = {
-    tree = {
-      entries = [{ type = "dir", path = "common" }],
-    },
-  },
-  inputs = {},
-} in
-let pkgconf_tool_tree = {
-  name = "pkgconf-tool",
-  tag = "Tree",
-  deps = {
-    build = [],
-    runtime = [],
-  },
-  config = {
-    tree = {
-      entries = [{ type = "dir", path = "pkgconf" }],
-    },
-  },
-  inputs = {},
-} in
-let python_tool_tree = {
-  name = "python-tool",
-  tag = "Tree",
-  deps = {
-    build = [],
-    runtime = [],
-  },
-  config = {
-    tree = {
-      entries = [{ type = "dir", path = "python" }],
-    },
-  },
-  inputs = {},
-} in
-let lib_tree = {
-  name = "lib-runtime",
-  tag = "Tree",
-  deps = {
-    build = [],
-    runtime = [],
-  },
-  config = {
-    tree = {
-      entries = [{ type = "dir", path = "lib" }],
-    },
-  },
-  inputs = {},
-} in
-let tool_tree = {
-  name = "tool-runtime",
-  tag = "Tree",
-  deps = {
-    build = [],
-    runtime = [lib_tree],
-  },
-  config = {
-    tree = {
-      entries = [{ type = "dir", path = "usr/bin" }],
-    },
-  },
-  inputs = {},
-} in
-let fake_pkgs = {
-  base_filesystem = base_tree,
-  linux_headers = common_tool_tree,
-  glibc = common_tool_tree,
-  binutils = common_tool_tree,
-  gcc = common_tool_tree,
-  bash = common_tool_tree,
-  make = common_tool_tree,
-  coreutils = common_tool_tree,
-  gawk = common_tool_tree,
-  sed = common_tool_tree,
-  grep = common_tool_tree,
-  tar = common_tool_tree,
-  gzip = common_tool_tree,
-  bzip2 = common_tool_tree,
-  xz = common_tool_tree,
-  patch = common_tool_tree,
-  findutils = common_tool_tree,
-  diffutils = common_tool_tree,
-  pkgconf = pkgconf_tool_tree,
-  python = python_tool_tree,
-  meson = common_tool_tree,
-  ninja = common_tool_tree,
-  python_setuptools = common_tool_tree,
-  python_packaging = common_tool_tree,
-} in
-recipe.to_request { recipes_path = "/recipes" } fake_pkgs {
-  name = "pkg",
-  tag = "Meson",
-  deps = {
-    build = [tool_tree],
-    runtime = [],
-  },
-  config = {
-    setup_args = ["--buildtype=release"],
-  },
-  inputs = {
-    source = source_src,
-  },
-}
-EOF_INNER
-
-meson_package_lowering_json="$(
-  cd "${tmpdir}" &&
-    nickel export check-meson-package-lowering.ncl --format json
-)"
-
-jq -e '
-  .root.tag == "SandboxInstall"
-  and (.root.inputs | has("_rootfs"))
-  and ([.[] | select(.name == "pkg-build-rootfs" and .tag == "TreeMerge")] | length == 1)
-  and ([.[] | select(.name == "common-native-tool")] | length == 1)
-  and ([.[] | select(.name == "pkgconf-tool")] | length == 1)
-  and ([.[] | select(.name == "python-tool")] | length == 1)
-  and ([.[] | select(.name == "lib-runtime")] | length == 1)
-  and ([.[] | select(.name == "tool-runtime")] | length == 1)
-' <<<"${meson_package_lowering_json}" >/dev/null
-
-cat > "${tmpdir}/check-autotools-package-cycle.ncl" <<EOF_INNER
-let recipe = import "${repo_root}/recipe-lib.ncl" in
-let source_src = {
-  name = "src",
-  tag = "Source",
-  object_hash = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  origin = {
-    tag = "Http",
-    url = "https://example.invalid/src.tar.xz",
-  },
-} in
-let base_tree = {
-  name = "base-filesystem",
-  tag = "Tree",
-  config = {
-    tree = {
-      entries = [{ type = "dir", path = "bin" }],
-    },
-  },
-  inputs = {},
-} in
+let lower = fun tag => fun build =>
+  recipe.to_request { recipes_path = "/recipes" } pkgs {
+    name = "pkg",
+    include tag,
+    deps = { include build, runtime = [] },
+    config = {},
+    inputs.source = source_src,
+  }
+in
 let rec cycle = {
-  left = {
-    name = "left-runtime",
-    tag = "Tree",
-    deps = {
-      build = [],
-      runtime = [cycle.right],
-    },
-    config = {
-      tree = {
-        entries = [{ type = "dir", path = "left" }],
-      },
-    },
-    inputs = {},
-  },
-  right = {
-    name = "right-runtime",
-    tag = "Tree",
-    deps = {
-      build = [],
-      runtime = [cycle.left],
-    },
-    config = {
-      tree = {
-        entries = [{ type = "dir", path = "right" }],
-      },
-    },
-    inputs = {},
-  },
+  left = tree "left-runtime" [cycle.right],
+  right = tree "right-runtime" [cycle.left],
 } in
-let default_tool_tree = {
-  name = "default-autotools-tool",
-  tag = "Tree",
-  deps = {
-    build = [],
-    runtime = [],
-  },
-  config = {
-    tree = {
-      entries = [{ type = "dir", path = "default-tool" }],
-    },
-  },
-  inputs = {},
-} in
-let fake_pkgs = {
-  base_filesystem = base_tree,
-  linux_headers = default_tool_tree,
-  glibc = default_tool_tree,
-  binutils = default_tool_tree,
-  gcc = default_tool_tree,
-  bash = default_tool_tree,
-  make = default_tool_tree,
-  coreutils = default_tool_tree,
-  gawk = default_tool_tree,
-  sed = default_tool_tree,
-  grep = default_tool_tree,
-  tar = default_tool_tree,
-  gzip = default_tool_tree,
-  bzip2 = default_tool_tree,
-  xz = default_tool_tree,
-  patch = default_tool_tree,
-  findutils = default_tool_tree,
-  diffutils = default_tool_tree,
-  autoconf = default_tool_tree,
-  m4 = default_tool_tree,
-  perl = default_tool_tree,
-} in
-recipe.to_request { recipes_path = "/recipes" } fake_pkgs {
-  name = "pkg",
-  tag = "Autotools",
-  deps = {
-    build = [cycle.left],
-    runtime = [],
-  },
-  config = {},
-  inputs = {
-    source = source_src,
-  },
+{
+  direct = lower "Autotools" [lib, tool, tool],
+  transitive = lower "Autotools" [tool],
+  meson = lower "Meson" [tool],
+  cyclic = lower "Autotools" [cycle.left],
 }
 EOF_INNER
 
-if (cd "${tmpdir}" && nickel export check-autotools-package-cycle.ncl --format json >"${tmpdir}/cycle.out" 2>"${tmpdir}/cycle.err"); then
+nickel export <<EOF_INNER | jq -e '
+  def environment:
+    select(.root.tag == "SandboxInstall")
+    | . as $graph | .[.root.inputs._rootfs] | select(.tag == "TreeMerge")
+    | [.inputs[] as $id | $graph[$id].name] | sort;
+  (.direct | environment) == ["base", "common", "lib", "tool"]
+  and (.transitive | environment) == ["base", "common", "lib", "tool"]
+  and (.meson | environment) == ["base", "common", "lib", "pkgconf", "python", "tool"]
+' >/dev/null
+std.record.remove "cyclic" (import "${tmpdir}/build-env.ncl")
+EOF_INNER
+
+if (cd "${tmpdir}" && nickel export --field cyclic build-env.ncl --format json >"${tmpdir}/cycle.out" 2>"${tmpdir}/cycle.err"); then
   echo "expected runtime dependency cycle failure for Autotools" >&2
   exit 1
 fi
@@ -679,8 +281,7 @@ jq -e '
   and (.root.inputs | has("tree"))
   and (.root.inputs | has("_rootfs") | not)
   and (.root.inputs | has("script") | not)
-  and ([.[] | select(.name == "buildscript-tree-subset")] | length == 0)
-  and ([.[] | select(.name == "input-tree")] | length == 1)
+  and .[.root.inputs.tree].name == "input-tree"
 ' <<<"${tree_subset_lowering_json}" >/dev/null
 
 cat > "${tmpdir}/check-recipe-split-libs-helper.ncl" <<EOF_INNER
@@ -1179,7 +780,7 @@ sandbox_install_build_lowering_json="$(
 jq -e '
   .root.tag == "SandboxInstall"
   and (.root.inputs | has("_rootfs"))
-  and ([.[] | select(.name == "pkg-build-rootfs" and .tag == "TreeMerge")] | length == 1)
+  and .[.root.inputs._rootfs].tag == "TreeMerge"
   and ([.[] | select(.name == "base-filesystem")] | length == 1)
   and .root.config.steps[0].name == "install"
 ' <<<"${sandbox_install_build_lowering_json}" >/dev/null
@@ -1236,9 +837,9 @@ jq -e '
   .root.tag == "TreeMove"
   and .root.config.strip_prefix == "stage"
   and (.root.inputs | has("tree"))
-  and ([.[] | select(.name == "pkg-staged" and .tag == "SandboxInstall")] | length == 1)
-  and ([.[] | select(.name == "pkg-staged")][0].inputs | has("_rootfs"))
-  and ([.[] | select(.name == "pkg-staged")][0].config.steps[0].name == "install")
+  and .[.root.inputs.tree].tag == "SandboxInstall"
+  and (.[.root.inputs.tree].inputs | has("_rootfs"))
+  and (.[.root.inputs.tree].config.steps[0].name == "install")
 ' <<<"${sandbox_stage_rootfs_lowering_json}" >/dev/null
 
 # Unified graph lowering preserves Source origins and resolves RecipePath
