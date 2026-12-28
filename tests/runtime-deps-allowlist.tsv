@@ -14,7 +14,7 @@ bindgen-0.72.1	llvm-bin-22.1.8	bindgen loads libclang dynamically through clang-
 bison-3.8.2	m4-1.4.21	bison executes GNU M4 to expand its parser skeletons
 blueprint-compiler-v0.22.2	glib-2.90.3	blueprintcompiler imports the GLib GI namespace
 blueprint-compiler-v0.22.2	gobject-introspection-1.86.0	blueprintcompiler loads the GIRepository typelib
-blueprint-compiler-v0.22.2	pygobject-3.56.3	blueprintcompiler imports the gi Python module
+blueprint-compiler-v0.22.2	pygobject-3.58.2	blueprintcompiler imports the gi Python module
 dconf-51.0	dbus-1.16.6	dconf-service is activated and contacted through D-Bus
 dejagnu-1.6.3	expect-5.45.4	runtest executes Expect to interpret the test suite
 flex-2.6.4	m4-1.4.21	flex executes GNU M4 to expand its scanner skeleton
@@ -65,7 +65,7 @@ networkmanager-1.56.1	dbus-1.16.6	NetworkManager exposes its public service on t
 networkmanager-1.56.1	polkit-126	NetworkManager delegates privileged authorization to polkit
 perl-xml-parser-2.47	perl-5.44.0	XML::Parser is loaded by the Perl interpreter
 polkit-126	dbus-1.16.6	polkitd provides its authorization service over D-Bus
-pygobject-3.56.3	python-3.13.7	PyGObject is loaded by the Python interpreter
+pygobject-3.58.2	python-3.13.7	PyGObject is loaded by the Python interpreter
 python-flit-core-4.2.0	python-3.13.7	flit_core is loaded by the Python interpreter
 python-jinja2-3.1.6	python-3.13.7	Jinja is loaded by the Python interpreter
 python-jinja2-3.1.6	python-markupsafe-3.0.4	Jinja imports MarkupSafe
