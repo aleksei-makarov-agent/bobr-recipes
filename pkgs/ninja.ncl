@@ -8,10 +8,10 @@ let br = import "../build-rootfs.ncl" in
 
 fun pkgs =>
   let ninja_src = {
-    version | default = "1.13.1",
+    version | default = "1.13.2",
     name = "ninja-src-%{version}",
     tag = "Source",
-    object_hash | default = "f0055ad0369bf2e372955ba55128d000cfcc21777057806015b45e4accbebf23",
+    object_hash | default = "974d6b2f4eeefa25625d34da3cb36bdcebe7fbce40f4c16ac0835fd1c0cbae17",
     origin = {
       tag = "Http",
       url = "https://github.com/ninja-build/ninja/archive/v%{version}/ninja-%{version}.tar.gz",
