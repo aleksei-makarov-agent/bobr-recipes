@@ -60,6 +60,7 @@ tools/test/test-configure.sh
 
 step "repository administration scripts"
 tools/test/test-bobr-repo-script.sh
+tools/test/test-bobr-update-fsobj-hashes.sh
 
 step "recipe contracts"
 tools/test/test-recipe-contract.sh
