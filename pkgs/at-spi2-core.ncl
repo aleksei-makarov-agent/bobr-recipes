@@ -7,10 +7,10 @@ let series = recipe.version_prefix 2 in
 
 fun pkgs =>
   let at_spi2_core_src = {
-    version | default = "2.58.7",
+    version | default = "2.62.2",
     name = "at-spi2-core-src-%{version}",
     tag = "Source",
-    object_hash | default = "62d2ba47f014e58522e86162eeb57f44b21077112139cfd61ab4c34b027f3f6f",
+    object_hash | default = "7ce81820ddf873b8d930177e0790f730f60d22d8e0acee9ba8f75d8202598de3",
     origin = {
       tag = "Http",
       url = "https://download.gnome.org/sources/at-spi2-core/%{series version}/at-spi2-core-%{version}.tar.xz",
