@@ -15,11 +15,11 @@ bison-3.8.2	m4-1.4.21	bison executes GNU M4 to expand its parser skeletons
 blueprint-compiler-v0.22.2	glib-2.90.3	blueprintcompiler imports the GLib GI namespace
 blueprint-compiler-v0.22.2	gobject-introspection-1.86.0	blueprintcompiler loads the GIRepository typelib
 blueprint-compiler-v0.22.2	pygobject-3.56.3	blueprintcompiler imports the gi Python module
-dconf-0.40.0	dbus-1.16.6	dconf-service is activated and contacted through D-Bus
+dconf-51.0	dbus-1.16.6	dconf-service is activated and contacted through D-Bus
 dejagnu-1.6.3	expect-5.45.4	runtest executes Expect to interpret the test suite
 flex-2.6.4	m4-1.4.21	flex executes GNU M4 to expand its scanner skeleton
 gdk-pixbuf-2.44.8	shared-mime-info-2.5.1	GIO MIME sniffing reads the shared MIME database
-gdm-50.1	dconf-0.40.0	GDM uses dconf as its GSettings backend and session launcher
+gdm-50.1	dconf-51.0	GDM uses dconf as its GSettings backend and session launcher
 glmark2-2023.01	libglvnd-1.7.0	glmark2 loads the GLVND EGL and OpenGL dispatch libraries
 glmark2-2023.01	mesa-26.1.4	glmark2 needs Mesa as its EGL and OpenGL vendor implementation
 gdm-50.1	dbus-1.16.6	GDM coordinates login services over the system D-Bus

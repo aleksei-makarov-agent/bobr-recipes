@@ -1,3 +1,4 @@
+let recipe = import "../recipe-lib.ncl" in
 # dconf -- low-level configuration system and the default GSettings backend.
 # Needed as a build tool for gdm (its data/dconf step runs `dconf compile` to
 # build the greeter's locked-down defaults) and at runtime so GNOME settings
@@ -6,14 +7,16 @@
 # pulling in xsltproc/docbook and vapigen.
 # Configure version and hash through `pkgs.dconf_src`.
 fun pkgs =>
+  let series = recipe.version_prefix 1 in
+
   let dconf_src = {
-    version | default = "0.40.0",
+    version | default = "51.0",
     name = "dconf-src-%{version}",
     tag = "Source",
-    object_hash | default = "cf7f22a4c9200421d8d3325c5c1b8b93a36843650c9f95d6451e20f0bcb24533",
+    object_hash | default = "e65c1b7867f836faad9f9ee04acf5c5a6cae2bbc784833fe093207e0cb590248",
     origin = {
       tag = "Http",
-      url = "https://download.gnome.org/sources/dconf/0.40/dconf-%{version}.tar.xz",
+      url = "https://download.gnome.org/sources/dconf/%{series version}/dconf-%{version}.tar.xz",
     },
   }
   in
