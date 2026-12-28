@@ -8,10 +8,10 @@ let branch = recipe.version_prefix 2 in
 
 fun pkgs =>
   let gtk4_src = {
-    version | default = "4.22.4",
+    version | default = "4.24.2",
     name = "gtk4-src-%{version}",
     tag = "Source",
-    object_hash | default = "51bd9f60c7d23a665a556c7364c21fb2e4e282566b3e7e092455e8f910330893",
+    object_hash | default = "05561abc25d1b1400136bf79ab68830cb4b053d1922ae97e551b3f19755bf3cb",
     origin = {
       tag = "Http",
       url = "https://download.gnome.org/sources/gtk/%{branch version}/gtk-%{version}.tar.xz",
