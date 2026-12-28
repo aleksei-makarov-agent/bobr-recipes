@@ -1,3 +1,4 @@
+let recipe = import "../recipe-lib.ncl" in
 # gnome-settings-daemon (gsd) -- the session daemon that applies GNOME settings
 # (power, color, media keys, peripherals, ...). Needed here for two reasons: it
 # installs the org.gnome.settings-daemon.* GSettings schemas that gnome-shell's
@@ -10,14 +11,16 @@
 # upower, geoclue, libgweather, pulseaudio, polkit, libcanberra, libnotify).
 # Configure version and hash through `pkgs.gnome_settings_daemon_src`.
 fun pkgs =>
+  let series = recipe.version_prefix 1 in
+
   let gnome_settings_daemon_src = {
-    version | default = "50.1",
+    version | default = "51.1",
     name = "gnome-settings-daemon-src-%{version}",
     tag = "Source",
-    object_hash | default = "dd2c9730914f0ececa0229dd8a8c2940a57ddeb0802434558d4b164d79cfe05c",
+    object_hash | default = "e7de8d30ae2d63c7a9a21f8f0247219275cbc1d7f5ed09205e4a47642666f6ae",
     origin = {
       tag = "Http",
-      url = "https://download.gnome.org/sources/gnome-settings-daemon/50/gnome-settings-daemon-%{version}.tar.xz",
+      url = "https://download.gnome.org/sources/gnome-settings-daemon/%{series version}/gnome-settings-daemon-%{version}.tar.xz",
     },
   }
   in
