@@ -2,10 +2,10 @@ let recipe = import "../../recipe-lib.ncl" in
 
 fun pkgs =>
   let hwdata_src = {
-    version | default = "0.395",
+    version | default = "0.414",
     name = "hwdata-src-%{version}",
     tag = "Source",
-    object_hash | default = "1166f733c57afa82cfdad56e62ef044835fbc8c99ef65f033e6a5802716b5c66",
+    object_hash | default = "553944a95d4ffedab13745a16a9fa552394f05b273b4a8318b11b0d456b23159",
     origin = {
       tag = "Http",
       url = "https://github.com/vcrhonek/hwdata/archive/refs/tags/v%{version}.tar.gz",
