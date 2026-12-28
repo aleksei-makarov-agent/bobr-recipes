@@ -68,9 +68,9 @@ polkit-126	dbus-1.16.6	polkitd provides its authorization service over D-Bus
 pygobject-3.56.3	python-3.13.7	PyGObject is loaded by the Python interpreter
 python-flit-core-4.2.0	python-3.13.7	flit_core is loaded by the Python interpreter
 python-jinja2-3.1.6	python-3.13.7	Jinja is loaded by the Python interpreter
-python-jinja2-3.1.6	python-markupsafe-3.0.2	Jinja imports MarkupSafe
-python-mako-1.3.12	python-markupsafe-3.0.2	Mako imports MarkupSafe
-python-markupsafe-3.0.2	python-3.13.7	MarkupSafe is loaded by the Python interpreter
+python-jinja2-3.1.6	python-markupsafe-3.0.4	Jinja imports MarkupSafe
+python-mako-1.3.12	python-markupsafe-3.0.4	Mako imports MarkupSafe
+python-markupsafe-3.0.4	python-3.13.7	MarkupSafe is loaded by the Python interpreter
 python-packaging-26.4	python-3.13.7	packaging is loaded by the Python interpreter
 python-pyyaml-6.0.3	python-3.13.7	PyYAML is loaded by the Python interpreter
 python-setuptools-84.2.1	python-3.13.7	setuptools is loaded by the Python interpreter
