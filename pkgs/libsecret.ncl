@@ -8,10 +8,10 @@ let series = recipe.version_prefix 2 in
 
 fun pkgs =>
   let libsecret_src = {
-    version | default = "0.21.7",
+    version | default = "0.21.8.2",
     name = "libsecret-src-%{version}",
     tag = "Source",
-    object_hash | default = "6b452e4750590a2b5617adc40026f28d2f4903de15f1250e1d1c40bfd68ed55e",
+    object_hash | default = "142948339c5b971d8f6a8c7099521f6fd319b6fe73d2694b4e6d3310ed28b6e6",
     origin = {
       tag = "Http",
       url = "https://download.gnome.org/sources/libsecret/%{series version}/libsecret-%{version}.tar.xz",
