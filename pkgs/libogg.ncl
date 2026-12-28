@@ -4,10 +4,10 @@
 # Configure version and hash through `pkgs.libogg_src`.
 fun pkgs =>
   let libogg_src = {
-    version | default = "1.3.5",
+    version | default = "1.3.6",
     name = "libogg-src-%{version}",
     tag = "Source",
-    object_hash | default = "c4d91be36fc8e54deae7575241e03f4211eb102afb3fc0775fbbc1b740016705",
+    object_hash | default = "5c8253428e181840cd20d41f3ca16557a9cc04bad4a3d04cce84808677fa1061",
     origin = {
       tag = "Http",
       url = "https://downloads.xiph.org/releases/ogg/libogg-%{version}.tar.xz",
