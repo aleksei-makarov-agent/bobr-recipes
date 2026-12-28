@@ -3,10 +3,10 @@
 # `source_object_hash` are node fields (overridable), as in linux.ncl.
 fun pkgs =>
   let lcms2_src = {
-    version | default = "2.17",
+    version | default = "2.20",
     name = "lcms2-src-%{version}",
     tag = "Source",
-    object_hash | default = "d11af569e42a1baa1650d20ad61d12e41af4fead4aa7964a01f93b08b53ab074",
+    object_hash | default = "18ff5504fa9cc8a2b1f3591180d90ead16c8a2ea78e530523b46eab70e1ca6b9",
     origin = {
       tag = "Http",
       url = "https://github.com/mm2/Little-CMS/releases/download/lcms%{version}/lcms2-%{version}.tar.gz",
