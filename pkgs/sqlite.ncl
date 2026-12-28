@@ -11,11 +11,11 @@ in
 
 fun pkgs =>
   let sqlite_src = {
-    version | default = "3.54.1",
+    version | default = "3.55.0",
     release_year | default = "2026",
     name = "sqlite-src-%{version}",
     tag = "Source",
-    object_hash | default = "926ef8d3eab93fbf6e06011901273eec076b25594a4e1cdadd50c987f4f6d64e",
+    object_hash | default = "1d9c4569215c99f8e8e1c4a8aa405a89105de45bb1ce010a6bfba9dfa74049e8",
     origin = {
       tag = "Http",
       url = "https://www.sqlite.org/%{release_year}/sqlite-autoconf-%{autoconf_num version}.tar.gz",
