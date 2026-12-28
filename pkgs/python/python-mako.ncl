@@ -2,10 +2,10 @@
 # setuptools backend, MarkupSafe at runtime. Build-only module.
 fun pkgs =>
   let python_mako_src = {
-    version | default = "1.3.12",
+    version | default = "1.4.3",
     name = "python-mako-src-%{version}",
     tag = "Source",
-    object_hash | default = "9f778e93289bd410bb35daadeb4fc66d95a746f0b75777b942088b7fd7af550a",
+    object_hash | default = "cd6537fe88d5fec315c55c2f8529bc4ce7a9a352ad7db3eeaa6a66e2dd4ec37a",
     origin = {
       tag = "Http",
       url = "https://files.pythonhosted.org/packages/source/M/Mako/mako-%{version}.tar.gz",
