@@ -9,10 +9,10 @@ let series = recipe.version_prefix 1 in
 
 fun pkgs =>
   let gnome_desktop_src = {
-    version | default = "44.5",
+    version | default = "51.0",
     name = "gnome-desktop-src-%{version}",
     tag = "Source",
-    object_hash | default = "20e0995a6e3a03e8c1026c5a27bc3f45e69ffcc392ad743dcab6107a541d232f",
+    object_hash | default = "9ebeb9f1769d3c310caeadd921ab34c8f264b92937740518b3bc859a579a6912",
     origin = {
       tag = "Http",
       url = "https://download.gnome.org/sources/gnome-desktop/%{series version}/gnome-desktop-%{version}.tar.xz",
