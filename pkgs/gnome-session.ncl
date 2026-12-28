@@ -10,10 +10,10 @@ fun pkgs =>
   let series = recipe.version_prefix 1 in
 
   let gnome_session_src = {
-    version | default = "50.1",
+    version | default = "51.0",
     name = "gnome-session-src-%{version}",
     tag = "Source",
-    object_hash | default = "6289b6afa44d3e4c999ce5761ff8b2c10ba309f55f9425f2b13f98208c81f6fb",
+    object_hash | default = "5195c4f60542a953ab6ebd288f3785b8e7746292d8c167e0c99d353438a184d1",
     origin = {
       tag = "Http",
       url = "https://download.gnome.org/sources/gnome-session/%{series version}/gnome-session-%{version}.tar.xz",
