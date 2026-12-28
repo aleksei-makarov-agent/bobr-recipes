@@ -1,9 +1,9 @@
 fun pkgs =>
   let cairo_src = {
-    version | default = "1.18.4",
+    version | default = "1.18.6",
     name = "cairo-src-%{version}",
     tag = "Source",
-    object_hash | default = "445ed8208a6e4823de1226a74ca319d3600e83f6369f99b14265006599c32ccb",
+    object_hash | default = "1c767308174337a74694da0f3ec069c271452163a1ef4540964c50c301f157d4",
     origin = {
       tag = "Http",
       url = [
