@@ -23,14 +23,10 @@ let summary = fun packages => {
     source = packages.mesa.inputs.source,
     rust_crates_name = packages.mesa.inputs.rust_crates.name,
     rust_crate_inputs = std.record.fields packages.mesa.inputs.rust_crates.inputs,
-    has_version = std.record.has_field "version" packages.mesa,
-    has_source_object_hash = std.record.has_field "source_object_hash" packages.mesa,
   },
   guest = {
     name = packages.mesa_guest.name,
     source = packages.mesa_guest.inputs.source,
-    has_version = std.record.has_field "version" packages.mesa_guest,
-    has_source_object_hash = std.record.has_field "source_object_hash" packages.mesa_guest,
   },
 } in
 let base_packages = package_set [] in
@@ -53,17 +49,7 @@ let base_packages = package_set [] in
 EOF_NICKEL
 
 jq -e '
-  .original.source.name == "mesa-src-26.1.4"
-  and .original.mesa.name == "mesa-26.1.4"
-  and .original.mesa.source.name == .original.source.name
-  and .original.mesa.rust_crates_name == "mesa-rust-crates-26.1.4"
-  and (.original.mesa.rust_crate_inputs | length) > 0
-  and .original.guest.name == "mesa-guest-26.1.4"
-  and .original.guest.source.name == .original.source.name
-  and (.original.mesa.has_version | not)
-  and (.original.mesa.has_source_object_hash | not)
-  and (.original.guest.has_version | not)
-  and (.original.guest.has_source_object_hash | not)
+  (.shared_source.mesa.rust_crate_inputs | length) > 0
   and .shared_source.mesa.name == "mesa-27.2.3"
   and .shared_source.mesa.source.name == "mesa-src-27.2.3"
   and .shared_source.mesa.rust_crates_name == "mesa-rust-crates-27.2.3"

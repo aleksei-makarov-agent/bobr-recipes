@@ -9,6 +9,7 @@ trap 'rm -rf -- "${temporary}"' EXIT
 checks="${repo_root}/tools/test/linux-source-checks.ncl"
 count="$(nickel export --format json --field count "${checks}")"
 
+(( count > 0 )) || exit 1
 for ((index = 0; index < count; index++)); do
   if ! nickel export --format json >"${temporary}/result.json" 2>"${temporary}/nickel.log" <<EOF_NICKEL
 (import "${checks}").run "${repo_root}" ${index}
