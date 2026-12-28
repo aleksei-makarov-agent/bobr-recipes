@@ -1,9 +1,9 @@
 fun pkgs =>
   let libpng_src = {
-    version | default = "1.6.50",
+    version | default = "1.6.59",
     name = "libpng-src-%{version}",
     tag = "Source",
-    object_hash | default = "4df396518620a7aa3651443e87d1b2862e4e88cad135a8b93423e01706232307",
+    object_hash | default = "d80dd2a38a37f803cb9b6ac7b14bd6e74ddc3b654780a8380bdf93523fdb4389",
     origin = {
       tag = "Http",
       # Canonical SourceForge project path (+ /download fallback), matching the
