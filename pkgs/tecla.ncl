@@ -9,10 +9,10 @@ fun pkgs =>
   let series = recipe.version_prefix 1 in
 
   let tecla_src = {
-    version | default = "50.0",
+    version | default = "51.0",
     name = "tecla-src-%{version}",
     tag = "Source",
-    object_hash | default = "2542acb24850082e0ccf6aa17af9651db71d22f0e233fdbf5ed0cffe2e45bc06",
+    object_hash | default = "ddf1a8555044171d0d84b580d6d541c3c621ae77996f6bc5edde598de2f8625b",
     origin = {
       tag = "Http",
       url = "https://download.gnome.org/sources/tecla/%{series version}/tecla-%{version}.tar.xz",
