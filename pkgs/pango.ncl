@@ -6,10 +6,10 @@ let branch = recipe.version_prefix 2 in
 
 fun pkgs =>
   let pango_src = {
-    version | default = "1.56.4",
+    version | default = "1.58.3",
     name = "pango-src-%{version}",
     tag = "Source",
-    object_hash | default = "17065e2fcc5f5a5bdbffc884c956bfc7c451a96e8c4fb2f8ad837c6413cb5a01",
+    object_hash | default = "bab2411e28bfa926997be9846761ca67f6eb333f57d3bd6ef27fc576f9a38aac",
     origin = {
       tag = "Http",
       url = "https://download.gnome.org/sources/pango/%{branch version}/pango-%{version}.tar.xz",
