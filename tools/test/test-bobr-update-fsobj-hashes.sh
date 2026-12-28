@@ -6,26 +6,17 @@
 
 set -euo pipefail
 
-workspace_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
-recipes_root="${workspace_root}/bobr-recipes"
+recipes_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 source_tool="${recipes_root}/bin/bobr-update-fsobj-hashes.sh"
-fsobj_hash_bin="${workspace_root}/bobr/target/debug/bobr-fsobj-hash"
+fsobj_hash_bin="${BOBR_FSOBJ_HASH:-bobr-fsobj-hash}"
 tmpdir="$(mktemp -d)"
 trap 'rm -rf "${tmpdir}"' EXIT
-
-(
-  cd "${workspace_root}/bobr"
-  cargo build -p fsobj-hash >/dev/null
-)
-
 fixture_repo="${tmpdir}/fixture-recipes"
 mkdir -p "${fixture_repo}/bin"
 tool="${fixture_repo}/bin/bobr-update-fsobj-hashes.sh"
 cp "${source_tool}" "${tool}"
 chmod +x "${tool}"
 
-# Pass the freshly built bobr-fsobj-hash explicitly instead of relying on the
-# test process's PATH.
 run_tool() { "${tool}" --fsobj-hash="${fsobj_hash_bin}" "$@"; }
 
 assert_file_equals() {

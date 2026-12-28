@@ -139,38 +139,39 @@ let values = (import "bobr.values.ncl") & { build.goals = ["custom"] } in
 )
 EOF
 
+cat > bobr.ncl <<'EOF'
+(import "bobr-recipes/config.ncl") { modules = import "bobr-recipes/tools/test/test-remotes.ncl" }
+EOF
 cat >> bobr.values.ncl <<'EOF'
 & {
   build.goals = ["zstd_src", "gzip_src"],
   build.limits.per_host = [{ host = "example.org", limit = 2 }],
   build.providers = [
     'Local { store = "../previous", content = false },
-    'Remote { mappings = false },
-    'Remote { name = "potato", mk_script = true },
+    'Remote { name = "cloud", mappings = false },
+    'Remote { name = "lab", mk_script = true },
     'Local { store = "../previous", mappings = false },
   ],
 }
 EOF
 nickel export outputs.ncl | jq -e --arg store "${store}" \
-  --rawfile key bobr-recipes/config/remotes/signing-key-1.pub.pem \
-  --rawfile ca bobr-recipes/config/remotes/local-repository-ca.cert.pem '
-  select(keys == ["repo-potato.sh", "request", "run_qemu"])
+'
+  select(keys == ["repo-lab.sh", "request", "run_qemu"])
   | .request.content
   | [.goals[] as $id | .nodes[$id].name | split("-")[:2]] == [["zstd", "src"], ["gzip", "src"]]
   and .limits == {per_host: {"example.org": 2}}
   and (
-    [$key] as $keys
-    | {kind: "local", store: ($store + "/../previous")} as $local
+    {kind: "local", store: ($store + "/../previous")} as $local
     | ("local:" + $local.store) as $local_name
-    | {kind: "remote", master_url: "https://192.168.0.169:7070/bobr/master", trusted_keys_pem: $keys,
-        ca_bundle_pem: $ca} as $potato
+    | {kind: "remote", master_url: "https://lab.example.org:7070/bobr/master", trusted_keys_pem: ["lab key"],
+        ca_bundle_pem: "lab CA"} as $lab
     | .secondaries.providers == [
         {name: $local_name, capability: "mappings", backend: $local},
-        {name: "public", capability: "content", backend: {
-          kind: "remote", master_url: "https://bobr.nbg1.your-objectstorage.com/master", trusted_keys_pem: $keys
+        {name: "cloud", capability: "content", backend: {
+          kind: "remote", master_url: "https://bobr.storage.example.org/master", trusted_keys_pem: ["cloud key"]
         }},
-        {name: "potato", capability: "mappings", backend: $potato},
-        {name: "potato", capability: "content", backend: $potato},
+        {name: "lab", capability: "mappings", backend: $lab},
+        {name: "lab", capability: "content", backend: $lab},
         {name: $local_name, capability: "content", backend: ($local + {transfer: "hardlink"})}
       ]
   )
@@ -205,7 +206,7 @@ rg --quiet "Unknown build goal 'unknown_test_goal'" error.log
 
 # Test a custom default goal and a registered remote.
 mkdir extensions
-cp bobr-recipes/config/remotes/signing-key-1.pub.pem extensions/team.pub.pem
+printf 'team key' > extensions/team.pub.pem
 cat > extensions/team.ncl <<'EOF'
 let { mk_remote_module, .. } = import "../bobr-recipes/config/repositories-lib.ncl" in
 mk_remote_module {

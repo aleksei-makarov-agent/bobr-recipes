@@ -46,22 +46,22 @@ unset AWS_PROFILE AWS_SHARED_CREDENTIALS_FILE
 cd -- "$temporary"
 ln -s -- "$repo_root" bobr-recipes
 nickel export > "$temporary/scripts.json" <<EOF
-let evaluate = (import "bobr-recipes/config.ncl") {} in
+let evaluate = (import "bobr-recipes/config.ncl") { modules = import "bobr-recipes/tools/test/test-remotes.ncl" } in
 let result = evaluate {
   meta.work_dir = "${output_dir}",
   meta.entry_path = "${temporary}/bobr.ncl",
   build.goals = ["gzip_src"],
   build.providers = [
     'Local {},
-    'Remote { name = "potato", mappings = false },
-    'Remote { mk_script = true },
-    'Remote { name = "potato", content = false, mk_script = true },
+    'Remote { name = "lab", mappings = false },
+    'Remote { name = "cloud", mk_script = true },
+    'Remote { name = "lab", content = false, mk_script = true },
   ],
 } in
 result.meta.outputs |> std.record.filter (fun name _ => std.string.is_match "^repo-" name)
 EOF
 jq -e --arg dir "$output_dir" '
-  (map(.path) | sort) == [($dir + "/repo-potato.sh"), ($dir + "/repo-public.sh")]
+  (map(.path) | sort) == [($dir + "/repo-cloud.sh"), ($dir + "/repo-lab.sh")]
   and all(.[]; .format == "Text" and .executable == true)
 ' "$temporary/scripts.json" >/dev/null
 
@@ -82,19 +82,19 @@ check_args() {
 export HOME="$temporary/home with spaces"
 secrets="$HOME/.config/bobr"
 cd -- "$store"
-for remote in public potato; do
+for remote in cloud lab; do
   script="$output_dir/repo-$remote.sh"
   jq -ej --arg remote "$remote" '.[] | select(.path | endswith("/repo-\($remote).sh")) | .content' \
     "$temporary/scripts.json" > "$script"
   chmod +x -- "$script"
   bash -n "$script"
   ca_args=()
-  if [[ "$remote" == public ]]; then
-    endpoint=https://nbg1.your-objectstorage.com
-    region=nbg1
-    data_url=https://bobr.nbg1.your-objectstorage.com/
+  if [[ "$remote" == cloud ]]; then
+    endpoint=https://storage.example.org
+    region=north
+    data_url=https://bobr.storage.example.org/
   else
-    endpoint=https://192.168.0.169:7070
+    endpoint=https://lab.example.org:7070
     region=us-east-1
     data_url="$endpoint/bobr/"
     ca_args=(--ca-bundle embedded-pem)
@@ -110,9 +110,9 @@ for remote in public potato; do
   check_call 0 prepare
   check_args prepare "${repository_args[@]}" --master-url "${data_url}master" \
     --data-base-url "$data_url" --store "$store" --output "$candidate" "${trust_args[@]}"
-  cmp -- "$temporary/trusted-key.pem" "$repo_root/config/remotes/signing-key-1.pub.pem"
-  if [[ "$remote" == potato ]]; then
-    cmp -- "$temporary/ca-bundle.pem" "$repo_root/config/remotes/local-repository-ca.cert.pem"
+  cmp -- "$temporary/trusted-key.pem" <(printf '%s' "$remote key")
+  if [[ "$remote" == lab ]]; then
+    cmp -- "$temporary/ca-bundle.pem" <(printf '%s' 'lab CA')
   fi
 
   check_call 0 publish
