@@ -1,10 +1,10 @@
 fun pkgs =>
   # Configure version and hash through pkgs.expat_src.
   let expat_src = {
-    version | default = "2.8.2",
+    version | default = "2.11.0",
     name = "expat-src-%{version}",
     tag = "Source",
-    object_hash | default = "3ad89b8588e6644bd4e49981480d48b21289eebbcd4f0a1a4afb1c29f99b6ab4",
+    object_hash | default = "61e7614b602201c28a189dafee78f5bceaee192bbde46a930752ff09cf5542fa",
     origin =
       let release_tag = "R_" ++ std.string.replace "." "_" version in
       {
