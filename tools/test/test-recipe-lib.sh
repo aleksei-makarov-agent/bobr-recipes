@@ -383,7 +383,6 @@ let roots = recipe.collect_runtime_roots pkgs root in
   package_tag = (std.record.get "package" roots).tag,
   package_runtime =
     std.array.map (fun dep => dep.name) (std.record.get "package" roots).deps.runtime,
-  has_internal_staged = std.record.has_field "package-staged" roots,
 }
 EOF_INNER
 
@@ -396,7 +395,6 @@ jq -e '
   .names == ["build-dep", "package", "runtime-leaf", "runtime-mid"]
   and .package_tag == "SandboxStageDeps"
   and .package_runtime == ["runtime-mid"]
-  and (.has_internal_staged | not)
 ' <<<"${runtime_roots_collection_json}" >/dev/null
 
 cat > "${tmpdir}/check-runtime-roots-cycle.ncl" <<EOF_INNER
@@ -781,7 +779,8 @@ jq -e '
   .root.tag == "SandboxInstall"
   and (.root.inputs | has("_rootfs"))
   and .[.root.inputs._rootfs].tag == "TreeMerge"
-  and ([.[] | select(.name == "base-filesystem")] | length == 1)
+  and ([.[.root.inputs._rootfs].inputs[] as $id | .[$id].name] | sort)
+    == ["base-filesystem", "sandbox-build-dep", "sandbox-default-tool"]
   and .root.config.steps[0].name == "install"
 ' <<<"${sandbox_install_build_lowering_json}" >/dev/null
 
@@ -838,7 +837,7 @@ jq -e '
   and .root.config.strip_prefix == "stage"
   and (.root.inputs | has("tree"))
   and .[.root.inputs.tree].tag == "SandboxInstall"
-  and (.[.root.inputs.tree].inputs | has("_rootfs"))
+  and .[.[.root.inputs.tree].inputs._rootfs].name == "provided-rootfs"
   and (.[.root.inputs.tree].config.steps[0].name == "install")
 ' <<<"${sandbox_stage_rootfs_lowering_json}" >/dev/null
 

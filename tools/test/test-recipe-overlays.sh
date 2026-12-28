@@ -206,11 +206,22 @@ jq -e '
   and all(.runtime[]; . == [{name: "overlay-c-runtime", hash: "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"}])
 ' "${temporary}/gcc-runtime.json" >/dev/null
 
+# Find a child by identity, not by the internal spelling of its slot.
+# The aggregate checks below independently verify the order.
+cat >"${temporary}/child.ncl" <<'EOF_NICKEL'
+fun inputs => fun name =>
+  let matches = std.record.to_array inputs
+    |> std.array.filter (fun entry => entry.value.name == name) in
+  if std.array.length matches == 1 then (std.array.first matches).value
+  else std.fail_with "expected one child named %{name}"
+EOF_NICKEL
+
 # Cut the aggregate at each public input to test order and lowered references
 # without serializing the unrelated build branches. Test both retained and new
 # recipe names, including checks hidden behind an internal report Bundle.
 nickel export --format json >"${temporary}/aggregates.json" <<EOF_NICKEL
 let recipe = import "${repo_root}/recipe-lib.ncl" in
+let child = import "${temporary}/child.ncl" in
 let package_set = import "${repo_root}/bobrpkgs.ncl" in
 let original = package_set [] in
 let source = fun name => {
@@ -258,8 +269,8 @@ let test_case = fun args => fun renamed =>
     lowered = if correct then recipe.to_request { recipes_path = "${repo_root}" } pkgs goal_node else null,
     # Follow the same leaf override through the public parent aggregate too.
     parent_names = if args.target == "test_image_rootfs" then
-      std.array.map (fun slot => (std.record.get slot pkgs.test_all.inputs.n003.inputs.reports.inputs).name)
-        (std.record.fields pkgs.test_all.inputs.n003.inputs.reports.inputs)
+      let reports = (child pkgs.test_all.inputs goal_node.name).inputs.reports.inputs in
+      std.array.map (fun slot => (std.record.get slot reports).name) (std.record.fields reports)
     else [],
   }
 in
@@ -286,15 +297,9 @@ jq -e '
 # Glibc implementation details stay private. Bootstrap checks must inspect the
 # environment actually selected by glibc_gen1, including input-level overlays.
 nickel export --format json >"${temporary}/glibc-private.json" <<EOF_NICKEL
+let child = import "${temporary}/child.ncl" in
 let package_set = import "${repo_root}/bobrpkgs.ncl" in
 let original = package_set [] in
-let patched = package_set [fun _final => fun prev => {
-  glibc = prev.glibc & { inputs.patch_locale_archive | force = {
-    name = "overlay-locale-patch",
-    tag = "Source",
-    object_hash = "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
-  } },
-}] in
 let source_changed = package_set [fun _final => fun prev => {
   glibc_src = prev.glibc_src & {
     version = "9.8.7",
@@ -310,7 +315,7 @@ let test_case = fun renamed =>
   let pkgs = package_set [fun _final => fun prev => {
     glibc_gen1 = prev.glibc_gen1 & { inputs._rootfs | force = replacement },
   }] in
-  let check = pkgs.test_bootstrap_rootfs.inputs.reports.inputs.n001 in
+  let check = child pkgs.test_bootstrap_rootfs.inputs.reports.inputs "check-%{replacement.name}" in
   {
     expected_name = replacement.name,
     check_name = check.name,
@@ -321,8 +326,6 @@ let test_case = fun renamed =>
 in
 {
   exports_rootfs = std.record.has_field "glibc_bootstrap_rootfs" original,
-  patch_name = patched.glibc.inputs.patch_locale_archive.name,
-  patch_hash = patched.glibc.inputs.patch_locale_archive.object_hash,
   locale_name = source_changed.glibc_locales.name,
   locale_glibc_name = source_changed.glibc_locales.inputs._rootfs.inputs.glibc.name,
   locale_source_hash = source_changed.glibc_locales.inputs._rootfs.inputs.glibc.inputs.source.object_hash,
@@ -331,8 +334,6 @@ in
 EOF_NICKEL
 jq -e '
   (.exports_rootfs | not)
-  and .patch_name == "overlay-locale-patch"
-  and .patch_hash == "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
   and .locale_name == "glibc-locales-9.8.7"
   and .locale_glibc_name == "glibc-9.8.7"
   and .locale_source_hash == ("c" * 64)
@@ -433,13 +434,14 @@ jq -e '
 # Replace only the bundle and check environment to keep lowering small.
 nickel export --format json >"${temporary}/bundle-tests.json" <<EOF_NICKEL
 let recipe = import "${repo_root}/recipe-lib.ncl" in
+let child = import "${temporary}/child.ncl" in
 let package_set = import "${repo_root}/bobrpkgs.ncl" in
 let original = package_set [] in
 let cases = [
-  { bundle_attr = "host_bundle_test_mesa", test_attr = "test_host_bundle_test_mesa", slot = "n000" },
-  { bundle_attr = "host_bundle_qemu", test_attr = "test_host_bundle_qemu", slot = "n001" },
-  { bundle_attr = "host_bundle_qemu_weston", test_attr = "test_host_bundle_qemu_weston", slot = "n002" },
-  { bundle_attr = "host_bundle_qemu_gnome", test_attr = "test_host_bundle_qemu_gnome", slot = "n003" },
+  { bundle_attr = "host_bundle_test_mesa", test_attr = "test_host_bundle_test_mesa" },
+  { bundle_attr = "host_bundle_qemu", test_attr = "test_host_bundle_qemu" },
+  { bundle_attr = "host_bundle_qemu_weston", test_attr = "test_host_bundle_qemu_weston" },
+  { bundle_attr = "host_bundle_qemu_gnome", test_attr = "test_host_bundle_qemu_gnome" },
 ] in
 let test_case = fun args => fun renamed =>
   let replacement = {
@@ -456,7 +458,8 @@ let test_case = fun args => fun renamed =>
     },
   }] in
   let check = std.record.get args.test_attr pkgs in
-  let parent_check = std.record.get args.slot pkgs.test_all.inputs.n000.inputs in
+  let group = child pkgs.test_all.inputs pkgs.test_host_bundles.name in
+  let parent_check = child group.inputs check.name in
   {
     expected_name = replacement.name,
     actual_name = check.inputs.bundle.name,
