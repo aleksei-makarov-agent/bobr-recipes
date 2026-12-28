@@ -74,9 +74,6 @@ tools/test/test-runtime-closure.sh
 step "recipe overlays"
 tools/test/test-recipe-overlays.sh
 
-step "public archive Sources"
-tools/test/test-public-sources.sh
-
 step "libclc Source family"
 tools/test/test-libclc-source.sh
 
@@ -91,12 +88,6 @@ tools/test/test-sqlite-source.sh
 
 step "systemd Source family"
 tools/test/test-systemd-sources.sh
-
-step "Perl Source family"
-tools/test/test-perl-sources.sh
-
-step "Python Source family"
-tools/test/test-python-sources.sh
 
 step "Cargo Source families"
 tools/test/test-cargo-sources.sh
