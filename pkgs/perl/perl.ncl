@@ -15,10 +15,10 @@ fun pkgs =>
   in
 
   let perl_src = {
-    version | default = "5.42.2",
+    version | default = "5.44.0",
     name = "perl-src-%{version}",
     tag = "Source",
-    object_hash | default = "0a585eeb9e363c0f80482ddb3571625250c2c86aeb408853e8ea50805cfb14bb",
+    object_hash | default = "505cf43912e9480495c344c70260452e32aa2a73c546a026b3f100053b23ce91",
     origin = {
       tag = "Http",
       url = "https://www.cpan.org/src/5.0/perl-%{version}.tar.xz",

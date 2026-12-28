@@ -63,7 +63,7 @@ meson-1.8.3	ninja-1.13.1	Meson detects and executes Ninja
 mutter-50.3	gsettings-desktop-schemas-50.1	Mutter reads org.gnome.desktop GSettings schemas
 networkmanager-1.56.1	dbus-1.16.6	NetworkManager exposes its public service on the system D-Bus
 networkmanager-1.56.1	polkit-126	NetworkManager delegates privileged authorization to polkit
-perl-xml-parser-2.47	perl-5.42.2	XML::Parser is loaded by the Perl interpreter
+perl-xml-parser-2.47	perl-5.44.0	XML::Parser is loaded by the Perl interpreter
 polkit-126	dbus-1.16.6	polkitd provides its authorization service over D-Bus
 pygobject-3.56.3	python-3.13.7	PyGObject is loaded by the Python interpreter
 python-flit-core-3.12.0	python-3.13.7	flit_core is loaded by the Python interpreter
