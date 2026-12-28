@@ -3,10 +3,10 @@
 # it needs no other backend. Build-only module.
 fun pkgs =>
   let python_flit_core_src = {
-    version | default = "3.12.0",
+    version | default = "4.2.0",
     name = "python-flit-core-src-%{version}",
     tag = "Source",
-    object_hash | default = "18f63100d6f94385c6ed57a72073443e1a71a4acb4339491615d0f16d6ff01b2",
+    object_hash | default = "84e4e4d8fdd45ba2613800a3ebc6834de26d47ec9746efc3719f94181137b460",
     origin = {
       tag = "Http",
       url = "https://files.pythonhosted.org/packages/source/f/flit-core/flit_core-%{version}.tar.gz",

@@ -66,7 +66,7 @@ networkmanager-1.56.1	polkit-126	NetworkManager delegates privileged authorizati
 perl-xml-parser-2.47	perl-5.44.0	XML::Parser is loaded by the Perl interpreter
 polkit-126	dbus-1.16.6	polkitd provides its authorization service over D-Bus
 pygobject-3.56.3	python-3.13.7	PyGObject is loaded by the Python interpreter
-python-flit-core-3.12.0	python-3.13.7	flit_core is loaded by the Python interpreter
+python-flit-core-4.2.0	python-3.13.7	flit_core is loaded by the Python interpreter
 python-jinja2-3.1.6	python-3.13.7	Jinja is loaded by the Python interpreter
 python-jinja2-3.1.6	python-markupsafe-3.0.2	Jinja imports MarkupSafe
 python-mako-1.3.12	python-markupsafe-3.0.2	Mako imports MarkupSafe
