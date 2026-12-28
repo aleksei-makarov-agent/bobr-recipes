@@ -10,10 +10,10 @@ let series = recipe.version_prefix 2 in
 
 fun pkgs =>
   let gcr_src = {
-    version | default = "4.4.0.1",
+    version | default = "4.4.1",
     name = "gcr-src-%{version}",
     tag = "Source",
-    object_hash | default = "0c3c341e49f9f4f2532a4884509804190a0c2663e6120360bb298c5d174a8098",
+    object_hash | default = "c4442c15d4330f17a1f5194df08c576877af68412ab2521446a93bd5e24c931b",
     origin = {
       tag = "Http",
       url = "https://download.gnome.org/sources/gcr/%{series version}/gcr-%{version}.tar.xz",
