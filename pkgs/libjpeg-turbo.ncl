@@ -4,10 +4,10 @@
 # Configure version and hash through `pkgs.libjpeg_turbo_src`.
 fun pkgs =>
   let libjpeg_turbo_src = {
-    version | default = "3.1.0",
+    version | default = "3.2.2",
     name = "libjpeg-turbo-src-%{version}",
     tag = "Source",
-    object_hash | default = "9564c72b1dfd1d6fe6274c5f95a8d989b59854575d4bbee44ade7bc17aa9bc93",
+    object_hash | default = "6d47c2b56790451c118a7a5d6a905c7a0f0ca51ba7adeaf5321f576d95ed385a",
     origin = {
       tag = "Http",
       url = "https://github.com/libjpeg-turbo/libjpeg-turbo/releases/download/%{version}/libjpeg-turbo-%{version}.tar.gz",
