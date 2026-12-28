@@ -51,7 +51,7 @@ libtool-2.6.2	m4-1.4.21	libtoolize executes GNU M4
 libtool-2.6.2	sed-4.10	libtool and libtoolize execute sed
 libxkbcommon-1.13.2	xcompose-data-1.8.13	libxkbcommon reads X11 locale and Compose data
 libxkbcommon-1.13.2	xkeyboard-config-2.44	libxkbcommon reads the XKB rules and symbols database
-llvm-bin-22.1.8	libxml2-2.15.3	LLVM static link metadata exposes LibXml2 for LLVMWindowsManifest
+llvm-bin-22.1.8	libxml2-2.15.4	LLVM static link metadata exposes LibXml2 for LLVMWindowsManifest
 llvm-bin-22.1.8	zstd-1.6.0	LLVMConfig resolves the zstd package for static consumers
 llvm-bin-22.1.8	zstd-static-1.6.0	LLVM static link metadata requires libzstd.a
 man-db-2.13.3	groff-1.25.0	man executes groff or nroff to format manual pages

@@ -6,10 +6,10 @@ let branch = recipe.version_prefix 2 in
 
 fun pkgs =>
   let libxml2_src = {
-    version | default = "2.15.3",
+    version | default = "2.15.4",
     name = "libxml2-src-%{version}",
     tag = "Source",
-    object_hash | default = "78262a6e7ac170d6528ebfe2efccdf220191a5af6a6cd61ea4a9a9a5042c7a07",
+    object_hash | default = "98087fd181d9070724f3fbc65c7377db03038eb92bd882374daff44940138821",
     origin = {
       tag = "Http",
       url = "https://download.gnome.org/sources/libxml2/%{branch version}/libxml2-%{version}.tar.xz",
