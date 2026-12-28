@@ -488,7 +488,9 @@ jq -e '
 
 # Interpreter consumers must follow the selected interpreter, not a local copy.
 nickel export <<EOF_NICKEL | jq -e '
-  .perl_api == ["5.44", "5.44", "5.44"]
+  [.perl_steps[] | select(.name == "configure" or .name == "build" or .name == "install")
+    | [.name, .env.PERL_API_VERSION]]
+  == [["configure", "5.44"], ["build", "5.44"], ["install", "5.44"]]
   and (.perl_runtime | index("perl-5.44.1") != null)
   and (.python_runtime | index("python-3.15.0") != null)
   and .final == "local-python" and .bootstrap == "shared-python"
@@ -507,8 +509,7 @@ let pkgs = (import "${repo_root}/bobrpkgs.ncl") [
 ] in
 let runtime = fun pkg => std.array.map (fun dep => dep.name) pkg.deps.runtime in
 {
-  perl_api = std.array.map (fun step => step.env.PERL_API_VERSION)
-    (std.array.slice 1 4 pkgs.perl.config.steps),
+  perl_steps = pkgs.perl.config.steps,
   perl_runtime = runtime pkgs.perl_xml_parser,
   python_runtime = runtime pkgs.python_flit_core,
   final = pkgs.python.inputs.source.name,

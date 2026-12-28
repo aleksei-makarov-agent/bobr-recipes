@@ -31,7 +31,11 @@ let local = package_set [paired "9.8.7", fun _final => fun prev => {
 }
 EOF_NICKEL
 
-nickel export <<EOF_NICKEL | jq -e '
+nickel export >"${temporary}/result.json" <<EOF_NICKEL
+std.record.remove "mismatch" (import "${temporary}/cargo.ncl")
+EOF_NICKEL
+
+jq -e '
   def pair($name):
     .root.name == "bindgen-9.8.7"
     and .[.root.inputs.source].object_hash == ("a" * 64)
@@ -40,11 +44,30 @@ nickel export <<EOF_NICKEL | jq -e '
   (.paired_graph | pair("bindgen-9.8.7-crates"))
   and (.explicit_graph | pair("explicit-crates"))
   and ([.paired_graph.root.config.steps[].name] | index("bobr_verify_cargo_lock") == null)
-  and ([.glycin_steps[] | select(.name == "bobr_verify_cargo_lock") | [.cwd, .argv]]
-       == [["@{build}/source", ["/bin/sh", "-ec", "cargo metadata --format-version 1 --locked --offline >/dev/null"]]])
-' >/dev/null
-std.record.remove "mismatch" (import "${temporary}/cargo.ncl")
-EOF_NICKEL
+' "${temporary}/result.json" >/dev/null
+
+# Run the preflight with a recording stub, not a real Cargo installation.
+jq -ej '
+  .glycin_steps | map(.name) as $names
+  | select(($names | index("bobr_build")) != null)
+  | select(($names | index("bobr_verify_cargo_lock")) < ($names | index("bobr_build")))
+  | map(select(.name == "bobr_verify_cargo_lock"))
+  | select(length == 1 and .[0].cwd == "@{build}/source")
+  | .[0].argv[] + "\u0000"
+' "${temporary}/result.json" >"${temporary}/argv"
+mapfile -d '' -t command <"${temporary}/argv"
+cat >"${temporary}/cargo" <<'EOF'
+#!/bin/sh
+printf '%s\n' "$@" >>args
+EOF
+chmod +x "${temporary}/cargo"
+(
+  cd "${temporary}"
+  PATH="$PWD" "${command[@]}"
+  [[ "$(head -n1 args)" == metadata ]]
+  grep -Fxq -- --locked args
+  grep -Fxq -- --offline args
+)
 
 if nickel export --field mismatch "${temporary}/cargo.ncl" >/dev/null 2>"${temporary}/error"; then
   echo "bindgen accepted mismatched source/crates versions" >&2
