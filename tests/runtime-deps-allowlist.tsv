@@ -72,7 +72,7 @@ python-jinja2-3.1.6	python-markupsafe-3.0.4	Jinja imports MarkupSafe
 python-mako-1.4.3	python-markupsafe-3.0.4	Mako imports MarkupSafe
 python-markupsafe-3.0.4	python-3.13.7	MarkupSafe is loaded by the Python interpreter
 python-packaging-26.4	python-3.13.7	packaging is loaded by the Python interpreter
-python-pyyaml-6.0.3	python-3.13.7	PyYAML is loaded by the Python interpreter
+python-pyyaml-6.0.5	python-3.13.7	PyYAML is loaded by the Python interpreter
 python-setuptools-84.2.1	python-3.13.7	setuptools is loaded by the Python interpreter
 sdl2-compat-2.32.68	sdl3-3.4.10	sdl2-compat dlopens libSDL3.so.0
 slang-2.3.3	ncurses-libs-6.6	S-Lang reads the ncurses terminfo database directly
