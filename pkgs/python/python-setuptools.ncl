@@ -3,10 +3,10 @@
 # Build-only module.
 fun pkgs =>
   let python_setuptools_src = {
-    version | default = "80.9.0",
+    version | default = "84.2.1",
     name = "python-setuptools-src-%{version}",
     tag = "Source",
-    object_hash | default = "f36b47402ecde768dbfafc46e8e4207b4360c654f1f3bb84475f0a28628fb19c",
+    object_hash | default = "3ff8b3b5492a0aa66960f4419365a86b84e013070d4313e4d4a6894f5d64d6bc",
     origin = {
       tag = "Http",
       url = "https://files.pythonhosted.org/packages/source/s/setuptools/setuptools-%{version}.tar.gz",
