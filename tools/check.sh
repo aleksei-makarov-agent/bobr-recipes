@@ -98,6 +98,9 @@ tools/test/test-linux-sources.sh
 step "Linux build script"
 tools/test/test-linux-build-script.sh
 
+step "EROFS input stream"
+python3 tools/test/test-fs-tree-to-tar.py
+
 step "QEMU runners"
 tools/test/test-qemu-runners.sh
 

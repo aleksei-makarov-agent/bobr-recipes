@@ -157,14 +157,8 @@ in
         },
   },
 
-  # Pack a filesystem tree into a reproducible EROFS image. There is no native
-  # `ErofsRootfs` builder: this lowers to a `Sandbox` that runs `mkfs.erofs`
-  # (from `pkgs.erofs_utils`) over the materialized tree. The build rootfs is the
-  # runtime closure of erofs-utils plus a shell; `mk-erofs.sh` supplies the
-  # reproducibility flags. The `Sandbox` tag captures the result as a plain-object
-  # directory holding a single `erofs-rootfs.erofs` file (the image blob has no
-  # meaningful ownership of its own).
-  #
+  # Sandbox materializes _tree and passes manifest as a file. Both must
+  # select the same node: the manifest, not host inodes, defines sharing.
   # `args`: { name : String, tree : <fs-tree node to pack> }.
   erofs_image = fun pkgs =>
     fun raw_args =>
@@ -179,12 +173,23 @@ in
         },
       }
       in
+      let tar_source = {
+        name = "%{args.name}-tar-script",
+        tag = "Source",
+        object_hash = import "os/fs-tree-to-tar.py.fsobj-hash" as 'Text,
+        origin = {
+          tag = "RecipePath",
+          path = "os/fs-tree-to-tar.py",
+        },
+      }
+      in
       let build_rootfs = {
         name = "%{args.name}-build-rootfs",
         tag = "RootfsClosure",
         config = {},
         inputs = {
           erofs_utils = pkgs.erofs_utils,
+          python = pkgs.python,
           bash = pkgs.bash,
         },
       }
@@ -205,6 +210,8 @@ in
         inputs = {
           _rootfs = build_rootfs,
           _tree = args.tree,
+          manifest = args.tree,
+          tar_script = tar_source,
           script = mkfs_script,
         },
       },
