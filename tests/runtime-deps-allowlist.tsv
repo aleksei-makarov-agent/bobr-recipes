@@ -23,7 +23,7 @@ gdm-51.2	dconf-51.0	GDM uses dconf as its GSettings backend and session launcher
 glmark2-2023.01	libglvnd-1.7.0	glmark2 loads the GLVND EGL and OpenGL dispatch libraries
 glmark2-2023.01	mesa-26.3.3	glmark2 needs Mesa as its EGL and OpenGL vendor implementation
 gdm-51.2	dbus-1.16.6	GDM coordinates login services over the system D-Bus
-gjs-1.88.1	gobject-introspection-1.86.0	GJS loads the base GIRepository typelib at run time
+gjs-1.90.2	gobject-introspection-1.86.0	GJS loads the base GIRepository typelib at run time
 gnome-control-center-51.2.1	gnome-settings-daemon-51.1	settings panels consume GNOME Settings Daemon services
 gnome-control-center-51.2.1	gsettings-desktop-schemas-51.0	settings panels read org.gnome.desktop schemas
 gnome-control-center-51.2.1	tecla-51.0	the keyboard panel executes Tecla as its layout previewer

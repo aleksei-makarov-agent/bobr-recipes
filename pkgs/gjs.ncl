@@ -13,10 +13,10 @@ let series = recipe.version_prefix 2 in
 
 fun pkgs =>
   let gjs_src = {
-    version | default = "1.88.1",
+    version | default = "1.90.2",
     name = "gjs-src-%{version}",
     tag = "Source",
-    object_hash | default = "767bab80e665d672cb00563c25f0b392a9ec8c2996ed1d4454c698b4c2f0a3d9",
+    object_hash | default = "f52c8e3d4185a6436dde44f9f2311684c9afa7eb68a5b2a98e3355343ba6f261",
     origin = {
       tag = "Http",
       url = "https://download.gnome.org/sources/gjs/%{series version}/gjs-%{version}.tar.xz",
