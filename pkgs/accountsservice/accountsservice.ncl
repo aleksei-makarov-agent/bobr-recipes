@@ -7,16 +7,13 @@
 # Configure version and hash through `pkgs.accountsservice_src`.
 fun pkgs =>
   let accountsservice_src = {
-    version | default = "23.13.9",
+    version | default = "26.27.3",
     name = "accountsservice-src-%{version}",
     tag = "Source",
-    object_hash | default = "adda4cdeae24fa0992e7df3ffff9effa7090be3ac233a3edfdf69d5a9c9b924f",
+    object_hash | default = "11de07bcd499c2277f78a6fc830d1437654f3397cc7bbed19c28b3818435ba38",
     origin = {
       tag = "Http",
-      url = [
-        "https://www.freedesktop.org/software/accountsservice/accountsservice-%{version}.tar.xz",
-        "https://deb.debian.org/debian/pool/main/a/accountsservice/accountsservice_%{version}.orig.tar.xz",
-      ],
+      url = "https://gitlab.freedesktop.org/accountsservice/accountsservice/-/archive/%{version}/accountsservice-%{version}.tar.gz",
     },
   }
   in
@@ -27,6 +24,7 @@ fun pkgs =>
     deps = {
       build = [
         pkgs.glib,
+        pkgs.json_c,
         pkgs.polkit,
         pkgs.dbus,
         pkgs.systemd_dev,
@@ -39,6 +37,7 @@ fun pkgs =>
       runtime = [
         pkgs.c_runtime,
         pkgs.glib,
+        pkgs.json_c,
         pkgs.polkit,
         pkgs.dbus,
         pkgs.systemd_libs,
@@ -46,27 +45,30 @@ fun pkgs =>
       ],
     },
     config = {
+      # The builder strips the archive directory used by generate-version.sh.
+      pre_configure = {
+        name = "set_release_version",
+        run_as = "build-user",
+        argv = [
+          "/bin/sh",
+          "-ec",
+          m%"
+            printf '%s\n' "$1" > VERSION
+            sed -i "s/^  version: run_command.*/  version: files('VERSION'),/" meson.build
+          "%,
+          "set_release_version",
+          inputs.source.version,
+        ],
+      },
       setup_args = [
         "--buildtype=release",
         "--libdir=/usr/lib",
         "-Dvapi=false",
+        "-Dtests=false",
       ],
     },
     inputs = {
       source = pkgs.accountsservice_src,
-      # Build fixes: substitute the version literally (our source extraction
-      # strips the accountsservice-<version> directory generate-version.sh reads)
-      # and drop subdir('tests') (the bundled mocklibc does not compile with a
-      # modern gcc). Applied by the synthetic builder (input name matches ^patch).
-      patch_build_fixes = {
-        name = "accountsservice-build-fixes-patch",
-        tag = "Source",
-        object_hash = import "accountsservice-build-fixes.patch.fsobj-hash" as 'Text,
-        origin = {
-          tag = "RecipePath",
-          path = "pkgs/accountsservice/accountsservice-build-fixes.patch",
-        },
-      },
     },
   }
   in
