@@ -1,9 +1,9 @@
 fun pkgs =>
   let qemu_src = {
-    version | default = "11.0.3",
+    version | default = "11.2.0",
     name = "qemu-src-%{version}",
     tag = "Source",
-    object_hash | default = "da5fcffc32762820568b828ed430a728864d34d50b6d2f30358597760cbb0523",
+    object_hash | default = "baae6eac4a6dbeffaff194e23f0fe7f72514480071bb2d0f0e9b70c3b4aaded5",
     origin = {
       tag = "Http",
       url = "https://download.qemu.org/qemu-%{version}.tar.xz",
