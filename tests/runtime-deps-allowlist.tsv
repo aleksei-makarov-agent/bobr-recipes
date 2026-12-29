@@ -10,7 +10,7 @@ autoconf-2.73	grep-3.12	autom4te probes the external M4 executable through grep
 autoconf-2.73	m4-1.4.21	autom4te and autoupdate execute GNU M4
 accountsservice-26.27.3	dbus-1.16.6	AccountsService provides a service on the system D-Bus
 automake-1.20	autoconf-2.73	aclocal executes autom4te and automake executes autoconf
-bindgen-0.73.2	llvm-bin-22.1.8	bindgen loads libclang dynamically through clang-sys
+bindgen-0.73.2	llvm-bin-23.1.8	bindgen loads libclang dynamically through clang-sys
 bison-3.8.2	m4-1.4.21	bison executes GNU M4 to expand its parser skeletons
 blueprint-compiler-v0.22.2	glib-2.90.3	blueprintcompiler imports the GLib GI namespace
 blueprint-compiler-v0.22.2	gobject-introspection-1.86.0	blueprintcompiler loads the GIRepository typelib
@@ -51,9 +51,9 @@ libtool-2.6.2	m4-1.4.21	libtoolize executes GNU M4
 libtool-2.6.2	sed-4.10	libtool and libtoolize execute sed
 libxkbcommon-1.13.3	xcompose-data-1.8.14	libxkbcommon reads X11 locale and Compose data
 libxkbcommon-1.13.3	xkeyboard-config-2.48	libxkbcommon reads the XKB rules and symbols database
-llvm-bin-22.1.8	libxml2-2.15.4	LLVM static link metadata exposes LibXml2 for LLVMWindowsManifest
-llvm-bin-22.1.8	zstd-1.6.0	LLVMConfig resolves the zstd package for static consumers
-llvm-bin-22.1.8	zstd-static-1.6.0	LLVM static link metadata requires libzstd.a
+llvm-bin-23.1.8	libxml2-2.15.4	LLVM static link metadata exposes LibXml2 for LLVMWindowsManifest
+llvm-bin-23.1.8	zstd-1.6.0	LLVMConfig resolves the zstd package for static consumers
+llvm-bin-23.1.8	zstd-static-1.6.0	LLVM static link metadata requires libzstd.a
 man-db-2.13.3	groff-1.25.0	man executes groff or nroff to format manual pages
 mesa-26.1.4	libglvnd-1.7.0	Mesa installs a GLVND vendor library and its registration metadata
 mesa-26.1.4	vulkan-loader-1.4.370.0	Mesa Zink dlopens libvulkan.so.1
