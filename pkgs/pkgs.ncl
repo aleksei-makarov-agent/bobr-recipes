@@ -20,6 +20,7 @@
   import "binutils.ncl",
   import "bison.ncl",
   import "blueprint-compiler.ncl",
+  import "bubblewrap.ncl",
   import "bzip2/bzip2.ncl",
   import "cairo.ncl",
   import "cargo-c/cargo-c.ncl",
