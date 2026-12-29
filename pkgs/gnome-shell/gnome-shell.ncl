@@ -2,19 +2,18 @@ let recipe = import "../../recipe-lib.ncl" in
 # gnome-shell -- the GNOME desktop shell: the mutter-based compositor session UI
 # that gjs runs. Meson build. Links libmutter (compositor), libgjs (JS engine),
 # gtk4, gcr-4, gnome-desktop-4, polkit-agent-1, evolution-data-server
-# (libecal/libedataserver, for the clock/calendar) and at-spi2-core. The
-# NetworkManager, camera (pipewire) and portal-helper features are off, the
-# GTK4/libadwaita extensions app and the man pages/tests too -- we want the shell
-# session, not the full optional surface. systemd integration is on.
+# (libecal/libedataserver, for the clock/calendar) and at-spi2-core.
+# NetworkManager and systemd integration are enabled. Leave the optional
+# camera monitor, portal helper, extension tool, man pages and tests off.
 # Configure version and hash through `pkgs.gnome_shell_src`.
 let series = recipe.version_prefix 1 in
 
 fun pkgs =>
   let gnome_shell_src = {
-    version | default = "50.3",
+    version | default = "51.2",
     name = "gnome-shell-src-%{version}",
     tag = "Source",
-    object_hash | default = "450458c44a26d25a9b84288e12b9005d4c5c44648cfc6b790be19a05de7f1735",
+    object_hash | default = "70c9439d8f1956acafa92e301c3d95f4f113757db2c1273561d046d2eb5f5399",
     origin = {
       tag = "Http",
       url = "https://download.gnome.org/sources/gnome-shell/%{series version}/gnome-shell-%{version}.tar.xz",
@@ -37,6 +36,8 @@ fun pkgs =>
         pkgs.at_spi2_core,
         pkgs.pango,
         pkgs.gdk_pixbuf,
+        pkgs.glycin,
+        pkgs.librsvg,
         pkgs.libxml2,
         pkgs.gsettings_desktop_schemas,
         pkgs.pulseaudio,
@@ -65,9 +66,8 @@ fun pkgs =>
         pkgs.networkmanager,
         pkgs.libnma,
         pkgs.systemd_libs,
-        # librsvg: gnome-shell imports the Rsvg typelib unconditionally
-        # (misc/dependencies.js) and needs the SVG gdk-pixbuf loader; neither is
-        # visible to ldd.
+        # AGENTS: background.js imports gi://Gly; libst links librsvg directly.
+        pkgs.glycin,
         pkgs.librsvg,
         # Icon themes the shell renders with (ldd cannot see them): hicolor is
         # the freedesktop fallback, Adwaita the GNOME default. They live here,
@@ -84,7 +84,6 @@ fun pkgs =>
         "-Dcamera_monitor=false",
         "-Dnetworkmanager=true",
         "-Dportal_helper=false",
-        "-Dextensions_app=false",
         "-Dextensions_tool=false",
         "-Dman=false",
         "-Dtests=false",
@@ -94,19 +93,6 @@ fun pkgs =>
     },
     inputs = {
       source = pkgs.gnome_shell_src,
-      # Drop the vestigial X11 includes from shell-app-usage.c (no X11 symbols
-      # are used); our mutter is Wayland-only, so the X11 headers are not wired
-      # into the build. Applied by the synthetic builder (input name matches
-      # ^patch, so it lands in BOBR_PATCH_INPUTS).
-      patch_no_x11 = {
-        name = "gnome-shell-no-x11-patch",
-        tag = "Source",
-        object_hash = import "gnome-shell-no-x11.patch.fsobj-hash" as 'Text,
-        origin = {
-          tag = "RecipePath",
-          path = "pkgs/gnome-shell/gnome-shell-no-x11.patch",
-        },
-      },
     },
   }
   in
