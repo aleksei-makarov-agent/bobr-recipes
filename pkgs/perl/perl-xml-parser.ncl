@@ -2,10 +2,10 @@
 # Build-only Perl module with a native expat dependency.
 fun pkgs =>
   let perl_xml_parser_src = {
-    version | default = "2.47",
+    version | default = "2.61",
     name = "perl-xml-parser-src-%{version}",
     tag = "Source",
-    object_hash | default = "ad4aae643ec784f489b956abe952432871a622d4e2b5c619e8855accbfc4d1d8",
+    object_hash | default = "d9ff14ec95b1437c28e98767a5999d294f5e37f07447b72c0932d30ab1e74311",
     origin = {
       tag = "Http",
       url = "https://cpan.metacpan.org/authors/id/T/TO/TODDR/XML-Parser-%{version}.tar.gz",
@@ -18,9 +18,12 @@ fun pkgs =>
     tag = "PerlModule",
     deps = {
       build = [
+        pkgs.perl_file_sharedir_install,
+        pkgs.perl_file_sharedir,
         pkgs.expat,
       ],
       runtime = [
+        pkgs.perl_file_sharedir,
         pkgs.perl,
         pkgs.expat,
       ],
