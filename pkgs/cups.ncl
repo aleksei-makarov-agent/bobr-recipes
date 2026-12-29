@@ -6,10 +6,10 @@
 # Configure version and hash through `pkgs.cups_src`.
 fun pkgs =>
   let cups_src = {
-    version | default = "2.4.19",
+    version | default = "2.4.21",
     name = "cups-src-%{version}",
     tag = "Source",
-    object_hash | default = "820984b12a67f98705785aae2dd1347fe0ac097828001d4583ff64574aed6389",
+    object_hash | default = "7ec48cf2a818266a31f8c38cb4c986c689f7776605de83b352a55e7281bea70f",
     origin = {
       tag = "Http",
       url = "https://github.com/OpenPrinting/cups/releases/download/v%{version}/cups-%{version}-source.tar.gz",
