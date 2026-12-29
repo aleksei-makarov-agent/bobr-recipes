@@ -3,10 +3,10 @@
 # Configure version and hash through `pkgs.libgpg_error_src`.
 fun pkgs =>
   let libgpg_error_src = {
-    version | default = "1.61",
+    version | default = "1.62",
     name = "libgpg-error-src-%{version}",
     tag = "Source",
-    object_hash | default = "7a85413f2bc354f4f8aa832b718af122e48965e9e0eb9012ee659c13c6385c93",
+    object_hash | default = "d83366a8b18ed79fcd8225bf5711bf7091edde40728b6a490b8ad0a7c012efd7",
     origin = {
       tag = "Http",
       url = "https://gnupg.org/ftp/gcrypt/libgpg-error/libgpg-error-%{version}.tar.bz2",
