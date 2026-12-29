@@ -1,9 +1,9 @@
 fun pkgs =>
   let erofs_utils_src = {
-    version | default = "1.8.6",
+    version | default = "1.9.4",
     name = "erofs-utils-src-%{version}",
     tag = "Source",
-    object_hash | default = "5b221dc3fd6d151425b30534ede46fb7a90dc233a8659cba0372796b0a066547",
+    object_hash | default = "7d135aa2550326a5acf20f53c518aea5a8900015ce50700044e40f818c31dd80",
     origin = {
       tag = "Http",
       url = "https://git.kernel.org/pub/scm/linux/kernel/git/xiang/erofs-utils.git/snapshot/erofs-utils-%{version}.tar.gz",
