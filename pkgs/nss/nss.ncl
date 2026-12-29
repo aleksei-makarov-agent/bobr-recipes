@@ -20,10 +20,10 @@ fun pkgs =>
 
   # Configure version and hash through pkgs.nss_src.
   let nss_src = {
-    version | default = "3.125",
+    version | default = "3.135",
     name = "nss-src-%{version}",
     tag = "Source",
-    object_hash | default = "1ad541f10da7c58dec01f540ecc44d28cbbc033f741a57473de5a0893d91606d",
+    object_hash | default = "47d7eee0f01d71180545ab3f20b55bbfafca7420ae764b2e0ef3cf5fbf93f819",
     origin =
       let rtm_tag = std.string.replace "." "_" version in
       {
