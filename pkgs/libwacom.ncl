@@ -4,10 +4,10 @@
 # Configure version and hash through `pkgs.libwacom_src`.
 fun pkgs =>
   let libwacom_src = {
-    version | default = "2.19.0",
+    version | default = "2.20.1",
     name = "libwacom-src-%{version}",
     tag = "Source",
-    object_hash | default = "8dd84e75d322aa5f33b2fe781cb67efa5706fedcf483737b4657557f33055a93",
+    object_hash | default = "1749b71f2df795ed4823ff42bb1c46bc98a67d82db6450030736e5a404d75c47",
     origin = {
       tag = "Http",
       url = "https://github.com/linuxwacom/libwacom/releases/download/libwacom-%{version}/libwacom-%{version}.tar.xz",
