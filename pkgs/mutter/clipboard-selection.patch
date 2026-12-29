@@ -1,0 +1,23 @@
+build: Link the selection source with the clipboard session
+
+Mutter 1019a4a8942e built the clipboard session for input capture even
+without remote desktop. Its selection source only needs that session
+and GIO. Build it in the same configurations to resolve the three
+meta_selection_source_remote_* references.
+
+--- a/src/meson.build
++++ b/src/meson.build
+@@ -471,6 +471,4 @@
+     'backends/meta-stream.c',
+     'backends/meta-stream.h',
+-    'core/meta-selection-source-remote.c',
+-    'core/meta-selection-source-remote.h',
+   ]
+ endif
+@@ -481,4 +479,6 @@
+   'compositor/meta-window-actor-wayland.c',
+   'compositor/meta-window-actor-wayland.h',
++  'core/meta-selection-source-remote.c',
++  'core/meta-selection-source-remote.h',
+   'core/meta-service-channel.c',
+   'core/meta-service-channel.h',

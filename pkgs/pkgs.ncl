@@ -173,7 +173,7 @@
   import "mpc.ncl",
   import "mpfr.ncl",
   import "mtdev.ncl",
-  import "mutter.ncl",
+  import "mutter/mutter.ncl",
   import "nasm.ncl",
   import "ncurses.ncl",
   import "nettle.ncl",

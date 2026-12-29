@@ -4,15 +4,15 @@
 # notification and the profiler are all off, which drops those dependencies.
 # The native KMS backend (via logind + udev, EGL/GLES2 from mesa) is on. gvdb is
 # a bundled meson subproject, so it needs no recipe.
-let recipe = import "../recipe-lib.ncl" in
+let recipe = import "../../recipe-lib.ncl" in
 let series = recipe.version_prefix 1 in
 
 fun pkgs =>
   let mutter_src = {
-    version | default = "50.3",
+    version | default = "51.2",
     name = "mutter-src-%{version}",
     tag = "Source",
-    object_hash | default = "25663fa7afc96a4c092448990c0da664b7f04dd8d9f5e3b9be2b498b1b303cb4",
+    object_hash | default = "6dbdcb65e7ee8b7821ca97875347d804ba9207720169eba307a321f025181b3d",
     origin = {
       tag = "Http",
       url = "https://download.gnome.org/sources/mutter/%{series version}/mutter-%{version}.tar.xz",
@@ -30,7 +30,6 @@ fun pkgs =>
         pkgs.glib,
         pkgs.gsettings_desktop_schemas,
         pkgs.graphene,
-        pkgs.glycin,
         pkgs.pixman,
         pkgs.cairo,
         pkgs.pango,
@@ -60,7 +59,6 @@ fun pkgs =>
         pkgs.glib,
         pkgs.gsettings_desktop_schemas,
         pkgs.graphene,
-        pkgs.glycin,
         pkgs.pixman,
         pkgs.cairo,
         pkgs.pango,
@@ -94,12 +92,8 @@ fun pkgs =>
         "-Dprofiler=false",
         "-Ddevkit=disabled",
         "-Dbash_completion=false",
-        # Native KMS backend and its enablers. Desktop GL (libGL/GLX, an X11
-        # path) is off -- our mesa targets GLES2 + EGL for the virgl guest,
-        # which is exactly what the native Wayland backend uses.
-        "-Dnative_backend=true",
-        "-Dlogind=true",
-        "-Dudev=true",
+        # AGENTS: Mutter 51 requires logind and udev for native KMS.
+        # Use GLES2 + EGL for the virgl guest, not desktop GL/GLX.
         "-Dopengl=false",
         "-Dgles2=true",
         "-Degl=true",
@@ -117,6 +111,17 @@ fun pkgs =>
     },
     inputs = {
       source = pkgs.mutter_src,
+      # AGENTS: Since Mutter 1019a4a8 the clipboard session is unconditional
+      # but its selection source is still gated on remote_desktop.
+      patch_clipboard = {
+        name = "mutter-clipboard-selection-patch",
+        tag = "Source",
+        object_hash = import "clipboard-selection.patch.fsobj-hash" as 'Text,
+        origin = {
+          tag = "RecipePath",
+          path = "pkgs/mutter/clipboard-selection.patch",
+        },
+      },
     },
   }
   in

@@ -60,7 +60,7 @@ mesa-26.3.3	vulkan-loader-1.4.370.0	Mesa Zink dlopens libvulkan.so.1
 mesa-demos-9.0.0	mesa-26.3.3	Mesa demos need Mesa as their EGL and OpenGL vendor implementation
 mesa-guest-26.3.3	vulkan-loader-1.4.370.0	Mesa Zink dlopens libvulkan.so.1
 meson-1.13.1	ninja-1.13.2	Meson detects and executes Ninja
-mutter-50.3	gsettings-desktop-schemas-51.0	Mutter reads org.gnome.desktop GSettings schemas
+mutter-51.2	gsettings-desktop-schemas-51.0	Mutter reads org.gnome.desktop GSettings schemas
 networkmanager-1.58.1	dbus-1.16.6	NetworkManager exposes its public service on the system D-Bus
 networkmanager-1.58.1	polkit-128	NetworkManager delegates privileged authorization to polkit
 perl-class-inspector-1.36	perl-5.44.0	Class::Inspector is loaded by the Perl interpreter
