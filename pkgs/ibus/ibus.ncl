@@ -4,11 +4,7 @@
 # Autotools build reduced to the library + introspection + ibus-daemon + the
 # Wayland IM bridge: every GUI/toolkit path (gtk2/3/4, panel UI, setup tool,
 # appindicator, libnotify), X input module (xim), dconf, and the emoji/unicode
-# dictionaries are off. Wayland is kept ON: the shipped Vala-generated
-# tools/main.c unconditionally links libwayland, and it is the right backend for
-# a Wayland GNOME session anyway (protocol sources are pre-generated in the
-# tarball). XFixes/libevdev checks are soft (optional features), so their
-# absence just disables those features rather than failing configure.
+# dictionaries are off. Keep the Wayland backend for GNOME.
 # The internal compose table (embedded in libibus as a GResource) is generated
 # at build time from a Compose file; upstream reads it from libX11's locale data
 # which we do not ship, so we build in-tree and supply a minimal ./Compose via a
@@ -16,10 +12,10 @@
 # Configure version and hash through `pkgs.ibus_src`.
 fun pkgs =>
   let ibus_src = {
-    version | default = "1.5.34",
+    version | default = "1.5.35",
     name = "ibus-src-%{version}",
     tag = "Source",
-    object_hash | default = "12a72210ce5250f8a66df562a75e034e67b2bce74c4df2983dc86d1154894943",
+    object_hash | default = "a4fe45deae5d751a3587a81deebe59e17962286f71af41675894fa2ab96f59f4",
     origin = {
       tag = "Http",
       url = "https://github.com/ibus/ibus/releases/download/%{version}/ibus-%{version}.tar.gz",
@@ -42,6 +38,7 @@ fun pkgs =>
         pkgs.wayland_protocols,
         pkgs.libxkbcommon,
         pkgs.gobject_introspection,
+        pkgs.vala,
         # g-ir-scanner imports distutils (gone in 3.13); setuptools provides it.
         pkgs.python_setuptools,
         pkgs.python,
@@ -60,6 +57,13 @@ fun pkgs =>
     config = {
       # In-tree build so gencomposetable finds ./Compose (from the patch).
       in_tree = true,
+      # AGENTS: The release tarball ships tools/main.c generated with XIM.
+      # Regenerate it with the configured backends to avoid linking Xlib.
+      pre_configure = {
+        name = "regenerate_ibus_cli",
+        run_as = "build-user",
+        argv = ["rm", "tools/ibus_vala.stamp"],
+      },
       configure_args = [
         "--enable-introspection",
         "--disable-gtk2",
@@ -76,8 +80,6 @@ fun pkgs =>
         "--disable-vala",
         "--disable-tests",
         "--disable-gtk-doc",
-        "--disable-python-library",
-        "--disable-python2",
         "--disable-dbus-python-check",
         "--disable-appindicator",
         "--disable-systemd-services",
