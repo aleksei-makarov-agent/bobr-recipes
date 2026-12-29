@@ -2,10 +2,10 @@ let recipe = import "../recipe-lib.ncl" in
 
 fun pkgs =>
   let xcompose_data_src = {
-    version | default = "1.8.13",
+    version | default = "1.8.14",
     name = "xcompose-data-src-%{version}",
     tag = "Source",
-    object_hash | default = "69606f485c2c07c14ef64f75b7bb326d48587af33795d9ab3e607c0b5f94f11c",
+    object_hash | default = "bbc78c46217174655c2b32b138ad119f3ac15f50808b4d0b3a2677a4b1afc950",
     origin = {
       tag = "Http",
       url = [
