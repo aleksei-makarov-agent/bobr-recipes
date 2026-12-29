@@ -13,10 +13,10 @@ fun pkgs =>
   let series = recipe.version_prefix 1 in
 
   let gnome_control_center_src = {
-    version | default = "50.3",
+    version | default = "51.2.1",
     name = "gnome-control-center-src-%{version}",
     tag = "Source",
-    object_hash | default = "06eebb0fd3056c4d8d78bbd3754c96108f381d70b760da423c5024946944287c",
+    object_hash | default = "6dab67eab50ec842ae55c797b180b853b8a8d3f0292cf4325a081fbb5b75ffc1",
     origin = {
       tag = "Http",
       url = "https://download.gnome.org/sources/gnome-control-center/%{series version}/gnome-control-center-%{version}.tar.xz",
