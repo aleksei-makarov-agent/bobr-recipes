@@ -13,10 +13,10 @@ fun pkgs =>
   let series = recipe.version_prefix 1 in
 
   let gdm_src = {
-    version | default = "50.1",
+    version | default = "51.2",
     name = "gdm-src-%{version}",
     tag = "Source",
-    object_hash | default = "770159373512192410f412b5d0c4678ec1573f1ae4b39c81fe75861fe8890174",
+    object_hash | default = "b9e5f940ba8a4a2a488f84f756c1be5b79c520931e054e82db4fe91d37feb03d",
     origin = {
       tag = "Http",
       url = "https://download.gnome.org/sources/gdm/%{series version}/gdm-%{version}.tar.xz",
@@ -31,6 +31,7 @@ fun pkgs =>
       build = [
         pkgs.glib,
         pkgs.accountsservice,
+        pkgs.polkit,
         pkgs.systemd_dev,
         pkgs.libgudev,
         pkgs.json_glib,
@@ -46,6 +47,7 @@ fun pkgs =>
         pkgs.c_runtime,
         pkgs.glib,
         pkgs.accountsservice,
+        pkgs.polkit,
         pkgs.systemd_libs,
         pkgs.libgudev,
         pkgs.json_glib,
@@ -79,18 +81,6 @@ fun pkgs =>
     },
     inputs = {
       source = pkgs.gdm_src,
-      # Removes subdir('docs') (gnome.yelp needs itstool, which we do not ship
-      # and gdm offers no option to disable). Applied by the synthetic builder
-      # (input name matches ^patch).
-      patch_no_docs = {
-        name = "gdm-no-docs-patch",
-        tag = "Source",
-        object_hash = import "gdm-no-docs.patch.fsobj-hash" as 'Text,
-        origin = {
-          tag = "RecipePath",
-          path = "pkgs/gdm/gdm-no-docs.patch",
-        },
-      },
     },
   }
   in
