@@ -54,10 +54,10 @@ in
 
 fun pkgs =>
   let linux_src = {
-    version | default = "6.18.38",
+    version | default = "7.3.11",
     name = "linux-src-%{version}",
     tag = "Source",
-    object_hash | default = "ac26e508abd56e9f8b89872b6e10c49fc823bcc70d8068a5d8504c1a7c4ff045",
+    object_hash | default = "8113b22d40f3b971283e134e5c666b3ad7f3874d9c1e9bbc0356ca3ff6cfc65e",
     origin = {
       tag = "Http",
       url = "https://www.kernel.org/pub/linux/kernel/v%{major_version version}.x/linux-%{version}.tar.xz",
