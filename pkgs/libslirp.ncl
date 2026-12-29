@@ -1,10 +1,10 @@
 fun pkgs =>
   # Configure version and hash through pkgs.libslirp_src.
   let libslirp_src = {
-    version | default = "4.9.3",
+    version | default = "4.9.9",
     name = "libslirp-src-%{version}",
     tag = "Source",
-    object_hash | default = "ee698ca4ce05217ca7d520c7f0b1b1228fd7d32922dd32d1051c347152588417",
+    object_hash | default = "687025a9920bbb2ac22359b7fba0a29f445d2707d40e3177b1c4609f5cadf2e3",
     origin = {
       tag = "Http",
       url = "https://gitlab.freedesktop.org/slirp/libslirp/-/archive/v%{version}/libslirp-v%{version}.tar.gz",
