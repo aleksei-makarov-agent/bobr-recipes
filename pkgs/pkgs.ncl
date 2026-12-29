@@ -106,6 +106,7 @@
   import "lcms2.ncl",
   import "less.ncl",
   import "libadwaita.ncl",
+  import "libarchive.ncl",
   import "libcanberra.ncl",
   import "libcap.ncl",
   import "libclc.ncl",
