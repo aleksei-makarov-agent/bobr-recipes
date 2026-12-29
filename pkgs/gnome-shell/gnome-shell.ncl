@@ -69,6 +69,8 @@ fun pkgs =>
         # AGENTS: background.js imports gi://Gly; libst links librsvg directly.
         pkgs.glycin,
         pkgs.librsvg,
+        # AGENTS: extensionDownloader.js imports gi://GnomeAutoar.
+        pkgs.gnome_autoar,
         # Icon themes the shell renders with (ldd cannot see them): hicolor is
         # the freedesktop fallback, Adwaita the GNOME default. They live here,
         # not on gtk4, because adwaita-icon-theme build-depends on gtk4
