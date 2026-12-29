@@ -2,10 +2,10 @@ let recipe = import "../recipe-lib.ncl" in
 
 fun pkgs =>
   let systemd_src = {
-    version | default = "260.1",
+    version | default = "262.2",
     name = "systemd-src-%{version}",
     tag = "Source",
-    object_hash | default = "11b9821892b75d19af7b21f0f7f4e53636638147faf3e6a4ded78b40cb38993f",
+    object_hash | default = "116432ee9dce9bfef4c7da7963c6de41899ab44197f2876ee99545707a5c7c1f",
     origin = {
       tag = "Http",
       url = "https://github.com/systemd/systemd/archive/v%{version}/systemd-%{version}.tar.gz",
@@ -14,10 +14,10 @@ fun pkgs =>
   in
 
   let systemd_man_pages_src = {
-    version | default = "260.1",
+    version | default = "262.2",
     name = "systemd-man-pages-src-%{version}",
     tag = "Source",
-    object_hash | default = "b0c143b3388afac9e1154facf0821809b396ab86f3f61ddc8028679a7d65d83c",
+    object_hash | default = "24e499dd653c4ca1d9d1b9742587eb3d7bbb82f5d73c3ae4533086e76745594b",
     origin = {
       tag = "Http",
       url = [
@@ -57,7 +57,7 @@ fun pkgs =>
         pkgs.c_runtime,
         pkgs.acl_libs,
         pkgs.libxcrypt_libs,
-        # pam_systemd.so links libpam.so.0 (built once -Dpam=enabled).
+        # AGENTS: pam_systemd.so loads libpam.so.0 via dlopen.
         pkgs.linux_pam_libs,
         pkgs.openssl_libs,
         pkgs.util_linux_libs,
@@ -158,7 +158,7 @@ fun pkgs =>
       deps = {
         build = [],
         # libsystemd-shared contains the enabled ACL, kmod, libcrypt, blkid,
-        # and libmount implementations. These providers are loaded dynamically,
+        # libmount and OpenSSL implementations. These providers load dynamically,
         # so they do not appear in DT_NEEDED. PAM remains full-package-only:
         # pam_systemd.so, which is not part of this split, is its consumer.
         runtime = [
