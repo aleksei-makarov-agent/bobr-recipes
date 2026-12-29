@@ -17,12 +17,12 @@ fun pkgs =>
   let matching_version = cargo.matching_version "glycin" in
 
   let glycin_src = {
-    version | default = "2.1.5",
+    version | default = "2.2.6",
     name = "glycin-src-%{version}",
     tag = "Source",
     object_hash
       | default
-      = "6c09757ee906330a60b6705753aa56bca007ad219b95e6e3537510d41bc341c8",
+      = "6a114aa1117ec2d7bd578c8cefd235d993304dedfd1a62575dc31be9a146b791",
     origin = {
       tag = "Http",
       url = "https://download.gnome.org/sources/glycin/%{series version}/glycin-%{version}.tar.xz",
@@ -31,7 +31,7 @@ fun pkgs =>
   in
 
   let glycin_crates = {
-    version | default = "2.1.5",
+    version | default = "2.2.6",
     cargo_lock | default = import "Cargo.lock" as 'Toml,
     name = "glycin-crates-%{version}",
     tag = "Bundle",
