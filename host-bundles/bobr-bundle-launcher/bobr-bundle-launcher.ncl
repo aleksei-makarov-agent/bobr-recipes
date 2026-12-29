@@ -6,12 +6,12 @@ fun pkgs =>
   let matching_version = cargo.matching_version "bobr-bundle-launcher" in
 
   let bobr_bundle_launcher_src = {
-    version | default = "0.1.10",
+    version | default = "0.1.14",
     name = "bobr-bundle-launcher-src-%{version}",
     tag = "Source",
     object_hash
       | default
-      = "f75f78790ec03db607606ccc64d2ff3805eddad721dd631d7a32b3e83227713a",
+      = "795a39253fef1cc70419e2f6422ba72ec7f20fac5e4402e4c778547ef03fbd50",
     origin = {
       tag = "Http",
       url = "https://static.crates.io/crates/bobr-bundle-launcher/bobr-bundle-launcher-%{version}.crate",
@@ -20,7 +20,7 @@ fun pkgs =>
   in
 
   let bobr_bundle_launcher_crates = {
-    version | default = "0.1.10",
+    version | default = "0.1.14",
     cargo_lock | default = import "Cargo.lock" as 'Toml,
     name = "bobr-bundle-launcher-%{version}-crates",
     tag = "Bundle",
