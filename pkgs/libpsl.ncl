@@ -6,10 +6,10 @@
 # Configure version and hash through `pkgs.libpsl_src`.
 fun pkgs =>
   let libpsl_src = {
-    version | default = "0.23.0",
+    version | default = "0.23.3",
     name = "libpsl-src-%{version}",
     tag = "Source",
-    object_hash | default = "f39b9631b3d369a21259ea4654f8875c0ec6995ce9551c0eb5d423e4c011f911",
+    object_hash | default = "93941f85a1e7bd593fa94f299233cb5dfc91cd144fd9a78a6ceb75001c5b03be",
     origin = {
       tag = "Http",
       url = "https://github.com/rockdaboot/libpsl/releases/download/%{version}/libpsl-%{version}.tar.gz",
