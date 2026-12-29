@@ -5,10 +5,10 @@
 # Configure version and hash through `pkgs.libxmlb_src`.
 fun pkgs =>
   let libxmlb_src = {
-    version | default = "0.3.28",
+    version | default = "0.3.30",
     name = "libxmlb-src-%{version}",
     tag = "Source",
-    object_hash | default = "5982b4fe344deb36e57b40d7582f594ecd9414f86fb8258bb56f8b1a38e1d527",
+    object_hash | default = "2cb894b873aac5fc9e9b6228d4e795f7236d16e429ed2de8f95179a131be3a68",
     origin = {
       tag = "Http",
       url = "https://github.com/hughsie/libxmlb/releases/download/%{version}/libxmlb-%{version}.tar.xz",
