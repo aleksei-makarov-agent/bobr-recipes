@@ -1,9 +1,9 @@
 fun pkgs =>
   let spirv_llvm_translator_src = {
-    version | default = "22.1.4",
+    version | default = "23.1.4",
     name = "spirv-llvm-translator-src-%{version}",
     tag = "Source",
-    object_hash | default = "77888f4e22e312d1ac05737407c45dffcc6d0c9c725f9d08bbeb04a6dbe1a5f2",
+    object_hash | default = "8fdf6e9f1991b883af31e7592bb535f7191a1f24438ad8b833099a0989725e86",
     origin = {
       tag = "Http",
       url = "https://github.com/KhronosGroup/SPIRV-LLVM-Translator/archive/refs/tags/v%{version}.tar.gz",
@@ -12,7 +12,8 @@ fun pkgs =>
   in
 
   # Mesa's CLC compiler links LLVMSPIRVLib. Translator release lines are tied
-  # to an LLVM major/minor, so keep this on 22.1 alongside llvm_bin 22.1.8.
+  # to an LLVM major/minor. Match llvm_bin and use the exact revision
+  # from spirv-headers-tag.conf for spirv_headers_llvm_src.
   let spirv_llvm_translator = {
     name = "spirv-llvm-translator-%{inputs.source.version}",
     tag = "Cmake",
