@@ -1,8 +1,6 @@
 let recipe = import "../../recipe-lib.ncl" in
-# glycin -- image loading library. mutter links only libglycin (`glycin-2`), so
-# the runtime loaders (heif/jxl/raw/svg -- heavy codecs), the GTK 4 bindings,
-# the thumbnailer, introspection and tests are all off. Only the C library is
-# built.
+# AGENTS: GNOME Shell imports gi://Gly for background images. Install
+# the typelib and raster/SVG loaders; they run under bubblewrap.
 #
 # glycin is a Rust (Cargo workspace) project driven by Meson; its crates are
 # vendored offline via `cargo.ncl` + the `Bundle` builder. The public source and
@@ -86,15 +84,20 @@ fun pkgs =>
       build = [
         pkgs.glib,
         pkgs.fontconfig,
-        pkgs.lcms2,
         pkgs.libseccomp,
         pkgs.rust_bin,
+        pkgs.gobject_introspection,
+        pkgs.gettext,
+        pkgs.librsvg,
+        pkgs.cairo,
       ],
       runtime = [
         pkgs.c_runtime,
+        pkgs.bubblewrap,
+        pkgs.librsvg,
+        pkgs.cairo,
         pkgs.glib,
         pkgs.fontconfig,
-        pkgs.lcms2,
         pkgs.libseccomp,
       ],
     },
@@ -106,9 +109,10 @@ fun pkgs =>
         "-Dlto=false",
         "-Dlibglycin=true",
         "-Dlibglycin-gtk4=false",
-        "-Dglycin-loaders=false",
+        "-Dglycin-loaders=true",
+        "-Dloaders=glycin-image-rs,glycin-svg",
         "-Dglycin-thumbnailer=false",
-        "-Dintrospection=false",
+        "-Dintrospection=true",
         "-Dvapi=false",
         "-Dtests=false",
         "-Dcapi_docs=false",
