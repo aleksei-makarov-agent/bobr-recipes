@@ -1,9 +1,9 @@
 fun pkgs =>
   let libinput_src = {
-    version | default = "1.31.3",
+    version | default = "1.33.1",
     name = "libinput-src-%{version}",
     tag = "Source",
-    object_hash | default = "b6749bf6f1890f6631c0a70a027c35fec9d2e096a39f720548896e41474a9854",
+    object_hash | default = "53639c9cfb7b7d8f61fa9e8e15b741eae8d224e3b819d7aa9ebfd6efda1fec98",
     origin = {
       tag = "Http",
       url = "https://gitlab.freedesktop.org/libinput/libinput/-/archive/%{version}/libinput-%{version}.tar.gz",
