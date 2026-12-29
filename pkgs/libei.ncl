@@ -12,10 +12,10 @@
 # Configure version and hash through `pkgs.libei_src`.
 fun pkgs =>
   let libei_src = {
-    version | default = "1.4.1",
+    version | default = "1.6.0",
     name = "libei-src-%{version}",
     tag = "Source",
-    object_hash | default = "c3e78cdfd27ee4635e657ce7f9c4454fc67ad4dbf0a3f9ada057b130bbafe278",
+    object_hash | default = "ef43a014ba97795c718fd90f44c6b30743b7bbfe595ee86b7b04f3c51c56eed3",
     origin = {
       tag = "Http",
       url = "https://gitlab.freedesktop.org/libinput/libei/-/archive/%{version}/libei-%{version}.tar.gz",
@@ -36,6 +36,8 @@ fun pkgs =>
       runtime = [
         pkgs.c_runtime,
         pkgs.libevdev,
+        # AGENTS: ei-debug-events links libxkbcommon even without liboeffis.
+        pkgs.libxkbcommon,
       ],
     },
     config = {
