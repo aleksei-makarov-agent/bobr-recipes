@@ -2,12 +2,12 @@ fun pkgs =>
   let spirv_headers_llvm_src = {
     version
       | default
-      = "948a3b0997e2dffea5484b3df7bd5590c5b844cc",
+      = "5c6004e758e0c80185ef2cee93ae5c10fa342a5b",
     name = "spirv-headers-llvm-src-%{version}",
     tag = "Source",
     object_hash
       | default
-      = "19eff765f08d0b8ff5f80ba3c2e902a6baf54123bff50ca383db633ee5b6f778",
+      = "cc1bdb9d3ecee75c00eab4e60387909d27152ec5f13ac928ee984ae952b6f70c",
     origin = {
       tag = "Http",
       url = "https://github.com/KhronosGroup/SPIRV-Headers/archive/%{version}.tar.gz",
