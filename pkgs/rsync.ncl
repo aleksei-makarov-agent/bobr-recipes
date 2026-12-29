@@ -2,10 +2,10 @@ fun pkgs =>
   let rsync_src = {
     # AGENTS: Since 3.5.1 the release signing key has changed; verify its
     # fingerprint against https://rsync.samba.org/download.html.
-    version | default = "3.5.2",
+    version | default = "3.5.3",
     name = "rsync-src-%{version}",
     tag = "Source",
-    object_hash | default = "a10d591825251e070f74c98df3daad195def4ed81b4a2de16169026aea33f6c8",
+    object_hash | default = "5e7bf581746e89bceb8f07ee0737e8e507ce8502a939354a24da1411c4dc8446",
     origin = {
       tag = "Http",
       url = "https://download.samba.org/pub/rsync/src/rsync-%{version}.tar.gz",
