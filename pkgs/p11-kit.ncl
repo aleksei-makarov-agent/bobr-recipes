@@ -4,10 +4,10 @@
 # Configure version and hash through `pkgs.p11_kit_src`.
 fun pkgs =>
   let p11_kit_src = {
-    version | default = "0.26.4",
+    version | default = "0.26.6",
     name = "p11-kit-src-%{version}",
     tag = "Source",
-    object_hash | default = "89c3ffb10e076ee036e14732bf6547a1e1c4fb48699a5dee7ceb5ce4f7c0c462",
+    object_hash | default = "5fda95dc89964af32dbd8e01b139c166717cf96c4fee3d601bcd60bdb23d23c6",
     origin = {
       tag = "Http",
       url = "https://github.com/p11-glue/p11-kit/releases/download/%{version}/p11-kit-%{version}.tar.xz",
