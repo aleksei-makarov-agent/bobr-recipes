@@ -6,12 +6,12 @@ fun pkgs =>
   let matching_version = cargo.matching_version "bindgen" in
 
   let bindgen_src = {
-    version | default = "0.72.1",
+    version | default = "0.73.2",
     name = "bindgen-src-%{version}",
     tag = "Source",
     object_hash
       | default
-      = "8a408c0fcb20bf7bd4ceaf4bf990e223e3543a04b84d2394f3edeee29a0e87e2",
+      = "5622e043625b6d1f32c84f53699690a44d1419e657879de26eb252699f5ebb7c",
     origin = {
       tag = "Http",
       url = "https://static.crates.io/crates/bindgen-cli/bindgen-cli-%{version}.crate",
@@ -20,7 +20,7 @@ fun pkgs =>
   in
 
   let bindgen_crates = {
-    version | default = "0.72.1",
+    version | default = "0.73.2",
     cargo_lock | default = import "Cargo.lock" as 'Toml,
     name = "bindgen-%{version}-crates",
     tag = "Bundle",
