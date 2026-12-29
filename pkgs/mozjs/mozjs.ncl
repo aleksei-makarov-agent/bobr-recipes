@@ -21,10 +21,12 @@ fun pkgs =>
   in
 
   let mozjs_src = {
-    version | default = "140.12.0esr",
+    # AGENTS: GJS requires a specific mozjs major version. Use the latest
+    # compatible release in that ESR branch, not necessarily the newest Firefox ESR.
+    version | default = "140.17.0esr",
     name = "mozjs-src-%{version}",
     tag = "Source",
-    object_hash | default = "85dfb9f6021152b4302b8968ef485d958c8c471cb02415a19853daaad5acce62",
+    object_hash | default = "4d6ed3b18b2069c55bab12d8ba95da6013ac0b036d8a031df8b9f39a25d05c33",
     origin = {
       tag = "Http",
       url = "https://archive.mozilla.org/pub/firefox/releases/%{version}/source/firefox-%{version}.source.tar.xz",
@@ -65,6 +67,12 @@ fun pkgs =>
       steps = [
         recipe.prepare_source_step,
         {
+          name = "patch_mozbuild",
+          run_as = "build-user",
+          cwd = "@{build}/source",
+          argv = ["patch", "-p1", "--fuzz=0", "-i", "@{patch_mozbuild}"],
+        },
+        {
           name = "configure",
           run_as = "build-user",
           cwd = "@{build}",
@@ -88,6 +96,17 @@ fun pkgs =>
       ],
     },
     inputs = {
+      # AGENTS: Mozilla bug 1969769 replaces ast.Str, removed in Python 3.14,
+      # in both the ESR 140 moz.build reader and the vendor rewrite tool.
+      patch_mozbuild = {
+        name = "mozjs-mozbuild-ast-patch",
+        tag = "Source",
+        object_hash = "02f85d18a1c734b8f3354184c7a35c486a772705f651f9d6ddf20ba5cdaf3621",
+        origin = {
+          tag = "Http",
+          url = "https://github.com/mozilla-firefox/firefox/commit/d497aa4f770ca02f6083e93b94996a8fe32c2ff4.patch",
+        },
+      },
       script = buildscript_mozjs,
       source = pkgs.mozjs_src,
     },
