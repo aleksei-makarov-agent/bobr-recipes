@@ -4,10 +4,10 @@
 # Configure version and hash through `pkgs.libyaml_src`.
 fun pkgs =>
   let libyaml_src = {
-    version | default = "0.2.5",
+    version | default = "0.2.7",
     name = "libyaml-src-%{version}",
     tag = "Source",
-    object_hash | default = "c642ae9b75fee120b2d96c712538bd2cf283228d2337df2cf2988e3c02678ef4",
+    object_hash | default = "0c39256b8be0fc689f5c7bfdea1bc9f3fb1fd648468fd3cc6fd375e09ffb6f13",
     origin = {
       tag = "Http",
       url = "https://github.com/yaml/libyaml/releases/download/%{version}/yaml-%{version}.tar.gz",
