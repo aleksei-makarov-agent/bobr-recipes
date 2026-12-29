@@ -6,10 +6,10 @@
 # Configure version and hash through `pkgs.libpwquality_src`.
 fun pkgs =>
   let libpwquality_src = {
-    version | default = "1.4.5",
+    version | default = "1.5.0",
     name = "libpwquality-src-%{version}",
     tag = "Source",
-    object_hash | default = "6fcf18b75d305d99d04d2e42982ed5b787a081af2842220ed63287a2d6a10988",
+    object_hash | default = "d6919e7407be27828e3f1606c308562c2aa2497a33c156864056072b3d009d62",
     origin = {
       tag = "Http",
       url = "https://github.com/libpwquality/libpwquality/releases/download/libpwquality-%{version}/libpwquality-%{version}.tar.bz2",
