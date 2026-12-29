@@ -69,15 +69,15 @@ perl-file-sharedir-1.118	perl-class-inspector-1.36	File::ShareDir imports Class:
 perl-xml-parser-2.61	perl-5.44.0	XML::Parser is loaded by the Perl interpreter
 perl-xml-parser-2.61	perl-file-sharedir-1.118	XML::Parser::Expat locates encodings with File::ShareDir
 polkit-126	dbus-1.16.6	polkitd provides its authorization service over D-Bus
-pygobject-3.58.2	python-3.13.7	PyGObject is loaded by the Python interpreter
-python-flit-core-4.2.0	python-3.13.7	flit_core is loaded by the Python interpreter
-python-jinja2-3.1.6	python-3.13.7	Jinja is loaded by the Python interpreter
+pygobject-3.58.2	python-3.15.3	PyGObject is loaded by the Python interpreter
+python-flit-core-4.2.0	python-3.15.3	flit_core is loaded by the Python interpreter
+python-jinja2-3.1.6	python-3.15.3	Jinja is loaded by the Python interpreter
 python-jinja2-3.1.6	python-markupsafe-3.0.4	Jinja imports MarkupSafe
 python-mako-1.4.3	python-markupsafe-3.0.4	Mako imports MarkupSafe
-python-markupsafe-3.0.4	python-3.13.7	MarkupSafe is loaded by the Python interpreter
-python-packaging-26.4	python-3.13.7	packaging is loaded by the Python interpreter
-python-pyyaml-6.0.5	python-3.13.7	PyYAML is loaded by the Python interpreter
-python-setuptools-84.2.1	python-3.13.7	setuptools is loaded by the Python interpreter
+python-markupsafe-3.0.4	python-3.15.3	MarkupSafe is loaded by the Python interpreter
+python-packaging-26.4	python-3.15.3	packaging is loaded by the Python interpreter
+python-pyyaml-6.0.5	python-3.15.3	PyYAML is loaded by the Python interpreter
+python-setuptools-84.2.1	python-3.15.3	setuptools is loaded by the Python interpreter
 sdl2-compat-2.32.68	sdl3-3.4.10	sdl2-compat dlopens libSDL3.so.0
 slang-2.3.3	ncurses-libs-6.6	S-Lang reads the ncurses terminfo database directly
 systemd-260.1	acl-libs-2.4.0	systemd utilities load libacl.so.1 dynamically

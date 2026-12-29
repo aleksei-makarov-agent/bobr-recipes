@@ -5,10 +5,10 @@ let br = import "../../build-rootfs.ncl" in
 # a pip-built wheel); the interpreter no longer bundles them.
 fun pkgs =>
   let python_src = {
-    version | default = "3.13.7",
+    version | default = "3.15.3",
     name = "python-src-%{version}",
     tag = "Source",
-    object_hash | default = "5462f9099dfd30e238def83c71d91897d8caa5ff6ebc7a50f14d4802cdaaa79a",
+    object_hash | default = "56662f9aa410e0477977b21dcda5f81884e5e0083c915e7259d2f4ccde4fb1a8",
     origin = {
       tag = "Http",
       url = "https://www.python.org/ftp/python/%{version}/Python-%{version}.tar.xz",
@@ -67,6 +67,8 @@ fun pkgs =>
             _ssl
             _hashlib
             _lzma
+            _zstd
+            _remote_debugging
             binascii
             zlib
             _gdbm
