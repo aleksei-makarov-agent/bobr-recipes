@@ -1,16 +1,15 @@
 # AppStream -- library for reading software metainfo (the libappstream C API).
-# libadwaita links it (AdwAboutDialog can populate itself from a component's
-# metainfo), and gnome-control-center uses it too. Meson build against glib,
-# libxml2, libfyaml, libxmlb and libcurl. Qt bindings, systemd/journal, Vala,
-# gir, apt support, display detection, optional compression/hashing, SVG
-# rendering, the Snowball stemmer, the compose tool and all docs are off.
+# Meson build against glib, libxml2, libfyaml, libxmlb and libcurl.
+# Qt bindings, systemd/journal, Vala,
+# gir, apt support, display detection, optional compression/hashing,
+# the Snowball stemmer, the compose tool and all docs are off.
 # Configure version and hash through `pkgs.appstream_src`.
 fun pkgs =>
   let appstream_src = {
-    version | default = "1.1.6",
+    version | default = "1.2.4",
     name = "appstream-src-%{version}",
     tag = "Source",
-    object_hash | default = "e298929f39729e84a70f6be6941f3e7f3fc2ee3c83cb3ea1b1b5b280a8fe3a24",
+    object_hash | default = "2c47e781e9c51962bb4b37e5f016aa975f39be016d880878c5778215a737e551",
     origin = {
       tag = "Http",
       url = [
@@ -59,7 +58,6 @@ fun pkgs =>
         "-Dzstd-support=false",
         "-Dblake3-support=false",
         "-Ddisplay-detection=none",
-        "-Dsvg-support=false",
         "-Ddocs=false",
         "-Dapidocs=false",
         "-Dinstall-docs=false",
