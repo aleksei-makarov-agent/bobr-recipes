@@ -1,9 +1,9 @@
 fun pkgs =>
   let weston_src = {
-    version | default = "15.0.1",
+    version | default = "16.0.2",
     name = "weston-src-%{version}",
     tag = "Source",
-    object_hash | default = "551d039bfb0c837ba5a4d027cdb8ee16bded0eedb789821f8025d8a64b791f6d",
+    object_hash | default = "49dd87d18cb229384264d2f69cb5a51f14f61a111e9227bfedb91b3ca8c39643",
     origin = {
       tag = "Http",
       url = "https://gitlab.freedesktop.org/wayland/weston/-/releases/%{version}/downloads/weston-%{version}.tar.xz",
@@ -82,13 +82,8 @@ fun pkgs =>
         "-Dcolor-management-lcms=false",
         "-Dimage-jpeg=false",
         "-Dimage-webp=false",
-        "-Dremoting=false",
-        "-Dpipewire=false",
-        "-Dwcap-decode=false",
-        # The deprecated features (VA-API screencast, RDP screenshare, the old
-        # fullscreen-shell -> superseded by kiosk-shell) all default to off, so
-        # we simply don't enable them rather than touch the deprecated options.
-        # libseat is the launcher in weston 15 (auto-detected via pkg-config;
+        # The deprecated remoting and PipeWire plugins default to off.
+        # libseat is the launcher (auto-detected via pkg-config;
         # provided by seatd). systemd/logind integration off -- we use seatd.
         "-Dsystemd=false",
         "-Ddoc=false",
