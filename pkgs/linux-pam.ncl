@@ -2,10 +2,10 @@ let recipe = import "../recipe-lib.ncl" in
 
 fun pkgs =>
   let linux_pam_src = {
-    version | default = "1.6.1",
+    version | default = "1.7.4",
     name = "linux-pam-src-%{version}",
     tag = "Source",
-    object_hash | default = "f8923c740159052d719dbfc2a2f81942d68dd34fcaf61c706a02c9b80feeef8e",
+    object_hash | default = "c343f85891c6fbdd039599612a63144a4c6ebc1b74cad7cfd1e49315d67c0ab2",
     origin = {
       tag = "Http",
       url = "https://github.com/linux-pam/linux-pam/releases/download/v%{version}/Linux-PAM-%{version}.tar.xz",
@@ -23,11 +23,10 @@ fun pkgs =>
   # not carry. flex/bison are for the legacy pam_conv1 config converter.
   let linux_pam = {
     name = "linux-pam-%{inputs.source.version}",
-    tag = "Autotools",
+    tag = "Meson",
     deps = {
       build = [
         pkgs.libxcrypt,
-        pkgs.pkgconf,
         pkgs.flex,
         pkgs.bison,
       ],
@@ -37,40 +36,31 @@ fun pkgs =>
       ],
     },
     config = {
-      configure_args = [
+      setup_args = [
         "--sysconfdir=/etc",
-        "--sbindir=/usr/bin",
-        # Must be explicit: with the autotools default (${exec_prefix}/lib) PAM's
-        # configure.ac rewrites libdir to a top-level /lib64 on x86_64, which
-        # collides with the merged-usr /lib64 -> usr/lib symlink at TreeMerge.
-        # /usr/lib also puts the modules in /usr/lib/security.
-        "--libdir=/usr/lib",
-        "--disable-static",
-        "--disable-nls",
-        "--disable-doc",
-        "--disable-regenerate-docu",
-        "--disable-selinux",
-        "--disable-audit",
-        "--disable-nis",
-        "--disable-db",
-        "--disable-econf",
-        "--disable-examples",
+        "--sbindir=bin",
+        "--libdir=lib",
+        "-Dvendordir=",
+        "-Di18n=disabled",
+        "-Ddocs=disabled",
+        "-Dselinux=disabled",
+        "-Daudit=disabled",
+        "-Dnis=disabled",
+        "-Dpam_userdb=disabled",
+        "-Deconf=disabled",
+        "-Dexamples=false",
+        "-Dpam_unix=enabled",
       ],
-      # PAM's `make install` unconditionally installs its own non-empty default
-      # /etc/environment (pam_env's `dist_sysconf_DATA = environment`), which
-      # would overwrite the canonical empty one the base filesystem provides
-      # (present in the overlay's lower layer) -- a non-additive modification.
-      # The base file is the authoritative one (pam_env reads whatever is on
-      # disk), so stop PAM from installing its copy: drop `environment` from the
-      # pam_env Makefile before configure regenerates it. (Edit Makefile.in, not
-      # Makefile.am -- automake is not a build dep, so the .am must stay older.)
+      # Keep /etc/security in sysconfdir, but leave /etc/environment to
+      # the base filesystem. pam_env/meson.build links to the shared file.
       pre_configure = {
         name = "drop_pam_env_environment_install",
         run_as = "build-user",
         argv = [
-          "/bin/sh",
-          "-ec",
-          "sed -i 's/^dist_sysconf_DATA = environment$/dist_sysconf_DATA =/' modules/pam_env/Makefile.in",
+          "sed",
+          "-zi",
+          "s/  install_data(\\n    'environment',[^)]*)\\n//",
+          "modules/module-meson.build",
         ],
       },
     },
