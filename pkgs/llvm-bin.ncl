@@ -7,10 +7,10 @@ let recipe = import "../recipe-lib.ncl" in
 
 fun pkgs =>
   let llvm_bin_src = {
-    version | default = "22.1.8",
+    version | default = "23.1.8",
     name = "llvm-bin-src-%{version}",
     tag = "Source",
-    object_hash | default = "df0e1ecf16caf3489a272a5eea4eec9b0d82878f6477fa309504f918a0006384",
+    object_hash | default = "086f7f95f2273575072ad9adaabb5336eaa81ea3a9636543c08ef956de4e3d9e",
     origin = {
       tag = "Http",
       url = "https://github.com/llvm/llvm-project/releases/download/llvmorg-%{version}/LLVM-%{version}-Linux-X64.tar.xz",
