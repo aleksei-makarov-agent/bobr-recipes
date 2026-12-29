@@ -2,10 +2,10 @@ let recipe = import "../../recipe-lib.ncl" in
 
 fun pkgs =>
   let tcl_src = {
-    version | default = "8.6.16",
+    version | default = "9.1.0",
     name = "tcl-src-%{version}",
     tag = "Source",
-    object_hash | default = "91cb8fa61771c63c262efb553059b7c7ad6757afa5857af6265e4b0bdc2a14a5",
+    object_hash | default = "536c45543f64d6eb11832d97ba3494aacff046fbc5040273bd55258d0e448ff1",
     origin = {
       tag = "Http",
       url = [
@@ -34,6 +34,7 @@ fun pkgs =>
       build = [
         pkgs.linux_headers,
         pkgs.glibc,
+        pkgs.zlib,
         pkgs.binutils,
         pkgs.gcc,
         pkgs.make,
@@ -46,6 +47,7 @@ fun pkgs =>
       ],
       runtime = [
         pkgs.c_runtime,
+        pkgs.zlib,
       ],
     },
     config = {
