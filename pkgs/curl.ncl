@@ -6,10 +6,10 @@
 # Configure version and hash through `pkgs.curl_src`.
 fun pkgs =>
   let curl_src = {
-    version | default = "8.23.0",
+    version | default = "8.24.0",
     name = "curl-src-%{version}",
     tag = "Source",
-    object_hash | default = "8dadd7d2536a314f982ad05a651b713f426bf7d02cc2c76cffb9796f2218e6c5",
+    object_hash | default = "fc2186817a3966cc99567da5d7284bcd5ed0538d654a634f666ebeeeebe4b174",
     origin = {
       tag = "Http",
       url = "https://curl.se/download/curl-%{version}.tar.xz",
