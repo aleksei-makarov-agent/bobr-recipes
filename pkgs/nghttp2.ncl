@@ -4,10 +4,10 @@
 # Configure version and hash through `pkgs.nghttp2_src`.
 fun pkgs =>
   let nghttp2_src = {
-    version | default = "1.69.0",
+    version | default = "1.72.0",
     name = "nghttp2-src-%{version}",
     tag = "Source",
-    object_hash | default = "1fb324b6ec2c56f6bde0658f4139ffd8209fa9e77ce98fd7a5f63af8d0e508ad",
+    object_hash | default = "19c0d906518f5bdd83d15a682380c5feada51af719ba80060d0d8b770ee7ef6e",
     origin = {
       tag = "Http",
       url = "https://github.com/nghttp2/nghttp2/releases/download/v%{version}/nghttp2-%{version}.tar.xz",
@@ -19,7 +19,7 @@ fun pkgs =>
     name = "nghttp2-%{inputs.source.version}",
     tag = "Autotools",
     deps = {
-      build = [],
+      build = [pkgs.pkgconf],
       runtime = [
         pkgs.c_runtime,
       ],
