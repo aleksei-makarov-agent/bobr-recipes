@@ -1,15 +1,40 @@
 fun pkgs =>
   let grub_src = {
-    version | default = "2.12",
+    version | default = "2.14",
     name = "grub-src-%{version}",
     tag = "Source",
-    object_hash | default = "f3c97391f7c4eaa677a78e090c7e97e6dc47b16f655f04683ebd37bef7fe0faa",
+    object_hash | default = "bc8d3c73535b8838d8c8e2654d73edc4e6ae8c8acdb45d5df5dc9a1547446d43",
     origin = {
       tag = "Http",
       url = [
         "https://ftp.gnu.org/gnu/grub/grub-%{version}.tar.xz",
         "https://mirrors.kernel.org/gnu/grub/grub-%{version}.tar.xz",
       ],
+    },
+  }
+  in
+
+  # AGENTS: Revert the autoconf-archive check and --image-base probe
+  # together. GNU ld 2.47 accepts --image-base but shifts i386-pc .text
+  # past 0x9000; GRUB needs -Ttext instead.
+  let revert_autoconf_archive = {
+    name = "grub-revert-autoconf-archive-patch",
+    tag = "Source",
+    object_hash = "908943dd4738f23655e017ffc99ed68c5659ec20820d2bdec6b44fc0deb8b799",
+    origin = {
+      tag = "Http",
+      url = "https://github.com/rhboot/grub2/commit/7b72d6cbd548f714a0122c3cd1dd9a70db10894a.patch",
+    },
+  }
+  in
+
+  let revert_image_base = {
+    name = "grub-revert-image-base-patch",
+    tag = "Source",
+    object_hash = "e26c58a6d212d4369b29bfa8b96b690ff834cd2662b333e05c8131b2e5214c7c",
+    origin = {
+      tag = "Http",
+      url = "https://github.com/rhboot/grub2/commit/1dc2986c7e8480d955f87d276d31400116a21fac.patch",
     },
   }
   in
@@ -30,15 +55,14 @@ fun pkgs =>
     },
     config = {
       pre_configure = {
-        name = "prepare_grub_sources",
+        name = "regenerate_configure",
         run_as = "build-user",
+        # Keep make from rerunning aclocal-1.16: the shipped aclocal.m4
+        # already includes acinclude.m4 and only configure needs rebuilding.
         argv = [
           "/bin/sh",
           "-ec",
-          m%"
-            unset CFLAGS CPPFLAGS CXXFLAGS LDFLAGS
-            echo 'depends bli part_gpt' > grub-core/extra_deps.lst
-          "%,
+          "touch -r aclocal.m4 acinclude.m4 configure.ac; autoconf -f",
         ],
       },
       configure_args = [
@@ -66,6 +90,8 @@ fun pkgs =>
     },
     inputs = {
       source = pkgs.grub_src,
+      patch_1 = revert_autoconf_archive,
+      patch_2 = revert_image_base,
     },
   }
   in
