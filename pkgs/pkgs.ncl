@@ -95,6 +95,7 @@
   import "intltool.ncl",
   import "iproute2.ncl",
   import "iso-codes.ncl",
+  import "json-c.ncl",
   import "json-glib.ncl",
   import "kbd/kbd.ncl",
   import "kmod.ncl",
