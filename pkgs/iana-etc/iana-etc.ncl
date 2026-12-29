@@ -2,10 +2,10 @@ let recipe = import "../../recipe-lib.ncl" in
 
 fun pkgs =>
   let iana_etc_src = {
-    version | default = "20261218",
+    version | default = "20261224",
     name = "iana-etc-src-%{version}",
     tag = "Source",
-    object_hash | default = "2d35a6d23944366274dab9658cd9486c5e4cd1efe1fe812e5bebbea7eeabdfa5",
+    object_hash | default = "13d982c67a4f8c2bbea2d33fbddfcdabf006a54c98b0f2cc24256f71cb379d40",
     origin = {
       tag = "Http",
       url = "https://github.com/Mic92/iana-etc/releases/download/%{version}/iana-etc-%{version}.tar.gz",
