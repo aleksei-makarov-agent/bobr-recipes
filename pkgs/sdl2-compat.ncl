@@ -1,9 +1,9 @@
 fun pkgs =>
   let sdl2_compat_src = {
-    version | default = "2.32.68",
+    version | default = "2.32.76",
     name = "sdl2-compat-src-%{version}",
     tag = "Source",
-    object_hash | default = "72f846becfd2d321da3d2e7a15410f5f156d904257f4c4c608b546614113936b",
+    object_hash | default = "1aa4e02dd19f37a13b6aa0096e86726162838431d51a791d6a60b6975440fe57",
     origin = {
       tag = "Http",
       url = "https://github.com/libsdl-org/sdl2-compat/archive/refs/tags/release-%{version}.tar.gz",
