@@ -1,9 +1,9 @@
 fun pkgs =>
   let wayland_src = {
-    version | default = "1.24.0",
+    version | default = "1.26.0",
     name = "wayland-src-%{version}",
     tag = "Source",
-    object_hash | default = "82892487a01ad67b334eca83b54317a7c86a03a89cfadacfef5211f11a5d0536",
+    object_hash | default = "64176eaa46e4969903e286f8e5ef8331affc17fdf03ac9b58381d2b23162b7a3",
     origin = {
       tag = "Http",
       url = "https://gitlab.freedesktop.org/wayland/wayland/-/releases/%{version}/downloads/wayland-%{version}.tar.xz",
