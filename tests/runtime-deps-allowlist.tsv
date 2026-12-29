@@ -17,7 +17,7 @@ blueprint-compiler-v0.22.2	gobject-introspection-1.86.0	blueprintcompiler loads 
 blueprint-compiler-v0.22.2	pygobject-3.58.2	blueprintcompiler imports the gi Python module
 dconf-51.0	dbus-1.16.6	dconf-service is activated and contacted through D-Bus
 dejagnu-1.6.3	expect-5.45.4	runtest executes Expect to interpret the test suite
-flex-2.6.4	m4-1.4.21	flex executes GNU M4 to expand its scanner skeleton
+flex-2.7.27	m4-1.4.21	flex executes GNU M4 to expand its scanner skeleton
 gdk-pixbuf-2.44.8	shared-mime-info-2.5.1	GIO MIME sniffing reads the shared MIME database
 gdm-50.1	dconf-51.0	GDM uses dconf as its GSettings backend and session launcher
 glmark2-2023.01	libglvnd-1.7.0	glmark2 loads the GLVND EGL and OpenGL dispatch libraries
