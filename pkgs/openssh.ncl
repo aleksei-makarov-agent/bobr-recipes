@@ -9,10 +9,10 @@
 # Configure version and hash through `pkgs.openssh_src`.
 fun pkgs =>
   let openssh_src = {
-    version | default = "10.6p2",
+    version | default = "10.7p2",
     name = "openssh-src-%{version}",
     tag = "Source",
-    object_hash | default = "9ae44872090cf2f06b3cf9ff147e7f16f309671340763ed2f99248398ae29d5b",
+    object_hash | default = "16f91007ae0b9730bafaa2d5f2ecf085e03e815d2c4283c325b4bfbb20d12460",
     origin = {
       tag = "Http",
       url = "https://cdn.openbsd.org/pub/OpenBSD/OpenSSH/portable/openssh-%{version}.tar.gz",
