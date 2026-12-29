@@ -15,13 +15,14 @@ fun pkgs =>
   }
   in
 
-  let expect_gcc15_patch = {
-    name = "expect-gcc15-patch",
+  # AGENTS: The LFS Tcl 9 port includes the previous GCC 15 fixes.
+  let expect_tcl9_patch = {
+    name = "expect-tcl9-patch",
     tag = "Source",
-    object_hash = import "expect-5.45.4-gcc15-1.patch.fsobj-hash" as 'Text,
+    object_hash = "33787d250dc5ae242146342dbd757a3f00573147eb5a541ff86b6f10153849d6",
     origin = {
-      tag = "RecipePath",
-      path = "pkgs/expect/expect-5.45.4-gcc15-1.patch",
+      tag = "Http",
+      url = "https://www.linuxfromscratch.org/patches/downloads/expect/expect-5.45.4-tcl9-1.patch",
     },
   }
   in
@@ -61,7 +62,7 @@ fun pkgs =>
       source = pkgs.expect_src,
       # input name matches ^patch, so the synthetic builder applies it
       # (patch -Np1 in the source root) during source preparation.
-      patch_gcc15 = expect_gcc15_patch,
+      patch_tcl9 = expect_tcl9_patch,
     },
   }
   in
