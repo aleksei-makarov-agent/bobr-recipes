@@ -4,10 +4,10 @@
 # Configure version and hash through `pkgs.nettle_src`.
 fun pkgs =>
   let nettle_src = {
-    version | default = "3.10.2",
+    version | default = "4.0",
     name = "nettle-src-%{version}",
     tag = "Source",
-    object_hash | default = "fe9ff51cb1f2abb5e65a6b8c10a92da0ab5ab6eaf26e7fc2b675c45f1fb519b5",
+    object_hash | default = "3addbc00da01846b232fb3bc453538ea5468da43033f21bb345cb1e9073f5094",
     origin = {
       tag = "Http",
       url = [
