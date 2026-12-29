@@ -2,10 +2,10 @@ let recipe = import "../../recipe-lib.ncl" in
 
 fun pkgs =>
   let wireless_regdb_src = {
-    version | default = "2026.05.30",
+    version | default = "2026.09.03",
     name = "wireless-regdb-src-%{version}",
     tag = "Source",
-    object_hash | default = "8a27bfc081bafed8c24dd70fab0d96f098e5a0bfcd08d3da672595f225ab8993",
+    object_hash | default = "b22e0901227b820cd1c280abe681a15b773a5103a5e10dc442e94ebb34cbf58d",
     origin = {
       tag = "Http",
       url = [
