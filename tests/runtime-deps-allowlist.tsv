@@ -19,10 +19,10 @@ dconf-51.0	dbus-1.16.6	dconf-service is activated and contacted through D-Bus
 dejagnu-1.6.3	expect-5.45.4	runtest executes Expect to interpret the test suite
 flex-2.7.27	m4-1.4.21	flex executes GNU M4 to expand its scanner skeleton
 gdk-pixbuf-2.44.8	shared-mime-info-2.5.1	GIO MIME sniffing reads the shared MIME database
-gdm-50.1	dconf-51.0	GDM uses dconf as its GSettings backend and session launcher
+gdm-51.2	dconf-51.0	GDM uses dconf as its GSettings backend and session launcher
 glmark2-2023.01	libglvnd-1.7.0	glmark2 loads the GLVND EGL and OpenGL dispatch libraries
 glmark2-2023.01	mesa-26.1.4	glmark2 needs Mesa as its EGL and OpenGL vendor implementation
-gdm-50.1	dbus-1.16.6	GDM coordinates login services over the system D-Bus
+gdm-51.2	dbus-1.16.6	GDM coordinates login services over the system D-Bus
 gjs-1.88.1	gobject-introspection-1.86.0	GJS loads the base GIRepository typelib at run time
 gnome-control-center-51.2.1	gnome-settings-daemon-51.1	settings panels consume GNOME Settings Daemon services
 gnome-control-center-51.2.1	gsettings-desktop-schemas-51.0	settings panels read org.gnome.desktop schemas
