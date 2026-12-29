@@ -1,9 +1,9 @@
 fun pkgs =>
   let vulkan_headers_src = {
-    version | default = "1.4.350.0",
+    version | default = "1.4.370.0",
     name = "vulkan-headers-src-%{version}",
     tag = "Source",
-    object_hash | default = "70270d10bf2c1e074a06ee37a50b75d332993d1b80a1d9526eeed2da6d82ed22",
+    object_hash | default = "e5c30210ffe513138552c12f5e3cc98224c9982df6ed93a4b7c76e7a8524ac1e",
     origin = {
       tag = "Http",
       url = "https://github.com/KhronosGroup/Vulkan-Headers/archive/refs/tags/vulkan-sdk-%{version}.tar.gz",
