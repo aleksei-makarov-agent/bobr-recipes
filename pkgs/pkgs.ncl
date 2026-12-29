@@ -226,6 +226,7 @@
   import "upower.ncl",
   import "util-linux.ncl",
   import "vala.ncl",
+  import "venus-protocol.ncl",
   import "vim.ncl",
   import "virglrenderer/virglrenderer.ncl",
   import "vulkan-headers.ncl",
