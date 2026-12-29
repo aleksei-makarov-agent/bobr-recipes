@@ -22,6 +22,7 @@
   import "blueprint-compiler.ncl",
   import "bzip2/bzip2.ncl",
   import "cairo.ncl",
+  import "cargo-c/cargo-c.ncl",
   import "cbindgen/cbindgen.ncl",
   import "cmake.ncl",
   import "colord-gtk.ncl",
