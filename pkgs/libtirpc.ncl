@@ -4,10 +4,10 @@
 # Configure version and hash through `pkgs.libtirpc_src`.
 fun pkgs =>
   let libtirpc_src = {
-    version | default = "1.3.7",
+    version | default = "1.3.8",
     name = "libtirpc-src-%{version}",
     tag = "Source",
-    object_hash | default = "b47d3ac19d3549e54a05d0019a6c400674da716123858cfdb6d3bdd70a66c702",
+    object_hash | default = "8839959bfcc7a0f4c609d8e4f53f1c67ae33de23775ec35beb39ff15adf11920",
     origin = {
       tag = "Http",
       url = "https://downloads.sourceforge.net/project/libtirpc/libtirpc/%{version}/libtirpc-%{version}.tar.bz2",
