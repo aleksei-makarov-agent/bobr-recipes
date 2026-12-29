@@ -5,10 +5,10 @@
 # Configure version and hash through `pkgs.libseccomp_src`.
 fun pkgs =>
   let libseccomp_src = {
-    version | default = "2.6.0",
+    version | default = "2.6.2",
     name = "libseccomp-src-%{version}",
     tag = "Source",
-    object_hash | default = "83b6085232d1588c379dc9b9cae47bb37407cf262e6e74993c61ba72d2a784dc",
+    object_hash | default = "6b845d352c6d7887d8d134c43d86850d40f5dcee11ad1675c18197ae4d869d42",
     origin = {
       tag = "Http",
       url = "https://github.com/seccomp/libseccomp/releases/download/v%{version}/libseccomp-%{version}.tar.gz",
