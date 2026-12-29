@@ -3,22 +3,16 @@
 # etc.). Built as a system library so mozjs can use --with-system-icu instead of
 # its bundled copy; a runtime dependency of mozjs (and thus of gjs/gnome-shell).
 #
-# Plain autotools, but the sources live in the tarball's `source/` subdir, and
-# the release naming needs two forms of the version: `77-1` in the git tag and
-# `77_1` in the filename.
 # Configure version and hash through `pkgs.icu_src`.
-let dash = fun v => std.string.replace "." "-" v in
-let under = fun v => std.string.replace "." "_" v in
-
 fun pkgs =>
   let icu_src = {
-    version | default = "77.1",
+    version | default = "79.1",
     name = "icu-src-%{version}",
     tag = "Source",
-    object_hash | default = "588e431f77327c39031ffbb8843c0e3bc122c211374485fa87dc5f3faff24061",
+    object_hash | default = "06fa63ecb521048f8082f12ad988f6b678d90cbd88aafce24cbc94902b191d99",
     origin = {
       tag = "Http",
-      url = "https://github.com/unicode-org/icu/releases/download/release-%{dash version}/icu4c-%{under version}-src.tgz",
+      url = "https://github.com/unicode-org/icu/releases/download/release-%{version}/icu4c-%{version}-sources.tgz",
     },
   }
   in
