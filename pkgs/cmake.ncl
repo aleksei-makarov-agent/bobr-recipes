@@ -1,9 +1,9 @@
 fun pkgs =>
   let cmake_src = {
-    version | default = "3.31.6",
+    version | default = "4.5.2",
     name = "cmake-src-%{version}",
     tag = "Source",
-    object_hash | default = "653427f0f5014750aafff22727fb2aa60c6c732ca91808cfb78ce22ddd9e55f0",
+    object_hash | default = "643d30d1e939eaf827a9a8c4f1ec3ff67c2f6df9f8b90dc523f2c37eb545a2a7",
     origin = {
       tag = "Http",
       url = "https://github.com/Kitware/CMake/releases/download/v%{version}/cmake-%{version}.tar.gz",
