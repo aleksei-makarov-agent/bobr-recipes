@@ -68,6 +68,7 @@
   import "glu.ncl",
   import "glycin/glycin.ncl",
   import "gmp.ncl",
+  import "gnome-autoar/gnome-autoar.ncl",
   import "gnome-bluetooth.ncl",
   import "gnome-control-center.ncl",
   import "gnome-desktop.ncl",
