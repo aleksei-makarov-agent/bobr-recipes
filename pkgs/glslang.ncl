@@ -1,11 +1,11 @@
 fun pkgs =>
   let glslang_src = {
-    version | default = "1.4.350.0",
+    version | default = "1.4.370.0",
     name = "glslang-src-%{version}",
     tag = "Source",
     object_hash
       | default
-      = "a6885b1631fd77c89cd689b939cf2b3032c5ec13ee99250270d34bcad1efc10c",
+      = "c0e4fff6c3399ef024b01c26153763e31ac82306709c5fb02da43f37407d1e4c",
     origin = {
       tag = "Http",
       url = "https://github.com/KhronosGroup/glslang/archive/refs/tags/vulkan-sdk-%{version}.tar.gz",
