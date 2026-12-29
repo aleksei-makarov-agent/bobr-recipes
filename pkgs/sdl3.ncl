@@ -1,9 +1,9 @@
 fun pkgs =>
   let sdl3_src = {
-    version | default = "3.4.10",
+    version | default = "3.4.22",
     name = "sdl3-src-%{version}",
     tag = "Source",
-    object_hash | default = "0dc11d980ba17250200718fa4e28011da293f27ed92f92203afffe396811f307",
+    object_hash | default = "57f2e10625fcc9190e3393d1c28dc9162e86c72414c50fff679d3e3c3519c349",
     origin = {
       tag = "Http",
       url = "https://github.com/libsdl-org/SDL/archive/refs/tags/release-%{version}.tar.gz",

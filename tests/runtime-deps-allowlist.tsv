@@ -78,7 +78,7 @@ python-markupsafe-3.0.4	python-3.15.3	MarkupSafe is loaded by the Python interpr
 python-packaging-26.4	python-3.15.3	packaging is loaded by the Python interpreter
 python-pyyaml-6.0.5	python-3.15.3	PyYAML is loaded by the Python interpreter
 python-setuptools-84.2.1	python-3.15.3	setuptools is loaded by the Python interpreter
-sdl2-compat-2.32.68	sdl3-3.4.10	sdl2-compat dlopens libSDL3.so.0
+sdl2-compat-2.32.68	sdl3-3.4.22	sdl2-compat dlopens libSDL3.so.0
 slang-2.3.3	ncurses-libs-6.6	S-Lang reads the ncurses terminfo database directly
 systemd-262.2	acl-libs-2.4.0	systemd utilities load libacl.so.1 dynamically
 systemd-262.2	kmod-libs-34.4	udev and PID 1 load libkmod.so.2 dynamically
