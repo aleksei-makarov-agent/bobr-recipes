@@ -1,9 +1,9 @@
 fun pkgs =>
   let libdisplay_info_src = {
-    version | default = "0.3.0",
+    version | default = "0.4.0",
     name = "libdisplay-info-src-%{version}",
     tag = "Source",
-    object_hash | default = "6ae77cd937f9cf7d1321d35c116062c4911e8447010a6a713ac4286f7a9d5987",
+    object_hash | default = "43b180baa143e2035654759d84e2b2f5ee77d5fe817c423838c7fe59c0d68459",
     origin = {
       tag = "Http",
       url = "https://gitlab.freedesktop.org/emersion/libdisplay-info/-/releases/%{version}/downloads/libdisplay-info-%{version}.tar.xz",
