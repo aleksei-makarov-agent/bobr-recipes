@@ -4,10 +4,10 @@
 # Configure version and hash through `pkgs.nasm_src`.
 fun pkgs =>
   let nasm_src = {
-    version | default = "2.16.03",
+    version | default = "3.02",
     name = "nasm-src-%{version}",
     tag = "Source",
-    object_hash | default = "1412a1c760bbd05db026b6c0d1657affd6631cd0a63cddb6f73cc6d4aa616148",
+    object_hash | default = "87336eba53b4acfe917424ab5d500d2b0054d9f5148d35c2273ccf2cfb712f0d",
     origin = {
       tag = "Http",
       url = "https://www.nasm.us/pub/nasm/releasebuilds/%{version}/nasm-%{version}.tar.xz",
@@ -19,9 +19,10 @@ fun pkgs =>
     name = "nasm-%{inputs.source.version}",
     tag = "Autotools",
     deps = {
-      build = [],
+      build = [pkgs.zlib],
       runtime = [
         pkgs.c_runtime,
+        pkgs.zlib,
       ],
     },
     config = {},
