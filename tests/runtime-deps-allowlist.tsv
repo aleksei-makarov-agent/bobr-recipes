@@ -35,6 +35,7 @@ gnome-settings-daemon-51.1	dbus-1.16.6	GNOME settings plugins expose and consume
 gnome-settings-daemon-51.1	gsettings-desktop-schemas-51.0	settings plugins read org.gnome.desktop schemas
 gnome-shell-51.2	adwaita-icon-theme-51.0	GNOME Shell renders the default Adwaita icon theme
 gnome-shell-51.2	glycin-2.2.6	GNOME Shell imports the Gly namespace for background images
+gnome-shell-51.2	gnome-autoar-ed5ac29babba0dec00d9de3e826bb48706bcbd76	GNOME Shell imports GnomeAutoar to extract extension archives
 gnome-shell-51.2	gsettings-desktop-schemas-51.0	GNOME Shell reads org.gnome.desktop schemas
 gnome-shell-51.2	hicolor-icon-theme-0.18	GNOME Shell needs the freedesktop fallback icon theme
 gnome-shell-51.2	libnma-1.10.6	the network indicator loads the NMA4 GI namespace
