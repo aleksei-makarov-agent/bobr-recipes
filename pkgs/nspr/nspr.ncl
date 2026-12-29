@@ -5,10 +5,10 @@
 # Configure version and hash through `pkgs.nspr_src`.
 fun pkgs =>
   let nspr_src = {
-    version | default = "4.39",
+    version | default = "4.41",
     name = "nspr-src-%{version}",
     tag = "Source",
-    object_hash | default = "bbd02ee87a55676063a63e5bc819e0227de2666b47307b2a0134414cdf42368e",
+    object_hash | default = "c562b8ddfe93704b7dc077be013f01448fdc6c124b1821c0f10471a71cb2e9e6",
     origin = {
       tag = "Http",
       url = "https://ftp.mozilla.org/pub/nspr/releases/v%{version}/src/nspr-%{version}.tar.gz",
