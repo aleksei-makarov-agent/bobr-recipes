@@ -1,9 +1,9 @@
 fun pkgs =>
   let mesa_src = {
-    version | default = "26.1.4",
+    version | default = "26.3.3",
     name = "mesa-src-%{version}",
     tag = "Source",
-    object_hash | default = "072705caa9adf4740f1489194b13e278ad959166863b5271fe423a86353c9ab6",
+    object_hash | default = "36d5dd6f96244ceb3ab27e93cd20da63c8c57800151d032955d4d7adc81df025",
     origin = {
       tag = "Http",
       url = [
@@ -36,6 +36,7 @@ fun pkgs =>
         pkgs.expat,
         pkgs.bison,
         pkgs.flex,
+        pkgs.venus_protocol,
         pkgs.vulkan_headers,
         pkgs.wayland,
         pkgs.wayland_protocols,
@@ -215,7 +216,6 @@ fun pkgs =>
         "-Dcpp_rtti=false",
         "-Db_lto=false",
         "-Dplatforms=wayland",
-        "-Degl-native-platform=wayland",
         "-Dgallium-drivers=llvmpipe,softpipe,iris,crocus,radeonsi,nouveau,zink",
         "-Dvulkan-drivers=swrast,intel,intel_hasvk,amd,nouveau",
         "-Dllvm=enabled",

@@ -58,7 +58,8 @@ while IFS= read -r wrap; do
   source_filename="$(read_wrap_value source_filename "${wrap_data}")"
   directory="$(read_wrap_value directory "${wrap_data}")"
 
-  if [[ "${source_url}" =~ ^https://crates\.io/api/v1/crates/([^/]+)/([^/]+)/download$ ]]; then
+  if [[ "${source_url}" =~ ^https://crates\.io/api/v1/crates/([^/]+)/([^/]+)/download$ ]] ||
+     [[ "${source_url}" =~ ^https://static\.crates\.io/crates/([^/]+)/([^/]+)/download$ ]]; then
     crate_name="${BASH_REMATCH[1]}"
     crate_version="${BASH_REMATCH[2]}"
   else

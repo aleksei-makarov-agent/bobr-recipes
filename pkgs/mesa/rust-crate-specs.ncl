@@ -33,13 +33,18 @@
   },
   {
     name = "libc",
-    version = "0.2.171",
-    hash = "c19937216e9d3aa9956d9bb8dfc0b0c8beb6058fc4f7a4dc4d850edf86a237d6",
+    version = "0.2.185",
+    hash = "52ff2c0fe9bc6cb6b14a0592c2ff4fa9ceb83eea9db979b0487cd054946a2b8f",
   },
   {
     name = "log",
     version = "0.4.27",
     hash = "13dc2df351e3202783a1fe0d44375f7295ffb4049267b0f3018346dc122a1d94",
+  },
+  {
+    name = "mach2",
+    version = "0.7.0",
+    hash = "b0d28e293f2b8c9d2b2d1c0193bd3c1cbdc0d2cf396888dc01162f7cf9d6c3f3",
   },
   {
     name = "once_cell",
@@ -98,8 +103,8 @@
   },
   {
     name = "rustix",
-    version = "1.1.2",
-    hash = "cd15f8a2c5551a84d56efdc1cd049089e409ac19a3072d5037a17fd70719ff3e",
+    version = "1.1.4",
+    hash = "b6fe4565b9518b83ef4f91bb47ce29620ca828bd32cb7e408f0062e9930ba190",
   },
   {
     name = "syn",
@@ -135,6 +140,11 @@
     name = "windows-sys",
     version = "0.61.1",
     hash = "6f109e41dd4a3c848907eb83d5a42ea98b3769495597450cf6d153507b166f0f",
+  },
+  {
+    name = "xml",
+    version = "1.2.1",
+    hash = "b8aa498d22c9bbaf482329839bc5620c46be275a19a812e9a22a2b07529a642a",
   },
   {
     name = "zerocopy",
