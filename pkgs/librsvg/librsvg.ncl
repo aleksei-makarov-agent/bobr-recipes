@@ -1,16 +1,6 @@
-# librsvg -- SVG rendering library. gnome-shell imports its Rsvg-2.0 typelib
-# unconditionally at startup (misc/dependencies.js; also used by ui/padOsd.js), so
-# it is a hard dependency of the session. librsvg's core is Rust; we pin the
-# 2.57.x line, which still ships the Autotools build that drives cargo directly
-# (2.59+ switched to meson + the cargo-c tool we do not have). The Rsvg-2.0 API is
-# stable, so this typelib satisfies gnome-shell 50. Crates are vendored offline
-# via cargo.ncl + the vendor step (as glycin does); CARGO_HOME points cargo -- run
-# by the Makefile from the source root -- at that offline config. Introspection is
-# on (produces the typelib), the gdk-pixbuf SVG loader, Vala, docs and tests off.
-#
-# Like glycin, the public source and vendored-crates recipes are a coupled pair:
-# a version update must replace both so the offline dependency set matches the
-# Cargo.lock shipped by the selected source.
+# GNOME Shell imports Rsvg-2.0 and loads SVG icons via GdkPixbuf.
+# Meson invokes cargo-c for the C library. Keep Cargo.lock and the
+# vendored crates in sync with the upstream release.
 let recipe = import "../../recipe-lib.ncl" in
 let cargo = import "../../cargo.ncl" in
 let series = recipe.version_prefix 2 in
@@ -19,12 +9,12 @@ fun pkgs =>
   let matching_version = cargo.matching_version "librsvg" in
 
   let librsvg_src = {
-    version | default = "2.57.1",
+    version | default = "2.63.5",
     name = "librsvg-src-%{version}",
     tag = "Source",
     object_hash
       | default
-      = "074671a3ed6fbcd67cae2a40e539107f4f097ca8a4ab1a894c05e2524ff340ef",
+      = "66c5f04477d5a7b12da2d14fc7d7f4773b43ad3db77746d97d5d4c53c9858b2d",
     origin = {
       tag = "Http",
       url = "https://download.gnome.org/sources/librsvg/%{series version}/librsvg-%{version}.tar.xz",
@@ -33,7 +23,7 @@ fun pkgs =>
   in
 
   let librsvg_crates = {
-    version | default = "2.57.1",
+    version | default = "2.63.5",
     cargo_lock | default = import "Cargo.lock" as 'Toml,
     name = "librsvg-crates-%{version}",
     tag = "Bundle",
@@ -42,9 +32,7 @@ fun pkgs =>
   }
   in
 
-  # Unpack each vendored `.crate` into a cargo `vendor/` tree and point cargo at
-  # it offline. Runs before configure; cargo is invoked by the Makefile from the
-  # source root, so CARGO_HOME (set in config.env) makes it read this config.
+  # Both cargo metadata and Meson use this offline vendor directory.
   let vendor_crates_step = {
     name = "bobr_vendor_crates",
     run_as = "build-user",
@@ -82,10 +70,11 @@ fun pkgs =>
 
   let librsvg = {
     name = "librsvg-%{matching_version inputs.source.version inputs.crates.version}",
-    tag = "Autotools",
+    tag = "Meson",
     deps = {
       build = [
         pkgs.rust_bin,
+        pkgs.cargo_c,
         pkgs.cairo,
         pkgs.gdk_pixbuf,
         pkgs.pango,
@@ -107,7 +96,6 @@ fun pkgs =>
         pkgs.gdk_pixbuf,
         pkgs.pango,
         pkgs.harfbuzz,
-        pkgs.freetype,
         pkgs.libxml2,
       ],
     },
@@ -115,30 +103,20 @@ fun pkgs =>
       env = {
         CARGO_HOME = "@{build}/.cargo",
       },
-      configure_args = [
-        "--enable-introspection",
-        # The GdkPixbuf SVG loader: GNOME's symbolic icons are SVG, and St/gtk
-        # load them through gdk-pixbuf, so without this loader every SVG icon
-        # falls back to the broken-image glyph (blank status area, generic app
-        # icons). The gnome-rootfs finalize step regenerates loaders.cache.
-        "--enable-pixbuf-loader",
-        "--disable-vala",
-        "--disable-gtk-doc",
-        "--disable-static",
-        "--disable-installed-tests",
-        "--disable-always-build-tests",
+      setup_args = [
+        "--buildtype=release",
+        "--libdir=lib",
+        "--default-library=shared",
+        "-Dintrospection=enabled",
+        "-Dpixbuf=enabled",
+        # Meson's DESTDIR install leaves loaders.cache to gnome-finalize.
+        "-Dpixbuf-loader=enabled",
+        "-Drsvg-convert=enabled",
+        "-Dvala=disabled",
+        "-Ddocs=disabled",
+        "-Dtests=false",
       ],
-      pre_configure = vendor_crates_step,
-      # Without DESTDIR the install runs gdk-pixbuf-query-loaders and ships
-      # loaders.cache. That whole-system cache must not come from a package --
-      # gnome-finalize regenerates it -- so drop the freshly created copy (an
-      # upper-only removal, so the layer stays additive). The SVG loader module
-      # itself is still shipped.
-      post_install = {
-        name = "drop_pixbuf_loaders_cache",
-        run_as = "root",
-        argv = ["rm", "-fv", "/usr/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache"],
-      },
+      pre_configure = [vendor_crates_step, cargo.verify_lock_step],
     },
     inputs = {
       source = pkgs.librsvg_src,
