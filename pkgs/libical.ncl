@@ -6,10 +6,10 @@
 # Configure version and hash through `pkgs.libical_src`.
 fun pkgs =>
   let libical_src = {
-    version | default = "3.0.20",
+    version | default = "4.0.9",
     name = "libical-src-%{version}",
     tag = "Source",
-    object_hash | default = "e73de92f5a6ce84c1b00306446b290a2b08cdf0a80988eca0a2c9d5c3510b4c2",
+    object_hash | default = "7f3769bc420694630b81bd0a49a7031efabaca78d6b797afd276ab8f045b1e58",
     origin = {
       tag = "Http",
       url = "https://github.com/libical/libical/releases/download/v%{version}/libical-%{version}.tar.gz",
@@ -18,8 +18,6 @@ fun pkgs =>
   in
 
   let libical = {
-    # eds 3.56 uses libical-glib 3.0 API (e.g. i_cal_duration_as_int), which the
-    # 4.0 series removed, so stay on the 3.0 branch.
     name = "libical-%{inputs.source.version}",
     tag = "Cmake",
     deps = {
@@ -44,12 +42,14 @@ fun pkgs =>
     config = {
       cmake_args = [
         "-DCMAKE_INSTALL_LIBDIR=lib",
-        "-DSHARED_ONLY=True",
-        "-DICAL_GLIB=True",
-        "-DGOBJECT_INTROSPECTION=True",
-        "-DICAL_GLIB_VAPI=False",
-        "-DICAL_BUILD_DOCS=False",
-        "-DWITH_CXX_BINDINGS=False",
+        "-DLIBICAL_STATIC=False",
+        "-DLIBICAL_GLIB=True",
+        "-DLIBICAL_GOBJECT_INTROSPECTION=True",
+        "-DLIBICAL_GLIB_VAPI=False",
+        "-DLIBICAL_BUILD_DOCS=False",
+        "-DLIBICAL_GLIB_BUILD_DOCS=False",
+        "-DLIBICAL_CXX_BINDINGS=False",
+        "-DLIBICAL_JAVA_BINDINGS=False",
         "-DLIBICAL_BUILD_TESTING=False",
       ],
     },
