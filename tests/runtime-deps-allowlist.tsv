@@ -41,6 +41,7 @@ gnome-shell-51.2	libnma-1.10.6	the network indicator loads the NMA4 GI namespace
 gnutls-3.8.14	zlib-1.4	GnuTLS dlopens libz.so.1 for certificate compression
 ibus-1.5.35	dbus-1.16.6	IBus brokers engines and clients over the session D-Bus
 ibus-1.5.35	iso-codes-4.20.1	IBus reads ISO 639 language data and translations
+initrd-systemd	openssl-libs-4.1.1	The initrd copy of libsystemd-shared dynamically loads libcrypto
 intltool-0.51.0	perl-xml-parser-2.61	intltool loads XML::Parser at run time
 libepoxy-1.5.10	mesa-guest-26.3.3	libepoxy dlopens Mesa-provided EGL, OpenGL, and GLES libraries
 libepoxy-host-1.5.10	libglvnd-1.7.0	libepoxy dlopens GLVND EGL, OpenGL, and GLES libraries
@@ -67,6 +68,7 @@ networkmanager-1.58.1	polkit-128	NetworkManager delegates privileged authorizati
 perl-class-inspector-1.36	perl-5.44.0	Class::Inspector is loaded by the Perl interpreter
 perl-file-sharedir-1.118	perl-5.44.0	File::ShareDir is loaded by the Perl interpreter
 perl-file-sharedir-1.118	perl-class-inspector-1.36	File::ShareDir imports Class::Inspector for module paths
+perl-file-sharedir-install-0.14	perl-5.44.0	File::ShareDir::Install is loaded by the Perl interpreter
 perl-xml-parser-2.61	perl-5.44.0	XML::Parser is loaded by the Perl interpreter
 perl-xml-parser-2.61	perl-file-sharedir-1.118	XML::Parser::Expat locates encodings with File::ShareDir
 polkit-128	dbus-1.16.6	polkitd provides its authorization service over D-Bus
@@ -84,8 +86,12 @@ slang-2.3.3	ncurses-libs-6.6	S-Lang reads the ncurses terminfo database directly
 systemd-262.2	acl-libs-2.4.0	systemd utilities load libacl.so.1 dynamically
 systemd-262.2	kmod-libs-34.4	udev and PID 1 load libkmod.so.2 dynamically
 systemd-262.2	libxcrypt-libs-4.5.2	systemd loads libcrypt for password hashing
+systemd-262.2	linux-pam-libs-1.7.4	pam_systemd loads libpam.so.0 dynamically
+systemd-262.2	openssl-libs-4.1.1	systemd loads OpenSSL dynamically through libsystemd-shared
+systemd-262.2	util-linux-libs-2.42.4	PID 1 and udev load libmount and libblkid dynamically
 systemd-libs-262.2	acl-libs-2.4.0	libsystemd-shared contains the enabled ACL loader
 systemd-libs-262.2	kmod-libs-34.4	libsystemd-shared contains the enabled kmod loader
 systemd-libs-262.2	libxcrypt-libs-4.5.2	libsystemd-shared contains the enabled libcrypt loader
+systemd-libs-262.2	openssl-libs-4.1.1	libsystemd-shared loads libcrypto and libssl dynamically
 systemd-libs-262.2	util-linux-libs-2.42.4	libsystemd-shared loads libblkid and libmount dynamically
 vulkan-tools-1.4.370.0	vulkan-loader-1.4.370.0	Vulkan tools dlopen libvulkan.so.1
