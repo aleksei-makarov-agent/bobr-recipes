@@ -1,9 +1,9 @@
 fun pkgs =>
   let wayland_protocols_src = {
-    version | default = "1.48",
+    version | default = "1.50",
     name = "wayland-protocols-src-%{version}",
     tag = "Source",
-    object_hash | default = "398036ac0eb6484982ddbde7ff86848d753231f9cdeeae983f06b52946625aa1",
+    object_hash | default = "4460c20cfcf68b994a5ee206ed15fc19ad312f16c96075186e83b0e3f4aa48a5",
     origin = {
       tag = "Http",
       url = "https://gitlab.freedesktop.org/wayland/wayland-protocols/-/releases/%{version}/downloads/wayland-protocols-%{version}.tar.xz",
