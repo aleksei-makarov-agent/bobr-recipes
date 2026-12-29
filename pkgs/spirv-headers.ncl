@@ -1,11 +1,11 @@
 fun pkgs =>
   let spirv_headers_src = {
-    version | default = "1.4.350.0",
+    version | default = "1.4.370.0",
     name = "spirv-headers-src-%{version}",
     tag = "Source",
     object_hash
       | default
-      = "9905d9341f20388adb852c77dd982f2c4d539fd68e6c1f1bcebf034715f2d1d5",
+      = "81774784df75dbb93a5eb0561e66e90f656bf412f5ddd232cce7360e13fe0263",
     origin = {
       tag = "Http",
       url = "https://github.com/KhronosGroup/SPIRV-Headers/archive/refs/tags/vulkan-sdk-%{version}.tar.gz",
