@@ -2,6 +2,8 @@
 set -euo pipefail
 
 cd "${BOBR_SOURCE_DIR}"
+# Tcl 9 no longer accepts binary as a character encoding.
+sed -i 's/-encoding binary/-encoding iso8859-1/g' lib/utils.exp
 mkdir -pv build
 cd build
 mkdir -p .tmp doc "${BOBR_INSTALL_DIR}/usr/share/doc/dejagnu-1.6.3"
