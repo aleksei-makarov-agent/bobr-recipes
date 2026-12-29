@@ -5,10 +5,10 @@
 # Configure version and hash through `pkgs.libgcrypt_src`.
 fun pkgs =>
   let libgcrypt_src = {
-    version | default = "1.12.2",
+    version | default = "1.12.5",
     name = "libgcrypt-src-%{version}",
     tag = "Source",
-    object_hash | default = "7ce33c2492221a0436f96a8500215e9f3e3dcb5fd26a757cd415e7a843babd5e",
+    object_hash | default = "e44f3071bd66b6b06b7982af42bef28001984f7ea240f9fa74b575202686cbdd",
     origin = {
       tag = "Http",
       url = "https://gnupg.org/ftp/gcrypt/libgcrypt/libgcrypt-%{version}.tar.bz2",
