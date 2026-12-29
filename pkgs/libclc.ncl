@@ -1,7 +1,5 @@
-# Mesa uses libclc's SPIR-V builtins to compile internal CLC programs for
-# Intel and NVK. This is a build-only package: Mesa embeds the generated
-# programs in its drivers, so neither libclc nor the LLVM toolchain belongs in
-# a runtime closure.
+# SPIR-V builtins for OpenCL consumers. Keep the 64-bit Mesa target and
+# the pkg-config interface independently of which drivers are enabled.
 #
 # Build libclc through LLVM's standalone runtimes entry point. This consumes
 # the matched prebuilt LLVM tools without importing LLVMExports.cmake, whose
@@ -10,12 +8,12 @@ let recipe = import "../recipe-lib.ncl" in
 
 fun pkgs =>
   let libclc_src = {
-    version | default = "22.1.8",
+    version | default = "23.1.8",
     name = "libclc-src-%{version}",
     tag = "Source",
     object_hash
       | default
-      = "922f1817a0df7b1489272d18134ee0087a8b068828f87ac63b9861b1a9965888",
+      = "3c29e3e3f31b01df916fabbbf3590bb1901e6e88f96daa1891f9722a33916433",
     origin = {
       tag = "Http",
       url = "https://github.com/llvm/llvm-project/releases/download/llvmorg-%{version}/llvm-project-%{version}.src.tar.xz",
@@ -52,16 +50,12 @@ fun pkgs =>
         "-DLLVM_INCLUDE_TESTS=OFF",
         "-DLLVM_INCLUDE_DOCS=OFF",
         "-DLLVM_PACKAGE_VERSION=%{checked_version inputs.source.version}",
-        # The first HostBundle target is x86_64, and Mesa embeds this library
-        # with -Dstatic-libclc=spirv64. Do not spend build time producing the
-        # unused 32-bit-address SPIR-V variant.
-        "-DLIBCLC_TARGETS_TO_BUILD=spirv64-mesa3d-",
-        # The LLVM 22 native SPIR-V backend currently fails to resolve one of
-        # libclc's denormal helpers at the final link. Use the release-matched
-        # llvm-spirv translator, which is also what Mesa links as
-        # LLVMSPIRVLib.
+        # AGENTS: LLVM 23 builds one triple at a time and defaults the
+        # OpenCL compiler to the host C compiler, which here is GCC.
+        "-DCMAKE_CLC_COMPILER=/usr/bin/clang",
+        "-DLLVM_NATIVE_TOOL_DIR=/usr/bin",
+        "-DLLVM_DEFAULT_TARGET_TRIPLE=spirv64-unknown-unknown",
         "-DLIBCLC_USE_SPIRV_BACKEND=OFF",
-        "-DLIBCLC_CUSTOM_LLVM_TOOLS_BINARY_DIR=/usr/bin",
       ],
       post_install = {
         name = "check_install",
@@ -70,12 +64,16 @@ fun pkgs =>
           "/bin/sh",
           "-ec",
           m%"
-            # The runtimes entry point installs into Clang's resource
-            # directory, while libclc.pc intentionally advertises the
-            # distribution-style share/clc directory used by Mesa.
-            install -d /usr/share/clc
-            mv /usr/lib/clang/%{recipe.version_prefix 1 (checked_version inputs.source.version)}/lib/libclc/* /usr/share/clc/
-            rmdir /usr/lib/clang/%{recipe.version_prefix 1 (checked_version inputs.source.version)}/lib/libclc
+            # LLVM 23 installs by triple and no longer supplies libclc.pc.
+            # Keep the distribution layout for pkg-config consumers.
+            clang_dir=/usr/lib/clang/%{recipe.version_prefix 1 (checked_version inputs.source.version)}
+            install -d /usr/share/clc /usr/share/pkgconfig
+            ln "$clang_dir/lib/spirv64-unknown-unknown/libclc.spv" \
+              /usr/share/clc/spirv64-mesa3d-.spv
+            printf '%s\n' 'libexecdir=/usr/share/clc' '' \
+              'Name: libclc' 'Description: OpenCL C builtins' \
+              'Version: %{checked_version inputs.source.version}' \
+              'Libs: -L${libexecdir}' > /usr/share/pkgconfig/libclc.pc
 
             test -s /usr/share/pkgconfig/libclc.pc
             test -s /usr/share/clc/spirv64-mesa3d-.spv
