@@ -9,10 +9,10 @@
 # Configure version and hash through `pkgs.samba_src`.
 fun pkgs =>
   let samba_src = {
-    version | default = "4.24.4",
+    version | default = "4.25.4",
     name = "samba-src-%{version}",
     tag = "Source",
-    object_hash | default = "df2c51ab4361ec626ab9988e5946efcca8465bc7afae834291d5558468265ff8",
+    object_hash | default = "1a9e4545100e412e5404879689e07be8d9ded2b9675745984dbe115ec3e61355",
     origin = {
       tag = "Http",
       url = "https://download.samba.org/pub/samba/stable/samba-%{version}.tar.gz",
