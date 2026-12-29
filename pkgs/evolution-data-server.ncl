@@ -12,10 +12,10 @@ let series = recipe.version_prefix 2 in
 
 fun pkgs =>
   let evolution_data_server_src = {
-    version | default = "3.56.2",
+    version | default = "3.62.2",
     name = "evolution-data-server-src-%{version}",
     tag = "Source",
-    object_hash | default = "df4ec29950f29a76eac6fbe0f814c48d2cef7d3fdb905002a4a883dd761ce93c",
+    object_hash | default = "7872fc206b682e8fd8899bb251ad8790704f7b84f3bade48700051333573253d",
     origin = {
       tag = "Http",
       url = "https://download.gnome.org/sources/evolution-data-server/%{series version}/evolution-data-server-%{version}.tar.xz",
