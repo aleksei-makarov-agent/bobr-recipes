@@ -12,10 +12,10 @@
 # Configure version and hash through `pkgs.networkmanager_src`.
 fun pkgs =>
   let networkmanager_src = {
-    version | default = "1.56.1",
+    version | default = "1.58.1",
     name = "networkmanager-src-%{version}",
     tag = "Source",
-    object_hash | default = "b0ee9a89dfba39d2a1a69d60868be99096d3b6b66a1a22bf8a9d5a38b8aed50e",
+    object_hash | default = "262864cfd198123d3e5dbe91937441b97ee9059d6d712e1a5bfbb1c54668d14d",
     origin = {
       tag = "Http",
       url = "https://gitlab.freedesktop.org/api/v4/projects/411/packages/generic/NetworkManager/%{version}/NetworkManager-%{version}.tar.xz",
@@ -81,6 +81,8 @@ fun pkgs =>
         "-Dconcheck=false",
         "-Dnbft=false",
         "-Debpf=false",
+        # AGENTS: CLAT independently pulls in libbpf even with eBPF disabled.
+        "-Dclat=false",
         "-Dselinux=false",
         "-Dlibaudit=no",
         "-Dpolkit=true",
