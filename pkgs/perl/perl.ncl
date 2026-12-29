@@ -84,4 +84,5 @@ fun pkgs =>
   { include [perl_src, perl] }
   & (import "perl-parse-yapp.ncl") pkgs
   & (import "perl-class-inspector.ncl") pkgs
+  & (import "perl-file-sharedir-install.ncl") pkgs
   & (import "perl-xml-parser.ncl") pkgs
