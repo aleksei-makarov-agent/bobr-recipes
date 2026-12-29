@@ -1,9 +1,9 @@
 fun pkgs =>
   let vulkan_loader_src = {
-    version | default = "1.4.350.0",
+    version | default = "1.4.370.0",
     name = "vulkan-loader-src-%{version}",
     tag = "Source",
-    object_hash | default = "91f88fc43abb36821a568c7fbb3f815e9baf946d5fe187928df279708d45e509",
+    object_hash | default = "9cee8f35624609197e5d9893867bd49b6be2c527099925bf782c916883abaff3",
     origin = {
       tag = "Http",
       url = "https://github.com/KhronosGroup/Vulkan-Loader/archive/refs/tags/vulkan-sdk-%{version}.tar.gz",
