@@ -9,10 +9,10 @@
 # Configure version and hash through `pkgs.udisks_src`.
 fun pkgs =>
   let udisks_src = {
-    version | default = "2.11.1",
+    version | default = "2.12.1",
     name = "udisks-src-%{version}",
     tag = "Source",
-    object_hash | default = "e88c52bae02fa13414604bbef42c6bb91c2e24177ee0057ed55c6bd7451bcb6d",
+    object_hash | default = "8ce6fec464c309d6413869b19bc7bc6e80491c36c9a7cb0bd03332712d5d2381",
     origin = {
       tag = "Http",
       url = "https://github.com/storaged-project/udisks/releases/download/udisks-%{version}/udisks-%{version}.tar.bz2",
