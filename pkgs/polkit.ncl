@@ -8,10 +8,10 @@
 # Configure version and hash through `pkgs.polkit_src`.
 fun pkgs =>
   let polkit_src = {
-    version | default = "126",
+    version | default = "128",
     name = "polkit-src-%{version}",
     tag = "Source",
-    object_hash | default = "2814a7281989f6baa9e57bd33bbc5e148827e2721ccef22aaf28ab2b376068e8",
+    object_hash | default = "6edb06bf1448e49e428f9597a97af6a05d62146dd0b58f86eeaebcee3f5ecfaa",
     origin = {
       tag = "Http",
       url = "https://github.com/polkit-org/polkit/archive/refs/tags/%{version}.tar.gz",

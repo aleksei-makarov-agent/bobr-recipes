@@ -62,13 +62,13 @@ mesa-guest-26.1.4	vulkan-loader-1.4.350.0	Mesa Zink dlopens libvulkan.so.1
 meson-1.13.1	ninja-1.13.2	Meson detects and executes Ninja
 mutter-50.3	gsettings-desktop-schemas-51.0	Mutter reads org.gnome.desktop GSettings schemas
 networkmanager-1.56.1	dbus-1.16.6	NetworkManager exposes its public service on the system D-Bus
-networkmanager-1.56.1	polkit-126	NetworkManager delegates privileged authorization to polkit
+networkmanager-1.56.1	polkit-128	NetworkManager delegates privileged authorization to polkit
 perl-class-inspector-1.36	perl-5.44.0	Class::Inspector is loaded by the Perl interpreter
 perl-file-sharedir-1.118	perl-5.44.0	File::ShareDir is loaded by the Perl interpreter
 perl-file-sharedir-1.118	perl-class-inspector-1.36	File::ShareDir imports Class::Inspector for module paths
 perl-xml-parser-2.61	perl-5.44.0	XML::Parser is loaded by the Perl interpreter
 perl-xml-parser-2.61	perl-file-sharedir-1.118	XML::Parser::Expat locates encodings with File::ShareDir
-polkit-126	dbus-1.16.6	polkitd provides its authorization service over D-Bus
+polkit-128	dbus-1.16.6	polkitd provides its authorization service over D-Bus
 pygobject-3.58.2	python-3.15.3	PyGObject is loaded by the Python interpreter
 python-flit-core-4.2.0	python-3.15.3	flit_core is loaded by the Python interpreter
 python-jinja2-3.1.6	python-3.15.3	Jinja is loaded by the Python interpreter
