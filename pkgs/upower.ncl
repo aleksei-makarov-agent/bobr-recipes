@@ -8,10 +8,10 @@
 # Configure version and hash through `pkgs.upower_src`.
 fun pkgs =>
   let upower_src = {
-    version | default = "1.91.5",
+    version | default = "1.91.6",
     name = "upower-src-%{version}",
     tag = "Source",
-    object_hash | default = "c465a1c7fc05d00ac2bc7321c19b9b7e479410d8392bd7eb3e714275729629fd",
+    object_hash | default = "aa99be4655778fc09c33d3fde25174ac0f71d8a31b10e886581f00b1385a3323",
     origin = {
       tag = "Http",
       url = "https://gitlab.freedesktop.org/upower/upower/-/archive/v%{version}/upower-v%{version}.tar.bz2",
