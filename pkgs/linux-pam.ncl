@@ -2,6 +2,12 @@ let recipe = import "../recipe-lib.ncl" in
 
 fun pkgs =>
   let linux_pam_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://github.com/linux-pam/linux-pam.git",
+      include_regex = "v\\d+(?:\\.\\d+)+",
+      prefix = "v",
+    },
     version | default = "1.7.4",
     name = "linux-pam-src-%{version}",
     tag = "Source",

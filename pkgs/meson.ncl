@@ -5,6 +5,11 @@
 # Configure version and hash through `pkgs.meson_src`.
 fun pkgs =>
   let meson_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://github.com/mesonbuild/meson.git",
+      include_regex = "\\d+(?:\\.\\d+)+",
+    },
     version | default = "1.13.1",
     name = "meson-src-%{version}",
     tag = "Source",

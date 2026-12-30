@@ -2,6 +2,12 @@
 # Configure version and hash through `pkgs.fribidi_src`.
 fun pkgs =>
   let fribidi_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://github.com/fribidi/fribidi.git",
+      include_regex = "v\\d+(?:\\.\\d+)+",
+      prefix = "v",
+    },
     version | default = "1.0.18",
     name = "fribidi-src-%{version}",
     tag = "Source",

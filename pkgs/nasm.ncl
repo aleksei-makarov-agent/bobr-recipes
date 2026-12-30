@@ -4,6 +4,12 @@
 # Configure version and hash through `pkgs.nasm_src`.
 fun pkgs =>
   let nasm_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://github.com/netwide-assembler/nasm.git",
+      include_regex = "nasm-\\d+(?:\\.\\d+)+",
+      prefix = "nasm-",
+    },
     version | default = "3.02",
     name = "nasm-src-%{version}",
     tag = "Source",

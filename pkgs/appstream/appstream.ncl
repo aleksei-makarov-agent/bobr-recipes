@@ -6,6 +6,12 @@
 # Configure version and hash through `pkgs.appstream_src`.
 fun pkgs =>
   let appstream_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://github.com/ximion/appstream.git",
+      include_regex = "v\\d+(?:\\.\\d+)+",
+      prefix = "v",
+    },
     version | default = "1.2.4",
     name = "appstream-src-%{version}",
     tag = "Source",

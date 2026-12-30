@@ -3,6 +3,12 @@
 # `source_object_hash` are node fields (overridable), as in linux.ncl.
 fun pkgs =>
   let lcms2_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://github.com/mm2/Little-CMS.git",
+      include_regex = "lcms\\d+(?:\\.\\d+)+",
+      prefix = "lcms",
+    },
     version | default = "2.20",
     name = "lcms2-src-%{version}",
     tag = "Source",

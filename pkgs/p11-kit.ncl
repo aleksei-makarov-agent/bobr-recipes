@@ -4,6 +4,11 @@
 # Configure version and hash through `pkgs.p11_kit_src`.
 fun pkgs =>
   let p11_kit_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://github.com/p11-glue/p11-kit.git",
+      include_regex = "\\d+(?:\\.\\d+)+",
+    },
     version | default = "0.26.6",
     name = "p11-kit-src-%{version}",
     tag = "Source",

@@ -3,6 +3,12 @@ let recipe = import "../recipe-lib.ncl" in
 fun pkgs =>
   # Configure version and hash through pkgs.pkgconf_src.
   let pkgconf_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://github.com/pkgconf/pkgconf.git",
+      include_regex = "pkgconf-\\d+\\.\\d+\\.(?!9\\d)\\d+",
+      prefix = "pkgconf-",
+    },
     version | default = "3.0.11",
     name = "pkgconf-src-%{version}",
     tag = "Source",

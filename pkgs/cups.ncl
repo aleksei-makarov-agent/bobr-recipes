@@ -6,6 +6,12 @@
 # Configure version and hash through `pkgs.cups_src`.
 fun pkgs =>
   let cups_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://github.com/OpenPrinting/cups.git",
+      include_regex = "v\\d+(?:\\.\\d+)+",
+      prefix = "v",
+    },
     version | default = "2.4.21",
     name = "cups-src-%{version}",
     tag = "Source",

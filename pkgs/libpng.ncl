@@ -1,5 +1,11 @@
 fun pkgs =>
   let libpng_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://github.com/pnggroup/libpng.git",
+      include_regex = "v\\d+(?:\\.\\d+)+",
+      prefix = "v",
+    },
     version | default = "1.6.59",
     name = "libpng-src-%{version}",
     tag = "Source",

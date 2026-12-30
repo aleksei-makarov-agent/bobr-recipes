@@ -2,6 +2,11 @@ let recipe = import "../../recipe-lib.ncl" in
 
 fun pkgs =>
   let iana_etc_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://github.com/Mic92/iana-etc.git",
+      include_regex = "\\d+(?:\\.\\d+)*",
+    },
     version | default = "20261224",
     name = "iana-etc-src-%{version}",
     tag = "Source",

@@ -5,6 +5,12 @@
 # Configure version and hash through `pkgs.libseccomp_src`.
 fun pkgs =>
   let libseccomp_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://github.com/seccomp/libseccomp.git",
+      include_regex = "v\\d+(?:\\.\\d+)+",
+      prefix = "v",
+    },
     version | default = "2.6.2",
     name = "libseccomp-src-%{version}",
     tag = "Source",

@@ -2,6 +2,12 @@ let recipe = import "../recipe-lib.ncl" in
 
 fun pkgs =>
   let libxcrypt_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://github.com/besser82/libxcrypt.git",
+      include_regex = "v\\d+(?:\\.\\d+)+",
+      prefix = "v",
+    },
     version | default = "4.5.2",
     name = "libxcrypt-src-%{version}",
     tag = "Source",

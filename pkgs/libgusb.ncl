@@ -4,6 +4,11 @@
 # Configure version and hash through `pkgs.libgusb_src`.
 fun pkgs =>
   let libgusb_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://github.com/hughsie/libgusb.git",
+      include_regex = "\\d+(?:\\.\\d+)+",
+    },
     version | default = "0.4.9",
     name = "libgusb-src-%{version}",
     tag = "Source",

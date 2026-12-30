@@ -2,6 +2,12 @@ let recipe = import "../recipe-lib.ncl" in
 
 fun pkgs =>
   let bc_src = {
+    # AGENTS: Even a numeric tag can be a prerelease (7.1.0); use GitHub Releases.
+    nvchecker = {
+      source = "github",
+      github = "gavinhoward/bc",
+      use_latest_release = true,
+    },
     version | default = "7.0.3",
     name = "bc-src-%{version}",
     tag = "Source",

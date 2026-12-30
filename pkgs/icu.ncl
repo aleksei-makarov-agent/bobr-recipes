@@ -6,6 +6,14 @@
 # Configure version and hash through `pkgs.icu_src`.
 fun pkgs =>
   let icu_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://github.com/unicode-org/icu.git",
+      include_regex = "release-\\d+(?:[.-]\\d+)+",
+      prefix = "release-",
+      from_pattern = "-",
+      to_pattern = ".",
+    },
     version | default = "79.1",
     name = "icu-src-%{version}",
     tag = "Source",

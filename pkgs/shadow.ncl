@@ -1,5 +1,10 @@
 fun pkgs =>
   let shadow_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://github.com/shadow-maint/shadow.git",
+      include_regex = "\\d+(?:\\.\\d+)+",
+    },
     version | default = "4.21.1",
     name = "shadow-src-%{version}",
     tag = "Source",

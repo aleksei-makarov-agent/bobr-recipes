@@ -3,6 +3,11 @@
 # Configure version and hash through `pkgs.libepoxy_src`.
 fun pkgs =>
   let libepoxy_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://github.com/anholt/libepoxy.git",
+      include_regex = "\\d+(?:\\.\\d+)+",
+    },
     version | default = "1.5.10",
     name = "libepoxy-src-%{version}",
     tag = "Source",

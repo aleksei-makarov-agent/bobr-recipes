@@ -1,5 +1,13 @@
 fun pkgs =>
   let file_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://github.com/file/file.git",
+      include_regex = "FILE\\d+_\\d+",
+      prefix = "FILE",
+      from_pattern = "_",
+      to_pattern = ".",
+    },
     version | default = "5.48",
     name = "file-src-%{version}",
     tag = "Source",

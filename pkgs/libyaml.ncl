@@ -4,6 +4,11 @@
 # Configure version and hash through `pkgs.libyaml_src`.
 fun pkgs =>
   let libyaml_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://github.com/yaml/libyaml.git",
+      include_regex = "\\d+(?:\\.\\d+)+",
+    },
     version | default = "0.2.7",
     name = "libyaml-src-%{version}",
     tag = "Source",

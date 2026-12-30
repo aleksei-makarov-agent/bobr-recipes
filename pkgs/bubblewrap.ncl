@@ -2,6 +2,12 @@
 # Use unprivileged user namespaces, not a setuid helper.
 fun pkgs =>
   let bubblewrap_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://github.com/containers/bubblewrap.git",
+      include_regex = "v\\d+(?:\\.\\d+)+",
+      prefix = "v",
+    },
     version | default = "0.13.1",
     name = "bubblewrap-src-%{version}",
     tag = "Source",

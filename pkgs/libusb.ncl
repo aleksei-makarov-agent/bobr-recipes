@@ -3,6 +3,12 @@
 # Configure version and hash through `pkgs.libusb_src`.
 fun pkgs =>
   let libusb_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://github.com/libusb/libusb.git",
+      include_regex = "v\\d+(?:\\.\\d+)+",
+      prefix = "v",
+    },
     version | default = "1.0.30",
     name = "libusb-src-%{version}",
     tag = "Source",

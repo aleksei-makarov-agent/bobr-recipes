@@ -2,6 +2,13 @@ let recipe = import "../recipe-lib.ncl" in
 
 fun pkgs =>
   let zlib_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://github.com/madler/zlib.git",
+      include_regex = "v\\d+(?:\\.\\d+)+",
+      prefix = "v",
+      ignored = "v1.3.1.2",
+    },
     version | default = "1.4",
     name = "zlib-src-%{version}",
     tag = "Source",

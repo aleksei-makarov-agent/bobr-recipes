@@ -2,6 +2,12 @@ let recipe = import "../recipe-lib.ncl" in
 
 fun pkgs =>
   let flex_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://github.com/westes/flex.git",
+      include_regex = "v\\d+(?:\\.\\d+)+",
+      prefix = "v",
+    },
     version | default = "2.7.27",
     name = "flex-src-%{version}",
     tag = "Source",

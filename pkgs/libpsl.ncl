@@ -6,6 +6,11 @@
 # Configure version and hash through `pkgs.libpsl_src`.
 fun pkgs =>
   let libpsl_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://github.com/rockdaboot/libpsl.git",
+      include_regex = "\\d+(?:\\.\\d+)+",
+    },
     version | default = "0.23.3",
     name = "libpsl-src-%{version}",
     tag = "Source",

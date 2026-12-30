@@ -3,6 +3,11 @@
 # Configure version and hash through `pkgs.mc_src`.
 fun pkgs =>
   let mc_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://github.com/MidnightCommander/mc.git",
+      include_regex = "\\d+(?:\\.\\d+)+",
+    },
     version | default = "4.8.33",
     name = "mc-src-%{version}",
     tag = "Source",

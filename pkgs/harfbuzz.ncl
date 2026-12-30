@@ -7,6 +7,11 @@
 # Configure version and hash through `pkgs.harfbuzz_src`.
 fun pkgs =>
   let harfbuzz_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://github.com/harfbuzz/harfbuzz.git",
+      include_regex = "\\d+(?:\\.\\d+)+",
+    },
     version | default = "15.2.0",
     name = "harfbuzz-src-%{version}",
     tag = "Source",

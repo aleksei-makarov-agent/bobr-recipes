@@ -12,6 +12,11 @@
 # Configure version and hash through `pkgs.ibus_src`.
 fun pkgs =>
   let ibus_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://github.com/ibus/ibus.git",
+      include_regex = "\\d+(?:\\.\\d+)+",
+    },
     version | default = "1.5.35",
     name = "ibus-src-%{version}",
     tag = "Source",

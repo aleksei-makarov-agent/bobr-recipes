@@ -6,6 +6,14 @@
 # Configure version and hash through `pkgs.curl_src`.
 fun pkgs =>
   let curl_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://github.com/curl/curl.git",
+      include_regex = "curl-\\d+_\\d+_\\d+",
+      prefix = "curl-",
+      from_pattern = "_",
+      to_pattern = ".",
+    },
     version | default = "8.24.0",
     name = "curl-src-%{version}",
     tag = "Source",

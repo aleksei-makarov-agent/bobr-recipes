@@ -5,6 +5,11 @@
 # Configure version and hash through `pkgs.libxmlb_src`.
 fun pkgs =>
   let libxmlb_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://github.com/hughsie/libxmlb.git",
+      include_regex = "\\d+(?:\\.\\d+)+",
+    },
     version | default = "0.3.30",
     name = "libxmlb-src-%{version}",
     tag = "Source",

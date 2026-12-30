@@ -7,6 +7,14 @@ fun pkgs =>
   let series = recipe.version_prefix 2 in
 
   let krb5_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://github.com/krb5/krb5.git",
+      include_regex = "krb5-\\d+(?:\\.\\d+)+-final",
+      prefix = "krb5-",
+      from_pattern = "-final",
+      to_pattern = "",
+    },
     version | default = "1.22.5",
     name = "krb5-src-%{version}",
     tag = "Source",

@@ -4,6 +4,12 @@
 # Configure version and hash through `pkgs.libogg_src`.
 fun pkgs =>
   let libogg_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://github.com/xiph/ogg.git",
+      include_regex = "v\\d+(?:\\.\\d+)+",
+      prefix = "v",
+    },
     version | default = "1.3.6",
     name = "libogg-src-%{version}",
     tag = "Source",

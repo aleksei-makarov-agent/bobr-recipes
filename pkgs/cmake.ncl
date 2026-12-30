@@ -1,5 +1,11 @@
 fun pkgs =>
   let cmake_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://github.com/Kitware/CMake.git",
+      include_regex = "v\\d+(?:\\.\\d+)+",
+      prefix = "v",
+    },
     version | default = "4.5.2",
     name = "cmake-src-%{version}",
     tag = "Source",

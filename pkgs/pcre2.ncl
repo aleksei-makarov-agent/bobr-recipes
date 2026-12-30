@@ -3,6 +3,12 @@
 # Configure version and hash through `pkgs.pcre2_src`.
 fun pkgs =>
   let pcre2_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://github.com/PCRE2Project/pcre2.git",
+      include_regex = "pcre2-\\d+(?:\\.\\d+)+",
+      prefix = "pcre2-",
+    },
     version | default = "10.50",
     name = "pcre2-src-%{version}",
     tag = "Source",

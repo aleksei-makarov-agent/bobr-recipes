@@ -1,5 +1,11 @@
 fun pkgs =>
   let libglvnd_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://github.com/NVIDIA/libglvnd.git",
+      include_regex = "v\\d+(?:\\.\\d+)+",
+      prefix = "v",
+    },
     version | default = "1.7.0",
     name = "libglvnd-src-%{version}",
     tag = "Source",

@@ -2,6 +2,12 @@ let recipe = import "../recipe-lib.ncl" in
 
 fun pkgs =>
   let util_linux_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://github.com/util-linux/util-linux.git",
+      include_regex = "v\\d+(?:\\.\\d+)+",
+      prefix = "v",
+    },
     version | default = "2.42.4",
     name = "util-linux-src-%{version}",
     tag = "Source",

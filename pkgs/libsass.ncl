@@ -5,6 +5,11 @@
 # Configure version and hash through `pkgs.libsass_src`.
 fun pkgs =>
   let libsass_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://github.com/sass/libsass.git",
+      include_regex = "\\d+(?:\\.\\d+)+",
+    },
     version | default = "3.6.6",
     name = "libsass-src-%{version}",
     tag = "Source",

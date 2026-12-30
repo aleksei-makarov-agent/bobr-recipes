@@ -15,6 +15,12 @@ fun pkgs =>
   in
 
   let perl_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://github.com/Perl/perl5.git",
+      include_regex = "v\\d+\\.\\d*[02468]\\.\\d+",
+      prefix = "v",
+    },
     version | default = "5.44.0",
     name = "perl-src-%{version}",
     tag = "Source",

@@ -4,6 +4,12 @@ let br = import "../build-rootfs.ncl" in
 fun pkgs =>
   # Configure version and hash through pkgs.xz_src.
   let xz_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://github.com/tukaani-project/xz.git",
+      include_regex = "v\\d+(?:\\.\\d+)+",
+      prefix = "v",
+    },
     version | default = "5.8.5",
     name = "xz-src-%{version}",
     tag = "Source",

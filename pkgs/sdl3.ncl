@@ -1,5 +1,11 @@
 fun pkgs =>
   let sdl3_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://github.com/libsdl-org/SDL.git",
+      include_regex = "release-\\d+\\.\\d+\\.\\d+",
+      prefix = "release-",
+    },
     version | default = "3.4.22",
     name = "sdl3-src-%{version}",
     tag = "Source",

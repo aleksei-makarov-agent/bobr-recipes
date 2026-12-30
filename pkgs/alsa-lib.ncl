@@ -6,6 +6,12 @@
 # Configure version and hash through `pkgs.alsa_lib_src`.
 fun pkgs =>
   let alsa_lib_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://github.com/alsa-project/alsa-lib.git",
+      include_regex = "v\\d+(?:\\.\\d+)+",
+      prefix = "v",
+    },
     version | default = "1.2.16.1",
     name = "alsa-lib-src-%{version}",
     tag = "Source",
