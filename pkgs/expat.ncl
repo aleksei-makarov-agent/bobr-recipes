@@ -2,9 +2,9 @@ fun pkgs =>
   # Configure version and hash through pkgs.expat_src.
   let expat_src = {
     nvchecker = {
-      source = "github",
-      github = "libexpat/libexpat",
-      use_latest_release = true,
+      source = "git",
+      git = "https://github.com/libexpat/libexpat.git",
+      include_regex = "R_\\d+_\\d+_\\d+",
       prefix = "R_",
       from_pattern = "_",
       to_pattern = ".",

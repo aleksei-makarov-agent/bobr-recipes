@@ -59,7 +59,7 @@ fun pkgs =>
     nvchecker = {
       source = "regex",
       url = "https://www.kernel.org/releases.json",
-      regex = "\"latest_stable\"\\s*:\\s*[{]\\s*\"version\"\\s*:\\s*\"([0-9.]+)\"",
+      regex = "\\{(?=[^{}]*\"moniker\"\\s*:\\s*\"stable\")[^{}]*\"version\"\\s*:\\s*\"(\\d+(?:\\.\\d+)+)\"",
     },
     version | default = "7.3.11",
     name = "linux-src-%{version}",

@@ -12,9 +12,9 @@ fun pkgs =>
     # AGENTS: Odd minor releases are development snapshots, including
     # versions without a prerelease suffix.
     nvchecker = {
-      source = "regex",
-      url = "https://download.gnome.org/sources/glib/cache.json",
-      regex = "glib-([0-9]+[.][0-9]*[02468][.][0-9]+)[.]tar[.]xz",
+      source = "git",
+      git = "https://gitlab.gnome.org/GNOME/glib.git",
+      include_regex = "\\d+\\.\\d*[02468]\\.\\d+",
     },
     version | default = "2.90.3",
     name = "glib-src-%{version}",
