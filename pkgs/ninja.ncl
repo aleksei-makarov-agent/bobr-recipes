@@ -9,9 +9,9 @@ let br = import "../build-rootfs.ncl" in
 fun pkgs =>
   let ninja_src = {
     nvchecker = {
-      source = "github",
-      github = "ninja-build/ninja",
-      use_latest_release = true,
+      source = "git",
+      git = "https://github.com/ninja-build/ninja.git",
+      include_regex = "v\\d+(?:\\.\\d+)+",
       prefix = "v",
     },
     version | default = "1.13.2",

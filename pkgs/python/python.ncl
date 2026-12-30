@@ -6,9 +6,10 @@ let br = import "../../build-rootfs.ncl" in
 fun pkgs =>
   let python_src = {
     nvchecker = {
-      source = "regex",
-      url = "https://www.python.org/downloads/source/",
-      regex = "Python-([0-9]+[.][0-9]+[.][0-9]+)[.]tar[.]xz",
+      source = "git",
+      git = "https://github.com/python/cpython.git",
+      include_regex = "v\\d+\\.\\d+\\.\\d+",
+      prefix = "v",
     },
     version | default = "3.15.3",
     name = "python-src-%{version}",

@@ -3,9 +3,9 @@ let recipe = import "../recipe-lib.ncl" in
 fun pkgs =>
   let zstd_src = {
     nvchecker = {
-      source = "github",
-      github = "meta/zstd",
-      use_latest_release = true,
+      source = "git",
+      git = "https://github.com/facebook/zstd.git",
+      include_regex = "v\\d+(?:\\.\\d+)+",
       prefix = "v",
     },
     version | default = "1.6.0",

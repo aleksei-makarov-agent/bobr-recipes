@@ -4,9 +4,9 @@ fun pkgs =>
   # Configure version and hash through pkgs.openssl_src.
   let openssl_src = {
     nvchecker = {
-      source = "github",
-      github = "openssl/openssl",
-      use_latest_release = true,
+      source = "git",
+      git = "https://github.com/openssl/openssl.git",
+      include_regex = "openssl-\\d+\\.\\d+\\.\\d+",
       prefix = "openssl-",
     },
     version | default = "4.1.1",

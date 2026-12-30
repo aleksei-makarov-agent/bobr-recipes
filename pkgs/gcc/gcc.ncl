@@ -3,9 +3,10 @@ let recipe = import "../../recipe-lib.ncl" in
 fun pkgs =>
   let gcc_src = {
     nvchecker = {
-      source = "regex",
-      url = "https://ftp.gnu.org/gnu/gcc/",
-      regex = "href=\"gcc-([0-9]+[.][0-9]+[.][0-9]+)/\"",
+      source = "git",
+      git = "https://forge.sourceware.org/gcc/gcc.git",
+      include_regex = "releases/gcc-\\d+\\.\\d+\\.\\d+",
+      prefix = "releases/gcc-",
     },
     version | default = "16.2.0",
     name = "gcc-src-%{version}",
