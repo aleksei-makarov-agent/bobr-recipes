@@ -1,5 +1,10 @@
 fun pkgs =>
   let less_src = {
+    nvchecker = {
+      source = "regex",
+      url = "https://www.greenwoodsoftware.com/less/",
+      regex = "The current released version is less-(\\d+)\\.",
+    },
     version | default = "710",
     name = "less-src-%{version}",
     tag = "Source",

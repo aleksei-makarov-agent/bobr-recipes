@@ -1,6 +1,11 @@
 fun pkgs =>
   # Configure version and hash through pkgs.mpfr_src.
   let mpfr_src = {
+    nvchecker = {
+      source = "regex",
+      url = "https://ftp.gnu.org/gnu/mpfr/",
+      regex = "(?<![\\w.-])mpfr-(\\d+(?:\\.\\d+)+)\\.tar\\.(?:gz|bz2|xz)",
+    },
     version | default = "4.2.2",
     name = "mpfr-src-%{version}",
     tag = "Source",

@@ -1,5 +1,10 @@
 fun pkgs =>
   let gdbm_src = {
+    nvchecker = {
+      source = "regex",
+      url = "https://ftp.gnu.org/gnu/gdbm/",
+      regex = "(?<![\\w.-])gdbm-(\\d+(?:\\.\\d+)+)\\.tar\\.(?:gz|bz2|xz)",
+    },
     version | default = "1.26",
     name = "gdbm-src-%{version}",
     tag = "Source",

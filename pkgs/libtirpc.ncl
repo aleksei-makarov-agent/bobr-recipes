@@ -4,6 +4,11 @@
 # Configure version and hash through `pkgs.libtirpc_src`.
 fun pkgs =>
   let libtirpc_src = {
+    nvchecker = {
+      source = "regex",
+      url = "https://sourceforge.net/projects/libtirpc/best_release.json",
+      regex = "libtirpc-([0-9.]+)\\.tar\\.bz2",
+    },
     version | default = "1.3.8",
     name = "libtirpc-src-%{version}",
     tag = "Source",

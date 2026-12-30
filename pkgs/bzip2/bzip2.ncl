@@ -3,6 +3,11 @@ let br = import "../../build-rootfs.ncl" in
 fun pkgs =>
   # Configure version and hash through pkgs.bzip2_src.
   let bzip2_src = {
+    nvchecker = {
+      source = "regex",
+      url = "https://www.sourceware.org/pub/bzip2/",
+      regex = "(?<![\\w.-])bzip2-(\\d+(?:\\.\\d+)+)\\.tar\\.(?:gz|bz2|xz)",
+    },
     version | default = "1.0.8",
     name = "bzip2-src-%{version}",
     tag = "Source",
