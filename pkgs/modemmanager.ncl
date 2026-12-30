@@ -13,6 +13,11 @@
 # Configure version and hash through `pkgs.modemmanager_src`.
 fun pkgs =>
   let modemmanager_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://gitlab.freedesktop.org/mobile-broadband/ModemManager.git",
+      include_regex = "\\d+\\.\\d*[02468]\\.\\d+",
+    },
     version | default = "1.24.2",
     name = "ModemManager-src-%{version}",
     tag = "Source",

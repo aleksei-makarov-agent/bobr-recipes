@@ -1,6 +1,12 @@
 fun pkgs =>
   # Configure version and hash through pkgs.libslirp_src.
   let libslirp_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://gitlab.freedesktop.org/slirp/libslirp.git",
+      include_regex = "v\\d+(?:\\.\\d+)+",
+      prefix = "v",
+    },
     version | default = "4.9.9",
     name = "libslirp-src-%{version}",
     tag = "Source",

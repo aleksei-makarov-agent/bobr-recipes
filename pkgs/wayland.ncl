@@ -1,5 +1,10 @@
 fun pkgs =>
   let wayland_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://gitlab.freedesktop.org/wayland/wayland.git",
+      include_regex = "\\d+\\.\\d+\\.(?!9\\d)\\d+",
+    },
     version | default = "1.26.0",
     name = "wayland-src-%{version}",
     tag = "Source",

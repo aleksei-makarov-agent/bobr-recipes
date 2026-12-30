@@ -2,6 +2,12 @@ let recipe = import "../recipe-lib.ncl" in
 
 fun pkgs =>
   let elfutils_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://forge.sourceware.org/elfutils/elfutils-mirror.git",
+      include_regex = "elfutils-\\d+(?:\\.\\d+)+",
+      prefix = "elfutils-",
+    },
     version | default = "0.197",
     name = "elfutils-src-%{version}",
     tag = "Source",

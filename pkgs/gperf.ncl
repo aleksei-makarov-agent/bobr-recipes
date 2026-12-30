@@ -1,6 +1,12 @@
 fun pkgs =>
   # Configure version and hash through pkgs.gperf_src.
   let gperf_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://git.savannah.gnu.org/git/gperf.git",
+      include_regex = "v\\d+(?:\\.\\d+)+",
+      prefix = "v",
+    },
     version | default = "3.3",
     name = "gperf-src-%{version}",
     tag = "Source",

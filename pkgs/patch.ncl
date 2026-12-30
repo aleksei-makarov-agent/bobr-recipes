@@ -2,6 +2,12 @@ let recipe = import "../recipe-lib.ncl" in
 
 fun pkgs =>
   let patch_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://git.savannah.gnu.org/git/patch.git",
+      include_regex = "v\\d+(?:\\.\\d+)+",
+      prefix = "v",
+    },
     version | default = "2.8.1",
     name = "patch-src-%{version}",
     tag = "Source",

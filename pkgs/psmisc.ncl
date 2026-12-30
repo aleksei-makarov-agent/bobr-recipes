@@ -1,5 +1,11 @@
 fun pkgs =>
   let psmisc_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://gitlab.com/psmisc/psmisc.git",
+      include_regex = "v\\d+(?:\\.\\d+)+",
+      prefix = "v",
+    },
     version | default = "23.7",
     name = "psmisc-src-%{version}",
     tag = "Source",

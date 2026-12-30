@@ -4,6 +4,12 @@
 # Configure version and hash through `pkgs.libtasn1_src`.
 fun pkgs =>
   let libtasn1_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://gitlab.com/gnutls/libtasn1.git",
+      include_regex = "v\\d+(?:\\.\\d+)+",
+      prefix = "v",
+    },
     version | default = "4.21.0",
     name = "libtasn1-src-%{version}",
     tag = "Source",

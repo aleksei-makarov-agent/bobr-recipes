@@ -1,5 +1,10 @@
 fun pkgs =>
   let cairo_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://gitlab.freedesktop.org/cairo/cairo.git",
+      include_regex = "\\d+\\.\\d*[02468]\\.\\d*[02468]",
+    },
     version | default = "1.18.6",
     name = "cairo-src-%{version}",
     tag = "Source",

@@ -1,5 +1,11 @@
 fun pkgs =>
   let glu_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://gitlab.freedesktop.org/mesa/glu.git",
+      include_regex = "glu-\\d+(?:\\.\\d+)+",
+      prefix = "glu-",
+    },
     version | default = "9.0.3",
     name = "glu-src-%{version}",
     tag = "Source",

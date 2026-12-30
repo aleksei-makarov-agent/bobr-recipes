@@ -1,6 +1,12 @@
 fun pkgs =>
   # Configure version and hash through pkgs.gettext_src.
   let gettext_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://git.savannah.gnu.org/git/gettext.git",
+      include_regex = "v\\d+(?:\\.\\d+)+",
+      prefix = "v",
+    },
     version | default = "1.0",
     name = "gettext-src-%{version}",
     tag = "Source",

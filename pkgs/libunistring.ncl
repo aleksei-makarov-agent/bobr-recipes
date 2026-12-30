@@ -3,6 +3,12 @@
 # Configure version and hash through `pkgs.libunistring_src`.
 fun pkgs =>
   let libunistring_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://git.savannah.gnu.org/git/libunistring.git",
+      include_regex = "v\\d+(?:\\.\\d+)+",
+      prefix = "v",
+    },
     version | default = "1.5",
     name = "libunistring-src-%{version}",
     tag = "Source",

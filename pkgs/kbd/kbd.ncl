@@ -1,6 +1,12 @@
 fun pkgs =>
   # Configure version and hash through pkgs.kbd_src.
   let kbd_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://git.kernel.org/pub/scm/linux/kernel/git/legion/kbd.git",
+      include_regex = "v\\d+(?:\\.\\d+)*",
+      prefix = "v",
+    },
     version | default = "2.10.0",
     name = "kbd-src-%{version}",
     tag = "Source",

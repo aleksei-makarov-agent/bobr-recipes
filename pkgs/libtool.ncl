@@ -1,5 +1,11 @@
 fun pkgs =>
   let libtool_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://git.savannah.gnu.org/git/libtool.git",
+      include_regex = "v\\d+(?:\\.\\d+)+",
+      prefix = "v",
+    },
     version | default = "2.6.2",
     name = "libtool-src-%{version}",
     tag = "Source",

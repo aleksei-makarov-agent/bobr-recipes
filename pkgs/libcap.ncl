@@ -2,6 +2,12 @@ let recipe = import "../recipe-lib.ncl" in
 
 fun pkgs =>
   let libcap_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://git.kernel.org/pub/scm/libs/libcap/libcap.git",
+      include_regex = "libcap-\\d+(?:\\.\\d+)+",
+      prefix = "libcap-",
+    },
     version | default = "2.78",
     name = "libcap-src-%{version}",
     tag = "Source",

@@ -1,5 +1,11 @@
 fun pkgs =>
   let dbus_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://gitlab.freedesktop.org/dbus/dbus.git",
+      include_regex = "dbus-\\d+\\.\\d*[02468]\\.\\d+",
+      prefix = "dbus-",
+    },
     version | default = "1.16.6",
     name = "dbus-src-%{version}",
     tag = "Source",

@@ -2,6 +2,12 @@ let recipe = import "../../recipe-lib.ncl" in
 
 fun pkgs =>
   let e2fsprogs_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://git.kernel.org/pub/scm/fs/ext2/e2fsprogs.git",
+      include_regex = "v\\d+(?:\\.\\d+)+",
+      prefix = "v",
+    },
     version | default = "1.47.4",
     name = "e2fsprogs-src-%{version}",
     tag = "Source",

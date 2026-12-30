@@ -1,5 +1,10 @@
 fun pkgs =>
   let fontconfig_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://gitlab.freedesktop.org/fontconfig/fontconfig.git",
+      include_regex = "\\d+(?:\\.\\d+)+",
+    },
     version | default = "2.19.0",
     name = "fontconfig-src-%{version}",
     tag = "Source",

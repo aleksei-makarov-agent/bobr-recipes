@@ -2,6 +2,12 @@ let recipe = import "../recipe-lib.ncl" in
 
 fun pkgs =>
   let gawk_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://git.savannah.gnu.org/git/gawk.git",
+      include_regex = "gawk-\\d+(?:\\.\\d+)+",
+      prefix = "gawk-",
+    },
     version | default = "5.4.2",
     name = "gawk-src-%{version}",
     tag = "Source",

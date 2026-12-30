@@ -1,5 +1,13 @@
 fun pkgs =>
   let freetype_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://gitlab.freedesktop.org/freetype/freetype.git",
+      include_regex = "VER-\\d+-\\d+(?:-\\d+)?",
+      prefix = "VER-",
+      from_pattern = "-",
+      to_pattern = ".",
+    },
     version | default = "2.15.0",
     name = "freetype-src-%{version}",
     tag = "Source",

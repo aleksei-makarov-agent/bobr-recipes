@@ -1,5 +1,11 @@
 fun pkgs =>
   let pixman_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://gitlab.freedesktop.org/pixman/pixman.git",
+      include_regex = "pixman-\\d+(?:\\.\\d+)+",
+      prefix = "pixman-",
+    },
     version | default = "0.46.4",
     name = "pixman-src-%{version}",
     tag = "Source",

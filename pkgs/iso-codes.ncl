@@ -7,6 +7,12 @@
 # Configure version and hash through `pkgs.iso_codes_src`.
 fun pkgs =>
   let iso_codes_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://salsa.debian.org/iso-codes-team/iso-codes.git",
+      include_regex = "v\\d+(?:\\.\\d+)+",
+      prefix = "v",
+    },
     version | default = "4.20.1",
     name = "iso-codes-src-%{version}",
     tag = "Source",

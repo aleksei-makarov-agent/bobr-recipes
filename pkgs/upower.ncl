@@ -8,6 +8,12 @@
 # Configure version and hash through `pkgs.upower_src`.
 fun pkgs =>
   let upower_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://gitlab.freedesktop.org/upower/upower.git",
+      include_regex = "v\\d+(?:\\.\\d+)+",
+      prefix = "v",
+    },
     version | default = "1.91.6",
     name = "upower-src-%{version}",
     tag = "Source",

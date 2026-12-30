@@ -1,5 +1,10 @@
 fun pkgs =>
   let libdecor_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://gitlab.freedesktop.org/libdecor/libdecor.git",
+      include_regex = "\\d+(?:\\.\\d+)+",
+    },
     version | default = "0.2.5",
     name = "libdecor-src-%{version}",
     tag = "Source",

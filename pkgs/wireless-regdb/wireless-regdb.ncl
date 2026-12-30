@@ -2,6 +2,14 @@ let recipe = import "../../recipe-lib.ncl" in
 
 fun pkgs =>
   let wireless_regdb_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://git.kernel.org/pub/scm/linux/kernel/git/wens/wireless-regdb.git",
+      include_regex = "master-\\d{4}-\\d{2}-\\d{2}",
+      prefix = "master-",
+      from_pattern = "-",
+      to_pattern = ".",
+    },
     version | default = "2026.09.03",
     name = "wireless-regdb-src-%{version}",
     tag = "Source",
