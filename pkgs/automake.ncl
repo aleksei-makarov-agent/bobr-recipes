@@ -1,6 +1,11 @@
 fun pkgs =>
   # Configure version and hash through pkgs.automake_src.
   let automake_src = {
+    nvchecker = {
+      source = "regex",
+      url = "https://ftp.gnu.org/gnu/automake/",
+      regex = "(?<![\\w.-])automake-(\\d+(?:\\.\\d+)+)\\.tar\\.(?:gz|bz2|xz)",
+    },
     version | default = "1.20",
     name = "automake-src-%{version}",
     tag = "Source",

@@ -2,6 +2,11 @@ let recipe = import "../recipe-lib.ncl" in
 
 fun pkgs =>
   let make_src = {
+    nvchecker = {
+      source = "regex",
+      url = "https://ftp.gnu.org/gnu/make/",
+      regex = "(?<![\\w.-])make-(\\d+(?:\\.\\d+)+)\\.tar\\.(?:gz|bz2|xz)",
+    },
     version | default = "4.4.1",
     name = "make-src-%{version}",
     tag = "Source",

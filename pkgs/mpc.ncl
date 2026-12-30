@@ -1,6 +1,11 @@
 fun pkgs =>
   # Configure version and hash through pkgs.mpc_src.
   let mpc_src = {
+    nvchecker = {
+      source = "regex",
+      url = "https://ftp.gnu.org/gnu/mpc/",
+      regex = "(?<![\\w.-])mpc-(\\d+(?:\\.\\d+)+)\\.tar\\.(?:gz|bz2|xz)",
+    },
     version | default = "1.4.1",
     name = "mpc-src-%{version}",
     tag = "Source",

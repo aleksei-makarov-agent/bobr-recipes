@@ -4,6 +4,11 @@
 # Configure version and hash through `pkgs.nettle_src`.
 fun pkgs =>
   let nettle_src = {
+    nvchecker = {
+      source = "regex",
+      url = "https://ftp.gnu.org/gnu/nettle/",
+      regex = "(?<![\\w.-])nettle-(\\d+(?:\\.\\d+)+)\\.tar\\.(?:gz|bz2|xz)",
+    },
     version | default = "4.0",
     name = "nettle-src-%{version}",
     tag = "Source",

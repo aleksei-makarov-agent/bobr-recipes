@@ -1,6 +1,11 @@
 fun pkgs =>
   # Configure version and hash through pkgs.gmp_src.
   let gmp_src = {
+    nvchecker = {
+      source = "regex",
+      url = "https://ftp.gnu.org/gnu/gmp/",
+      regex = "(?<![\\w.-])gmp-(\\d+(?:\\.\\d+)+)\\.tar\\.(?:gz|bz2|xz)",
+    },
     version | default = "6.3.0",
     name = "gmp-src-%{version}",
     tag = "Source",

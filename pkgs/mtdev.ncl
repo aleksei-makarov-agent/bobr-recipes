@@ -1,5 +1,10 @@
 fun pkgs =>
   let mtdev_src = {
+    nvchecker = {
+      source = "regex",
+      url = "https://bitmath.org/code/mtdev/",
+      regex = "(?<![\\w.-])mtdev-(\\d+(?:\\.\\d+)+)\\.tar\\.(?:gz|bz2|xz)",
+    },
     version | default = "1.1.7",
     name = "mtdev-src-%{version}",
     tag = "Source",

@@ -3,6 +3,11 @@ let recipe = import "../recipe-lib.ncl" in
 fun pkgs =>
   # Configure version and hash through pkgs.ncurses_src.
   let ncurses_src = {
+    nvchecker = {
+      source = "regex",
+      url = "https://invisible-mirror.net/archives/ncurses/",
+      regex = "(?<![\\w.-])ncurses-(\\d+(?:\\.\\d+)+)\\.tar\\.(?:gz|bz2|xz)",
+    },
     version | default = "6.6",
     name = "ncurses-src-%{version}",
     tag = "Source",

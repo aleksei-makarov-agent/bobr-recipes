@@ -6,6 +6,11 @@
 # Configure version and hash through `pkgs.libcanberra_src`.
 fun pkgs =>
   let libcanberra_src = {
+    nvchecker = {
+      source = "regex",
+      url = "https://0pointer.de/lennart/projects/libcanberra/",
+      regex = "(?<![\\w.-])libcanberra-(\\d+(?:\\.\\d+)+)\\.tar\\.(?:gz|bz2|xz)",
+    },
     version | default = "0.30",
     name = "libcanberra-src-%{version}",
     tag = "Source",

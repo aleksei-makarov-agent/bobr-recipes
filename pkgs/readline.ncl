@@ -1,6 +1,11 @@
 fun pkgs =>
   # Configure version and hash through pkgs.readline_src.
   let readline_src = {
+    nvchecker = {
+      source = "regex",
+      url = "https://ftp.gnu.org/gnu/readline/",
+      regex = "(?<![\\w.-])readline-(\\d+(?:\\.\\d+)+)\\.tar\\.(?:gz|bz2|xz)",
+    },
     version | default = "8.3",
     name = "readline-src-%{version}",
     tag = "Source",

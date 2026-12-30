@@ -1,6 +1,11 @@
 fun pkgs =>
   # Configure version and hash through pkgs.expect_src.
   let expect_src = {
+    nvchecker = {
+      source = "regex",
+      url = "https://sourceforge.net/projects/expect/best_release.json",
+      regex = "expect-?([0-9.]+)\\.tar\\.gz",
+    },
     version | default = "5.45.4",
     name = "expect-src-%{version}",
     tag = "Source",

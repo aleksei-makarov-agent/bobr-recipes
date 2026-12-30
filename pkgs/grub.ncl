@@ -1,5 +1,10 @@
 fun pkgs =>
   let grub_src = {
+    nvchecker = {
+      source = "regex",
+      url = "https://ftp.gnu.org/gnu/grub/",
+      regex = "(?<![\\w.-])grub-(\\d+(?:\\.\\d+)+)\\.tar\\.(?:gz|bz2|xz)",
+    },
     version | default = "2.14",
     name = "grub-src-%{version}",
     tag = "Source",

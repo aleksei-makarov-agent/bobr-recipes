@@ -1,5 +1,10 @@
 fun pkgs =>
   let inetutils_src = {
+    nvchecker = {
+      source = "regex",
+      url = "https://ftp.gnu.org/gnu/inetutils/",
+      regex = "(?<![\\w.-])inetutils-(\\d+(?:\\.\\d+)+)\\.tar\\.(?:gz|bz2|xz)",
+    },
     version | default = "2.8",
     name = "inetutils-src-%{version}",
     tag = "Source",

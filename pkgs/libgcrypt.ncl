@@ -5,6 +5,11 @@
 # Configure version and hash through `pkgs.libgcrypt_src`.
 fun pkgs =>
   let libgcrypt_src = {
+    nvchecker = {
+      source = "regex",
+      url = "https://gnupg.org/ftp/gcrypt/libgcrypt/",
+      regex = "(?<![\\w.-])libgcrypt-(\\d+(?:\\.\\d+)+)\\.tar\\.(?:gz|bz2|xz)",
+    },
     version | default = "1.12.5",
     name = "libgcrypt-src-%{version}",
     tag = "Source",

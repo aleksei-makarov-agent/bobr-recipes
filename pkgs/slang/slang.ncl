@@ -2,6 +2,11 @@ let recipe = import "../../recipe-lib.ncl" in
 
 fun pkgs =>
   let slang_src = {
+    nvchecker = {
+      source = "regex",
+      url = "https://www.jedsoft.org/releases/slang/",
+      regex = "(?<![\\w.-])slang-(\\d+(?:\\.\\d+)+)\\.tar\\.(?:gz|bz2|xz)",
+    },
     version | default = "2.3.3",
     name = "slang-src-%{version}",
     tag = "Source",

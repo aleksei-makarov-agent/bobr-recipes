@@ -9,6 +9,11 @@
 # Configure version and hash through `pkgs.samba_src`.
 fun pkgs =>
   let samba_src = {
+    nvchecker = {
+      source = "regex",
+      url = "https://download.samba.org/pub/samba/stable/",
+      regex = "(?<![\\w.-])samba-(\\d+(?:\\.\\d+)+)\\.tar\\.(?:gz|bz2|xz)",
+    },
     version | default = "4.25.4",
     name = "samba-src-%{version}",
     tag = "Source",

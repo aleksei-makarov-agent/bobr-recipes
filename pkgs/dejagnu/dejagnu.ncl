@@ -2,6 +2,11 @@ let recipe = import "../../recipe-lib.ncl" in
 
 fun pkgs =>
   let dejagnu_src = {
+    nvchecker = {
+      source = "regex",
+      url = "https://ftp.gnu.org/gnu/dejagnu/",
+      regex = "(?<![\\w.-])dejagnu-(\\d+(?:\\.\\d+)+)\\.tar\\.(?:gz|bz2|xz)",
+    },
     version | default = "1.6.3",
     name = "dejagnu-src-%{version}",
     tag = "Source",

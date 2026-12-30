@@ -2,6 +2,11 @@ let recipe = import "../recipe-lib.ncl" in
 
 fun pkgs =>
   let binutils_src = {
+    nvchecker = {
+      source = "regex",
+      url = "https://sourceware.org/pub/binutils/releases/",
+      regex = "(?<![\\w.-])binutils-(\\d+(?:\\.\\d+)+)\\.tar\\.(?:gz|bz2|xz)",
+    },
     version | default = "2.47",
     name = "binutils-src-%{version}",
     tag = "Source",

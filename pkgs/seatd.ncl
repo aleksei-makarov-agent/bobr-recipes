@@ -1,5 +1,10 @@
 fun pkgs =>
   let seatd_src = {
+    nvchecker = {
+      source = "regex",
+      url = "https://git.sr.ht/~kennylevinsen/seatd/refs",
+      regex = "/refs/(\\d+\\.\\d+\\.\\d+)\"",
+    },
     version | default = "0.9.3",
     name = "seatd-src-%{version}",
     tag = "Source",

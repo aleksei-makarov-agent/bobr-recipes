@@ -1,6 +1,11 @@
 fun pkgs =>
   # Configure version and hash through pkgs.intltool_src.
   let intltool_src = {
+    nvchecker = {
+      source = "regex",
+      url = "https://gstreamer.freedesktop.org/src/mirror/",
+      regex = "(?<![\\w.-])intltool-(\\d+(?:\\.\\d+)+)\\.tar\\.(?:gz|bz2|xz)",
+    },
     version | default = "0.51.0",
     name = "intltool-src-%{version}",
     tag = "Source",

@@ -20,6 +20,13 @@ fun pkgs =>
 
   # Configure version and hash through pkgs.nss_src.
   let nss_src = {
+    nvchecker = {
+      source = "regex",
+      url = "https://ftp.mozilla.org/pub/security/nss/releases/",
+      regex = "NSS_(\\d+(?:_\\d+)+)_RTM/",
+      from_pattern = "_",
+      to_pattern = ".",
+    },
     version | default = "3.135",
     name = "nss-src-%{version}",
     tag = "Source",

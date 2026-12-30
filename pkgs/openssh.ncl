@@ -9,6 +9,11 @@
 # Configure version and hash through `pkgs.openssh_src`.
 fun pkgs =>
   let openssh_src = {
+    nvchecker = {
+      source = "regex",
+      url = "https://cdn.openbsd.org/pub/OpenBSD/OpenSSH/portable/",
+      regex = "(?<![\\w.-])openssh-(\\d+\\.\\d+p\\d+)\\.tar\\.(?:gz|bz2|xz)",
+    },
     version | default = "10.7p2",
     name = "openssh-src-%{version}",
     tag = "Source",

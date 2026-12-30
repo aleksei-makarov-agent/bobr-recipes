@@ -1,5 +1,10 @@
 fun pkgs =>
   let libpipeline_src = {
+    nvchecker = {
+      source = "regex",
+      url = "https://download.savannah.gnu.org/releases/libpipeline/",
+      regex = "(?<![\\w.-])libpipeline-(\\d+(?:\\.\\d+)+)\\.tar\\.(?:gz|bz2|xz)",
+    },
     version | default = "1.5.8",
     name = "libpipeline-src-%{version}",
     tag = "Source",

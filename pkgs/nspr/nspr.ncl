@@ -5,6 +5,11 @@
 # Configure version and hash through `pkgs.nspr_src`.
 fun pkgs =>
   let nspr_src = {
+    nvchecker = {
+      source = "regex",
+      url = "https://ftp.mozilla.org/pub/nspr/releases/",
+      regex = "/v(\\d+(?:\\.\\d+)+)/",
+    },
     version | default = "4.41",
     name = "nspr-src-%{version}",
     tag = "Source",

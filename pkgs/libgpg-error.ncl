@@ -3,6 +3,11 @@
 # Configure version and hash through `pkgs.libgpg_error_src`.
 fun pkgs =>
   let libgpg_error_src = {
+    nvchecker = {
+      source = "regex",
+      url = "https://gnupg.org/ftp/gcrypt/libgpg-error/",
+      regex = "(?<![\\w.-])libgpg-error-(\\d+(?:\\.\\d+)+)\\.tar\\.(?:gz|bz2|xz)",
+    },
     version | default = "1.62",
     name = "libgpg-error-src-%{version}",
     tag = "Source",

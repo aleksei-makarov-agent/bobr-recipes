@@ -11,6 +11,11 @@ in
 
 fun pkgs =>
   let sqlite_src = {
+    nvchecker = {
+      source = "regex",
+      url = "https://www.sqlite.org/index.html",
+      regex = "Version (\\d+\\.\\d+\\.\\d+)",
+    },
     version | default = "3.55.0",
     release_year | default = "2026",
     name = "sqlite-src-%{version}",

@@ -2,6 +2,11 @@ let br = import "../build-rootfs.ncl" in
 
 fun pkgs =>
   let autoconf_src = {
+    nvchecker = {
+      source = "regex",
+      url = "https://ftp.gnu.org/gnu/autoconf/",
+      regex = "(?<![\\w.-])autoconf-(\\d+(?:\\.\\d+)+)\\.tar\\.(?:gz|bz2|xz)",
+    },
     version | default = "2.73",
     name = "autoconf-src-%{version}",
     tag = "Source",

@@ -29,6 +29,11 @@ fun pkgs =>
   in
 
   let glibc_src = {
+    nvchecker = {
+      source = "regex",
+      url = "https://ftp.gnu.org/gnu/glibc/",
+      regex = "(?<![\\w.-])glibc-(\\d+(?:\\.\\d+)+)\\.tar\\.(?:gz|bz2|xz)",
+    },
     version | default = "2.44",
     name = "glibc-src-%{version}",
     tag = "Source",
