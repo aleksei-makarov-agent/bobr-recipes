@@ -2,7 +2,6 @@ let recipe = import "../recipe-lib.ncl" in
 
 fun pkgs =>
   let systemd_src = {
-    # AGENTS: Check availability and refresh the systemd_man_pages_src hash.
     nvchecker = {
       source = "git",
       git = "https://github.com/systemd/systemd.git",
@@ -20,45 +19,26 @@ fun pkgs =>
   }
   in
 
-  let systemd_man_pages_src = {
-    version | default = pkgs.systemd_src.version,
-    name = "systemd-man-pages-src-%{version}",
-    tag = "Source",
-    object_hash | default = "24e499dd653c4ca1d9d1b9742587eb3d7bbb82f5d73c3ae4533086e76745594b",
-    origin = {
-      tag = "Http",
-      url = [
-        "https://anduin.linuxfromscratch.org/LFS/systemd-man-pages-%{version}.tar.xz",
-        "https://ftp2.osuosl.org/pub/blfs/conglomeration/systemd/systemd-man-pages-%{version}.tar.xz",
-      ],
-    },
-  }
-  in
-
-  let matching_version = fun source_version =>
-    fun man_pages_version =>
-      if source_version == man_pages_version then
-        source_version
-      else
-        std.fail_with "systemd: source version '%{source_version}' must match man pages version '%{man_pages_version}'"
-  in
-
   let systemd = {
-    name = "systemd-%{matching_version inputs.source.version inputs.man_pages.version}",
+    name = "systemd-%{inputs.source.version}",
     tag = "Meson",
     deps = {
       build = [
         pkgs.attr,
         pkgs.acl,
+        pkgs.docbook_xml,
+        pkgs.docbook_xsl,
         pkgs.gperf,
         pkgs.kmod,
         pkgs.libxcrypt,
+        pkgs.libxslt,
         pkgs.linux_pam,
         pkgs.openssl,
         pkgs.util_linux,
         # systemd's meson build renders templated sources with Jinja2 (no longer
         # bundled into the interpreter).
         pkgs.python_jinja2,
+        pkgs.python_lxml,
       ],
       runtime = [
         pkgs.c_runtime,
@@ -73,6 +53,9 @@ fun pkgs =>
       ],
     },
     config = {
+      env = {
+        XML_CATALOG_FILES = "/usr/share/xml/docbook/catalog.xml /usr/share/xml/docbook-xsl/catalog.xml",
+      },
       pre_configure = {
         name = "patch_udev_rules",
         run_as = "build-user",
@@ -101,7 +84,7 @@ fun pkgs =>
         "-Drpmmacrosdir=no",
         "-Dhomed=disabled",
         "-Duserdb=false",
-        "-Dman=disabled",
+        "-Dman=enabled",
         "-Dmode=release",
         # Build pam_systemd.so so logind registers a session at login (requires
         # linux-pam). Let systemd install its own /etc/pam.d/systemd-user (used
@@ -113,19 +96,19 @@ fun pkgs =>
         "-Dnobody-group=nogroup",
         "-Dsysupdate=disabled",
         "-Dukify=disabled",
-        "-Ddocdir=/usr/share/doc/systemd-%{matching_version inputs.source.version inputs.man_pages.version}",
+        "-Ddocdir=/usr/share/doc/systemd-%{inputs.source.version}",
       ],
       post_install = {
-        name = "install_man_pages_and_machine_id",
+        name = "install_machine_id_and_symlinks",
         run_as = "root",
         argv = [
           "/bin/sh",
           "-ec",
           m%"
-            install -vdm755 "/usr/share/man"
-            tar -xf "@{man_pages}" \
-                --no-same-owner --strip-components=1 \
-                -C "/usr/share/man"
+            # Meson silently skips the indices if lxml cannot be imported.
+            test -s /usr/share/man/man7/systemd.directives.7
+            test -s /usr/share/man/man7/systemd.index.7
+
             install -vdm755 "/etc"
             # Ship the special "uninitialized" marker rather than an empty file:
             # an empty /etc/machine-id is NOT treated as first boot, but the
@@ -147,7 +130,6 @@ fun pkgs =>
     },
     inputs = {
       source = pkgs.systemd_src,
-      man_pages = pkgs.systemd_man_pages_src,
     },
   }
   in
@@ -216,7 +198,6 @@ fun pkgs =>
   {
     include [
       systemd_src,
-      systemd_man_pages_src,
       systemd,
       systemd_libs,
       systemd_dev,
