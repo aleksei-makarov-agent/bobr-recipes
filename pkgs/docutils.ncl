@@ -5,6 +5,10 @@
 # Configure version and hash through `pkgs.docutils_src`.
 fun pkgs =>
   let docutils_src = {
+    nvchecker = {
+      source = "pypi",
+      pypi = "docutils",
+    },
     version | default = "0.23.2",
     name = "docutils-src-%{version}",
     tag = "Source",

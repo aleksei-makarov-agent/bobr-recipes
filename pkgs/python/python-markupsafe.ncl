@@ -3,6 +3,10 @@
 # build dep). setuptools backend. Build-only module.
 fun pkgs =>
   let python_markupsafe_src = {
+    nvchecker = {
+      source = "pypi",
+      pypi = "markupsafe",
+    },
     version | default = "3.0.4",
     name = "python-markupsafe-src-%{version}",
     tag = "Source",

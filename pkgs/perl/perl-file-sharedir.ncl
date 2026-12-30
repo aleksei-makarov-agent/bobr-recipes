@@ -1,5 +1,10 @@
 fun pkgs =>
   let perl_file_sharedir_src = {
+    nvchecker = {
+      source = "regex",
+      url = "https://fastapi.metacpan.org/v1/release/File-ShareDir",
+      regex = "\"archive\"\\s*:\\s*\"File-ShareDir-(\\d+(?:\\.\\d+)+)\\.tar\\.gz\"",
+    },
     version | default = "1.118",
     name = "perl-file-sharedir-src-%{version}",
     tag = "Source",

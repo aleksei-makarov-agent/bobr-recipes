@@ -6,6 +6,10 @@ fun pkgs =>
   let matching_version = cargo.matching_version "bobr-bundle-launcher" in
 
   let bobr_bundle_launcher_src = {
+    nvchecker = {
+      source = "cratesio",
+      cratesio = "bobr-bundle-launcher",
+    },
     version | default = "0.1.14",
     name = "bobr-bundle-launcher-src-%{version}",
     tag = "Source",

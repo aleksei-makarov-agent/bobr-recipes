@@ -2,6 +2,10 @@
 # templates. flit_core backend, MarkupSafe at runtime. Build-only module.
 fun pkgs =>
   let python_jinja2_src = {
+    nvchecker = {
+      source = "pypi",
+      pypi = "jinja2",
+    },
     version | default = "3.1.6",
     name = "python-jinja2-src-%{version}",
     tag = "Source",

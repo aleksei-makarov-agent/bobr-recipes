@@ -11,6 +11,10 @@ fun pkgs =>
   let matching_version = cargo.matching_version "cbindgen" in
 
   let cbindgen_src = {
+    nvchecker = {
+      source = "cratesio",
+      cratesio = "cbindgen",
+    },
     version | default = "0.29.4",
     name = "cbindgen-src-%{version}",
     tag = "Source",
