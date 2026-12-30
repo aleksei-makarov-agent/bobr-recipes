@@ -54,6 +54,13 @@ in
 
 fun pkgs =>
   let linux_src = {
+    # AGENTS: kernel.org can mark a final mainline release as latest_stable
+    # before it appears in the list of stable maintenance branches.
+    nvchecker = {
+      source = "regex",
+      url = "https://www.kernel.org/releases.json",
+      regex = "\"latest_stable\"\\s*:\\s*[{]\\s*\"version\"\\s*:\\s*\"([0-9.]+)\"",
+    },
     version | default = "7.3.11",
     name = "linux-src-%{version}",
     tag = "Source",

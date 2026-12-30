@@ -158,6 +158,10 @@ let SourceRecipe = {
   object_hash
     | String
     | doc "Declared payload object hash materialized from `origin`; `result_id` is derived later from `object_hash`.",
+  nvchecker
+    | { source | String, .. }
+    | optional
+    | doc "Native nvchecker entry for release discovery only; not a build input.",
   origin
     | SourceOrigin
     | optional

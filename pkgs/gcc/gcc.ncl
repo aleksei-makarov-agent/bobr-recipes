@@ -2,6 +2,11 @@ let recipe = import "../../recipe-lib.ncl" in
 
 fun pkgs =>
   let gcc_src = {
+    nvchecker = {
+      source = "regex",
+      url = "https://ftp.gnu.org/gnu/gcc/",
+      regex = "href=\"gcc-([0-9]+[.][0-9]+[.][0-9]+)/\"",
+    },
     version | default = "16.2.0",
     name = "gcc-src-%{version}",
     tag = "Source",

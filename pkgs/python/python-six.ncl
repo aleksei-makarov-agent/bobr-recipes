@@ -2,6 +2,10 @@
 # the build toolchain. setuptools backend. Build-only module.
 fun pkgs =>
   let python_six_src = {
+    nvchecker = {
+      source = "pypi",
+      pypi = "six",
+    },
     version | default = "1.17.0",
     name = "python-six-src-%{version}",
     tag = "Source",

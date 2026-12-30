@@ -2,6 +2,10 @@
 # ecosystem (meson imports it). flit_core backend. Build-only module.
 fun pkgs =>
   let python_packaging_src = {
+    nvchecker = {
+      source = "pypi",
+      pypi = "packaging",
+    },
     version | default = "26.4",
     name = "python-packaging-src-%{version}",
     tag = "Source",

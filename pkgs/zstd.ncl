@@ -2,6 +2,12 @@ let recipe = import "../recipe-lib.ncl" in
 
 fun pkgs =>
   let zstd_src = {
+    nvchecker = {
+      source = "github",
+      github = "meta/zstd",
+      use_latest_release = true,
+      prefix = "v",
+    },
     version | default = "1.6.0",
     name = "zstd-src-%{version}",
     tag = "Source",
