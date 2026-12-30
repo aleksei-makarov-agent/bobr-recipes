@@ -5,6 +5,10 @@ fun pkgs =>
   let matching_version = cargo.matching_version "cargo-c" in
 
   let cargo_c_src = {
+    nvchecker = {
+      source = "cratesio",
+      cratesio = "cargo-c",
+    },
     version | default = "0.10.28+cargo-0.101.0",
     name = "cargo-c-src-%{ref_version version}",
     tag = "Source",

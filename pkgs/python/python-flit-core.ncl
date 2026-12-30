@@ -3,6 +3,10 @@
 # it needs no other backend. Build-only module.
 fun pkgs =>
   let python_flit_core_src = {
+    nvchecker = {
+      source = "pypi",
+      pypi = "flit-core",
+    },
     version | default = "4.2.0",
     name = "python-flit-core-src-%{version}",
     tag = "Source",

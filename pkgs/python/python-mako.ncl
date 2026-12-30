@@ -2,6 +2,10 @@
 # setuptools backend, MarkupSafe at runtime. Build-only module.
 fun pkgs =>
   let python_mako_src = {
+    nvchecker = {
+      source = "pypi",
+      pypi = "mako",
+    },
     version | default = "1.4.3",
     name = "python-mako-src-%{version}",
     tag = "Source",

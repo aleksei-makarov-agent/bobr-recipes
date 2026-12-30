@@ -1,5 +1,10 @@
 fun pkgs =>
   let perl_class_inspector_src = {
+    nvchecker = {
+      source = "regex",
+      url = "https://fastapi.metacpan.org/v1/release/Class-Inspector",
+      regex = "\"archive\"\\s*:\\s*\"Class-Inspector-(\\d+(?:\\.\\d+)+)\\.tar\\.gz\"",
+    },
     version | default = "1.36",
     name = "perl-class-inspector-src-%{version}",
     tag = "Source",

@@ -2,6 +2,10 @@
 # backend. Build-only module.
 fun pkgs =>
   let python_wheel_src = {
+    nvchecker = {
+      source = "pypi",
+      pypi = "wheel",
+    },
     version | default = "0.48.0",
     name = "python-wheel-src-%{version}",
     tag = "Source",

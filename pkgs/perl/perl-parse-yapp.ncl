@@ -3,6 +3,11 @@
 # time. Build-only Perl module.
 fun pkgs =>
   let perl_parse_yapp_src = {
+    nvchecker = {
+      source = "regex",
+      url = "https://fastapi.metacpan.org/v1/release/Parse-Yapp",
+      regex = "\"archive\"\\s*:\\s*\"Parse-Yapp-(\\d+(?:\\.\\d+)+)\\.tar\\.gz\"",
+    },
     version | default = "1.21",
     name = "perl-parse-yapp-src-%{version}",
     tag = "Source",

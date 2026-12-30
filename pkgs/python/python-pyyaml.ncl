@@ -3,6 +3,10 @@
 # skipped rather than failing. setuptools backend. Build-only module.
 fun pkgs =>
   let python_pyyaml_src = {
+    nvchecker = {
+      source = "pypi",
+      pypi = "pyyaml",
+    },
     version | default = "6.0.5",
     name = "python-pyyaml-src-%{version}",
     tag = "Source",

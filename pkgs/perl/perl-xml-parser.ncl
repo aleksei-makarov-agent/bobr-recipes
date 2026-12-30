@@ -2,6 +2,11 @@
 # Build-only Perl module with a native expat dependency.
 fun pkgs =>
   let perl_xml_parser_src = {
+    nvchecker = {
+      source = "regex",
+      url = "https://fastapi.metacpan.org/v1/release/XML-Parser",
+      regex = "\"archive\"\\s*:\\s*\"XML-Parser-(\\d+(?:\\.\\d+)+)\\.tar\\.gz\"",
+    },
     version | default = "2.61",
     name = "perl-xml-parser-src-%{version}",
     tag = "Source",

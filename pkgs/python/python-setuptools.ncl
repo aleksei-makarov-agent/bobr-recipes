@@ -3,6 +3,10 @@
 # Build-only module.
 fun pkgs =>
   let python_setuptools_src = {
+    nvchecker = {
+      source = "pypi",
+      pypi = "setuptools",
+    },
     version | default = "84.2.1",
     name = "python-setuptools-src-%{version}",
     tag = "Source",
