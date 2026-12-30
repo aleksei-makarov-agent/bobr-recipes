@@ -8,6 +8,11 @@ let series = recipe.version_prefix 2 in
 
 fun pkgs =>
   let libsecret_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://gitlab.gnome.org/GNOME/libsecret.git",
+      include_regex = "\\d+(?:\\.\\d+)+",
+    },
     version | default = "0.21.8.2",
     name = "libsecret-src-%{version}",
     tag = "Source",

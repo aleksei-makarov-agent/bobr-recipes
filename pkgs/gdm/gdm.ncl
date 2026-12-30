@@ -13,6 +13,11 @@ fun pkgs =>
   let series = recipe.version_prefix 1 in
 
   let gdm_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://gitlab.gnome.org/GNOME/gdm.git",
+      include_regex = "\\d+(?:\\.\\d+)+",
+    },
     version | default = "51.2",
     name = "gdm-src-%{version}",
     tag = "Source",

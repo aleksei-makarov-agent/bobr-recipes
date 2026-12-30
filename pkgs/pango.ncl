@@ -6,6 +6,11 @@ let branch = recipe.version_prefix 2 in
 
 fun pkgs =>
   let pango_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://gitlab.gnome.org/GNOME/pango.git",
+      include_regex = "\\d+\\.(?!9\\d\\.)\\d*[02468]\\.\\d+",
+    },
     version | default = "1.58.3",
     name = "pango-src-%{version}",
     tag = "Source",

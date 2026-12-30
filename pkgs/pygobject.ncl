@@ -10,6 +10,11 @@ fun pkgs =>
   let series = recipe.version_prefix 2 in
 
   let pygobject_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://gitlab.gnome.org/GNOME/pygobject.git",
+      include_regex = "\\d+\\.\\d*[02468]\\.\\d+",
+    },
     version | default = "3.58.2",
     name = "pygobject-src-%{version}",
     tag = "Source",

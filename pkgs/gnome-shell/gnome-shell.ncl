@@ -10,6 +10,11 @@ let series = recipe.version_prefix 1 in
 
 fun pkgs =>
   let gnome_shell_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://gitlab.gnome.org/GNOME/gnome-shell.git",
+      include_regex = "\\d+(?:\\.\\d+)+",
+    },
     version | default = "51.2",
     name = "gnome-shell-src-%{version}",
     tag = "Source",

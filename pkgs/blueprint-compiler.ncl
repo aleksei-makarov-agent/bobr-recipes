@@ -7,6 +7,12 @@
 # Configure version and hash through `pkgs.blueprint_compiler_src`.
 fun pkgs =>
   let blueprint_compiler_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://gitlab.gnome.org/GNOME/blueprint-compiler.git",
+      include_regex = "v\\d+\\.\\d*[02468]\\.\\d+",
+      prefix = "v",
+    },
     version | default = "0.22.2",
     name = "blueprint-compiler-src-%{version}",
     tag = "Source",

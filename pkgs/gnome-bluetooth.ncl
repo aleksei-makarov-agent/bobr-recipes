@@ -8,6 +8,11 @@
 # Configure version and hash through `pkgs.gnome_bluetooth_src`.
 fun pkgs =>
   let gnome_bluetooth_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://gitlab.gnome.org/GNOME/gnome-bluetooth.git",
+      include_regex = "\\d+(?:\\.\\d+)+",
+    },
     version | default = "47.2",
     name = "gnome-bluetooth-src-%{version}",
     tag = "Source",

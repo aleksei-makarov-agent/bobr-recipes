@@ -10,6 +10,11 @@ fun pkgs =>
   let series = recipe.version_prefix 2 in
 
   let gnome_online_accounts_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://gitlab.gnome.org/GNOME/gnome-online-accounts.git",
+      include_regex = "\\d+\\.\\d*[02468]\\.\\d+",
+    },
     version | default = "3.58.1",
     name = "gnome-online-accounts-src-%{version}",
     tag = "Source",

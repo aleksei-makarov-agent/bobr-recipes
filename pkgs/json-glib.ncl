@@ -6,6 +6,11 @@ let branch = recipe.version_prefix 2 in
 
 fun pkgs =>
   let json_glib_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://gitlab.gnome.org/GNOME/json-glib.git",
+      include_regex = "\\d+\\.\\d*[02468]\\.\\d+",
+    },
     version | default = "1.10.8",
     name = "json-glib-src-%{version}",
     tag = "Source",

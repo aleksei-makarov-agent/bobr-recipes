@@ -4,6 +4,11 @@
 # Configure version and hash through `pkgs.gsound_src`.
 fun pkgs =>
   let gsound_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://gitlab.gnome.org/GNOME/gsound.git",
+      include_regex = "\\d+(?:\\.\\d+)+",
+    },
     version | default = "1.0.3",
     name = "gsound-src-%{version}",
     tag = "Source",

@@ -8,6 +8,11 @@ let branch = recipe.version_prefix 2 in
 
 fun pkgs =>
   let gtk4_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://gitlab.gnome.org/GNOME/gtk.git",
+      include_regex = "\\d+\\.\\d*[02468]\\.\\d+",
+    },
     version | default = "4.24.2",
     name = "gtk4-src-%{version}",
     tag = "Source",

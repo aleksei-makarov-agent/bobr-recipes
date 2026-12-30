@@ -10,6 +10,11 @@ fun pkgs =>
   let series = recipe.version_prefix 1 in
 
   let dconf_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://gitlab.gnome.org/GNOME/dconf.git",
+      include_regex = "\\d+(?:\\.\\d+)+",
+    },
     version | default = "51.0",
     name = "dconf-src-%{version}",
     tag = "Source",

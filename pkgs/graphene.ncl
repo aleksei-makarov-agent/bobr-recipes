@@ -5,6 +5,11 @@ let branch = recipe.version_prefix 2 in
 
 fun pkgs =>
   let graphene_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://github.com/ebassi/graphene.git",
+      include_regex = "\\d+(?:\\.\\d+)+",
+    },
     version | default = "1.10.8",
     name = "graphene-src-%{version}",
     tag = "Source",

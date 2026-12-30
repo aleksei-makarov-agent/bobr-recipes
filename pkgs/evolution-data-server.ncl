@@ -12,6 +12,11 @@ let series = recipe.version_prefix 2 in
 
 fun pkgs =>
   let evolution_data_server_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://gitlab.gnome.org/GNOME/evolution-data-server.git",
+      include_regex = "\\d+\\.\\d*[02468]\\.\\d+",
+    },
     version | default = "3.62.2",
     name = "evolution-data-server-src-%{version}",
     tag = "Source",

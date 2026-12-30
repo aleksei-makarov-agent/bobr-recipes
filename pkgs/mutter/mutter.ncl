@@ -9,6 +9,11 @@ let series = recipe.version_prefix 1 in
 
 fun pkgs =>
   let mutter_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://gitlab.gnome.org/GNOME/mutter.git",
+      include_regex = "\\d+(?:\\.\\d+)+",
+    },
     version | default = "51.2",
     name = "mutter-src-%{version}",
     tag = "Source",

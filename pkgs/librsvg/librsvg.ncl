@@ -9,6 +9,11 @@ fun pkgs =>
   let matching_version = cargo.matching_version "librsvg" in
 
   let librsvg_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://gitlab.gnome.org/GNOME/librsvg.git",
+      include_regex = "\\d+\\.\\d+\\.(?!9\\d)\\d+",
+    },
     version | default = "2.63.5",
     name = "librsvg-src-%{version}",
     tag = "Source",

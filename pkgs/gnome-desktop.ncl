@@ -9,6 +9,11 @@ let series = recipe.version_prefix 1 in
 
 fun pkgs =>
   let gnome_desktop_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://gitlab.gnome.org/GNOME/gnome-desktop.git",
+      include_regex = "\\d+(?:\\.\\d+)+",
+    },
     version | default = "51.0",
     name = "gnome-desktop-src-%{version}",
     tag = "Source",

@@ -6,6 +6,11 @@
 # Configure version and hash through `pkgs.vala_src`.
 fun pkgs =>
   let vala_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://gitlab.gnome.org/GNOME/vala.git",
+      include_regex = "\\d+\\.\\d*[02468]\\.\\d+",
+    },
     version | default = "0.56.19",
     name = "vala-src-%{version}",
     tag = "Source",

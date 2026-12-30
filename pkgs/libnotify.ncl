@@ -6,6 +6,11 @@
 # Configure version and hash through `pkgs.libnotify_src`.
 fun pkgs =>
   let libnotify_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://gitlab.gnome.org/GNOME/libnotify.git",
+      include_regex = "\\d+(?:\\.\\d+)+",
+    },
     version | default = "0.8.9",
     name = "libnotify-src-%{version}",
     tag = "Source",

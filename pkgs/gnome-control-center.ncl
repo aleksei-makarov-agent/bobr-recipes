@@ -13,6 +13,11 @@ fun pkgs =>
   let series = recipe.version_prefix 1 in
 
   let gnome_control_center_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://gitlab.gnome.org/GNOME/gnome-control-center.git",
+      include_regex = "\\d+(?:\\.\\d+)+",
+    },
     version | default = "51.2.1",
     name = "gnome-control-center-src-%{version}",
     tag = "Source",

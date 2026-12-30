@@ -5,6 +5,12 @@
 # Configure version and hash through `pkgs.librest_src`.
 fun pkgs =>
   let librest_src = {
+    # AGENTS: Newer archives are under sources/librest, not sources/rest.
+    nvchecker = {
+      source = "git",
+      git = "https://gitlab.gnome.org/GNOME/librest.git",
+      include_regex = "\\d+(?:\\.\\d+)+",
+    },
     version | default = "0.9.1",
     name = "rest-src-%{version}",
     tag = "Source",

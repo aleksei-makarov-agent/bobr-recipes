@@ -6,6 +6,11 @@ let branch = recipe.version_prefix 2 in
 
 fun pkgs =>
   let gdk_pixbuf_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://gitlab.gnome.org/GNOME/gdk-pixbuf.git",
+      include_regex = "\\d+\\.(?!9\\d\\.)\\d*[02468]\\.\\d+",
+    },
     version | default = "2.44.8",
     name = "gdk-pixbuf-src-%{version}",
     tag = "Source",

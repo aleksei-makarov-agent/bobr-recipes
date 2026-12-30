@@ -8,6 +8,11 @@ let branch = recipe.version_prefix 1 in
 
 fun pkgs =>
   let gsettings_desktop_schemas_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://gitlab.gnome.org/GNOME/gsettings-desktop-schemas.git",
+      include_regex = "\\d+(?:\\.\\d+)+",
+    },
     version | default = "51.0",
     name = "gsettings-desktop-schemas-src-%{version}",
     tag = "Source",
