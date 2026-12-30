@@ -1,5 +1,11 @@
 fun pkgs =>
   let libffi_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://github.com/libffi/libffi.git",
+      include_regex = "v\\d+(?:\\.\\d+)+",
+      prefix = "v",
+    },
     version | default = "3.8.3",
     name = "libffi-src-%{version}",
     tag = "Source",

@@ -4,6 +4,11 @@
 # Configure version and hash through `pkgs.libjpeg_turbo_src`.
 fun pkgs =>
   let libjpeg_turbo_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://github.com/libjpeg-turbo/libjpeg-turbo.git",
+      include_regex = "\\d+\\.(?!9\\d\\.)\\d+\\.(?!9\\d)\\d+",
+    },
     version | default = "3.2.2",
     name = "libjpeg-turbo-src-%{version}",
     tag = "Source",

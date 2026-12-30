@@ -1,5 +1,11 @@
 fun pkgs =>
   let libxkbcommon_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://github.com/xkbcommon/libxkbcommon.git",
+      include_regex = "xkbcommon-\\d+(?:\\.\\d+)+",
+      prefix = "xkbcommon-",
+    },
     version | default = "1.13.3",
     name = "libxkbcommon-src-%{version}",
     tag = "Source",

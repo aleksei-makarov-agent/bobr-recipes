@@ -1,5 +1,11 @@
 fun pkgs =>
   let rsync_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://github.com/RsyncProject/rsync.git",
+      include_regex = "v\\d+(?:\\.\\d+)+",
+      prefix = "v",
+    },
     # AGENTS: Since 3.5.1 the release signing key has changed; verify its
     # fingerprint against https://rsync.samba.org/download.html.
     version | default = "3.5.3",

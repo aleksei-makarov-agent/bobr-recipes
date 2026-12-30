@@ -5,6 +5,12 @@
 # Configure version and hash through `pkgs.libvorbis_src`.
 fun pkgs =>
   let libvorbis_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://github.com/xiph/vorbis.git",
+      include_regex = "v\\d+(?:\\.\\d+)+",
+      prefix = "v",
+    },
     version | default = "1.3.7",
     name = "libvorbis-src-%{version}",
     tag = "Source",

@@ -5,6 +5,12 @@ in
 
 fun pkgs =>
   let vim_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://github.com/vim/vim.git",
+      include_regex = "v\\d+(?:\\.\\d+)+",
+      prefix = "v",
+    },
     version | default = "9.2.1617",
     name = "vim-src-%{version}",
     tag = "Source",

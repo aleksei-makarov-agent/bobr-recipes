@@ -1,5 +1,11 @@
 fun pkgs =>
   let libarchive_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://github.com/libarchive/libarchive.git",
+      include_regex = "v\\d+(?:\\.\\d+)+",
+      prefix = "v",
+    },
     version | default = "3.8.12",
     name = "libarchive-src-%{version}",
     tag = "Source",

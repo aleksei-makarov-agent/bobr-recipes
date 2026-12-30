@@ -1,5 +1,11 @@
 fun pkgs =>
   let lz4_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://github.com/lz4/lz4.git",
+      include_regex = "v\\d+(?:\\.\\d+)+",
+      prefix = "v",
+    },
     version | default = "1.12.0",
     name = "lz4-src-%{version}",
     tag = "Source",

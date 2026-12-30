@@ -2,6 +2,12 @@ let recipe = import "../../recipe-lib.ncl" in
 
 fun pkgs =>
   let bibata_cursors_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://github.com/ful1e5/Bibata_Cursor.git",
+      include_regex = "v\\d+(?:\\.\\d+)+",
+      prefix = "v",
+    },
     version | default = "2.0.7",
     name = "bibata-cursors-src-%{version}",
     tag = "Source",

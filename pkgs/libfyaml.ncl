@@ -4,6 +4,13 @@
 # Configure version and hash through `pkgs.libfyaml_src`.
 fun pkgs =>
   let libfyaml_src = {
+    # AGENTS: A GitHub release marked stable can still be an RC (v1.0.0-rc2).
+    nvchecker = {
+      source = "git",
+      git = "https://github.com/pantoniou/libfyaml.git",
+      include_regex = "v\\d+(?:\\.\\d+)+",
+      prefix = "v",
+    },
     version | default = "0.9.6",
     name = "libfyaml-src-%{version}",
     tag = "Source",

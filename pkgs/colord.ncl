@@ -4,6 +4,11 @@
 # Configure version and hash through `pkgs.colord_src`.
 fun pkgs =>
   let colord_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://github.com/hughsie/colord.git",
+      include_regex = "\\d+(?:\\.\\d+)+",
+    },
     version | default = "1.4.8",
     name = "colord-src-%{version}",
     tag = "Source",

@@ -6,6 +6,12 @@
 # Configure version and hash through `pkgs.libpwquality_src`.
 fun pkgs =>
   let libpwquality_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://github.com/libpwquality/libpwquality.git",
+      include_regex = "libpwquality-\\d+(?:\\.\\d+)+",
+      prefix = "libpwquality-",
+    },
     version | default = "1.5.0",
     name = "libpwquality-src-%{version}",
     tag = "Source",

@@ -1,5 +1,10 @@
 fun pkgs =>
   let glmark2_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://github.com/glmark2/glmark2.git",
+      include_regex = "\\d+(?:\\.\\d+)+",
+    },
     version | default = "2023.01",
     name = "glmark2-src-%{version}",
     tag = "Source",

@@ -5,6 +5,12 @@
 # Configure version and hash through `pkgs.libndp_src`.
 fun pkgs =>
   let libndp_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://github.com/jpirko/libndp.git",
+      include_regex = "v\\d+(?:\\.\\d+)+",
+      prefix = "v",
+    },
     version | default = "1.9",
     name = "libndp-src-%{version}",
     tag = "Source",

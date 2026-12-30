@@ -1,5 +1,13 @@
 fun pkgs =>
   let json_c_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://github.com/json-c/json-c.git",
+      include_regex = "json-c-\\d+\\.\\d+-\\d+",
+      prefix = "json-c-",
+      from_pattern = "-.*",
+      to_pattern = "",
+    },
     version | default = "0.19",
     name = "json-c-src-%{version}",
     tag = "Source",

@@ -6,6 +6,11 @@
 # Configure version and hash through `pkgs.libsndfile_src`.
 fun pkgs =>
   let libsndfile_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://github.com/libsndfile/libsndfile.git",
+      include_regex = "\\d+(?:\\.\\d+)+",
+    },
     version | default = "1.2.2",
     name = "libsndfile-src-%{version}",
     tag = "Source",

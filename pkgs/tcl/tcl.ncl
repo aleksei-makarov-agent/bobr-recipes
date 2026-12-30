@@ -2,6 +2,14 @@ let recipe = import "../../recipe-lib.ncl" in
 
 fun pkgs =>
   let tcl_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://github.com/tcltk/tcl.git",
+      include_regex = "core-\\d+-\\d+-\\d+",
+      prefix = "core-",
+      from_pattern = "-",
+      to_pattern = ".",
+    },
     version | default = "9.1.0",
     name = "tcl-src-%{version}",
     tag = "Source",

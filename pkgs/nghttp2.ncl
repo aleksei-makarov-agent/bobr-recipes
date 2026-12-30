@@ -4,6 +4,12 @@
 # Configure version and hash through `pkgs.nghttp2_src`.
 fun pkgs =>
   let nghttp2_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://github.com/nghttp2/nghttp2.git",
+      include_regex = "v\\d+(?:\\.\\d+)+",
+      prefix = "v",
+    },
     version | default = "1.72.0",
     name = "nghttp2-src-%{version}",
     tag = "Source",

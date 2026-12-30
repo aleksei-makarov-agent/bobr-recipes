@@ -2,6 +2,14 @@ let recipe = import "../../recipe-lib.ncl" in
 
 fun pkgs =>
   let dejavu_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://github.com/dejavu-fonts/dejavu-fonts.git",
+      include_regex = "version_\\d+_\\d+",
+      prefix = "version_",
+      from_pattern = "_",
+      to_pattern = ".",
+    },
     version | default = "2.37",
     name = "dejavu-src-%{version}",
     tag = "Source",

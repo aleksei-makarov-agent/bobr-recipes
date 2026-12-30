@@ -9,6 +9,12 @@
 # Configure version and hash through `pkgs.udisks_src`.
 fun pkgs =>
   let udisks_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://github.com/storaged-project/udisks.git",
+      include_regex = "udisks-\\d+(?:\\.\\d+)+",
+      prefix = "udisks-",
+    },
     version | default = "2.12.1",
     name = "udisks-src-%{version}",
     tag = "Source",

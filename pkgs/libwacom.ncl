@@ -4,6 +4,12 @@
 # Configure version and hash through `pkgs.libwacom_src`.
 fun pkgs =>
   let libwacom_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://github.com/linuxwacom/libwacom.git",
+      include_regex = "libwacom-\\d+(?:\\.\\d+)+",
+      prefix = "libwacom-",
+    },
     version | default = "2.20.1",
     name = "libwacom-src-%{version}",
     tag = "Source",

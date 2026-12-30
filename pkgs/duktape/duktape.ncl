@@ -20,6 +20,12 @@ fun pkgs =>
   in
 
   let duktape_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://github.com/svaarala/duktape.git",
+      include_regex = "v\\d+(?:\\.\\d+)+",
+      prefix = "v",
+    },
     version | default = "2.7.0",
     name = "duktape-src-%{version}",
     tag = "Source",

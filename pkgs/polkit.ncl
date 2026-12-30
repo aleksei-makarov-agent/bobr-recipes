@@ -8,6 +8,11 @@
 # Configure version and hash through `pkgs.polkit_src`.
 fun pkgs =>
   let polkit_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://github.com/polkit-org/polkit.git",
+      include_regex = "\\d+(?:\\.\\d+)*",
+    },
     version | default = "128",
     name = "polkit-src-%{version}",
     tag = "Source",

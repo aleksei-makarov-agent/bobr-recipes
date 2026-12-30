@@ -3,6 +3,14 @@
 # Configure version and hash through `pkgs.popt_src`.
 fun pkgs =>
   let popt_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://github.com/rpm-software-management/popt.git",
+      include_regex = "popt-\\d+(?:\\.\\d+)+-release",
+      prefix = "popt-",
+      from_pattern = "-release",
+      to_pattern = "",
+    },
     version | default = "1.19",
     name = "popt-src-%{version}",
     tag = "Source",

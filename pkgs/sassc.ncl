@@ -5,6 +5,11 @@
 # Configure version and hash through `pkgs.sassc_src`.
 fun pkgs =>
   let sassc_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://github.com/sass/sassc.git",
+      include_regex = "\\d+(?:\\.\\d+)+",
+    },
     version | default = "3.6.2",
     name = "sassc-src-%{version}",
     tag = "Source",

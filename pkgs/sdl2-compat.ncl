@@ -1,5 +1,11 @@
 fun pkgs =>
   let sdl2_compat_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://github.com/libsdl-org/sdl2-compat.git",
+      include_regex = "release-\\d+(?:\\.\\d+)+",
+      prefix = "release-",
+    },
     version | default = "2.32.76",
     name = "sdl2-compat-src-%{version}",
     tag = "Source",

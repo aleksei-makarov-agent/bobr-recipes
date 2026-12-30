@@ -6,6 +6,12 @@
 # Configure version and hash through `pkgs.libical_src`.
 fun pkgs =>
   let libical_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://github.com/libical/libical.git",
+      include_regex = "v\\d+(?:\\.\\d+)+",
+      prefix = "v",
+    },
     version | default = "4.0.9",
     name = "libical-src-%{version}",
     tag = "Source",

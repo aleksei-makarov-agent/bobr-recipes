@@ -2,6 +2,12 @@ let recipe = import "../../recipe-lib.ncl" in
 
 fun pkgs =>
   let hwdata_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://github.com/vcrhonek/hwdata.git",
+      include_regex = "v\\d+(?:\\.\\d+)+",
+      prefix = "v",
+    },
     version | default = "0.414",
     name = "hwdata-src-%{version}",
     tag = "Source",
