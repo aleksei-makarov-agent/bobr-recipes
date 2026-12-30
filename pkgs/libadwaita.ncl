@@ -8,6 +8,11 @@ fun pkgs =>
   let series = recipe.version_prefix 2 in
 
   let libadwaita_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://gitlab.gnome.org/GNOME/libadwaita.git",
+      include_regex = "\\d+\\.\\d+\\.(?!9\\d)\\d+",
+    },
     version | default = "1.10.0",
     name = "libadwaita-src-%{version}",
     tag = "Source",

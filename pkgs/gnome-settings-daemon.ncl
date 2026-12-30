@@ -14,6 +14,11 @@ fun pkgs =>
   let series = recipe.version_prefix 1 in
 
   let gnome_settings_daemon_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://gitlab.gnome.org/GNOME/gnome-settings-daemon.git",
+      include_regex = "\\d+(?:\\.\\d+)+",
+    },
     version | default = "51.1",
     name = "gnome-settings-daemon-src-%{version}",
     tag = "Source",

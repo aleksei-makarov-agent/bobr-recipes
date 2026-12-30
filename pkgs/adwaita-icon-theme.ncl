@@ -9,6 +9,11 @@ let branch = recipe.version_prefix 1 in
 
 fun pkgs =>
   let adwaita_icon_theme_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://gitlab.gnome.org/GNOME/adwaita-icon-theme.git",
+      include_regex = "\\d+(?:\\.\\d+)+",
+    },
     version | default = "51.0",
     name = "adwaita-icon-theme-src-%{version}",
     tag = "Source",

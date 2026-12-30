@@ -6,6 +6,12 @@
 # Configure version and hash through `pkgs.libgweather_src`.
 fun pkgs =>
   let libgweather_src = {
+    # AGENTS: The old 40.0 tag predates the 4.x series.
+    nvchecker = {
+      source = "git",
+      git = "https://gitlab.gnome.org/GNOME/libgweather.git",
+      include_regex = "\\d+\\.\\d*[02468]\\.\\d+",
+    },
     version | default = "4.6.0",
     name = "libgweather-src-%{version}",
     tag = "Source",

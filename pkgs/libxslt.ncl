@@ -5,6 +5,12 @@
 # Configure version and hash through `pkgs.libxslt_src`.
 fun pkgs =>
   let libxslt_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://gitlab.gnome.org/GNOME/libxslt.git",
+      include_regex = "v\\d+(?:\\.\\d+)+",
+      prefix = "v",
+    },
     version | default = "1.1.45",
     name = "libxslt-src-%{version}",
     tag = "Source",

@@ -6,6 +6,11 @@
 # Configure version and hash through `pkgs.geocode_glib_src`.
 fun pkgs =>
   let geocode_glib_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://gitlab.gnome.org/GNOME/geocode-glib.git",
+      include_regex = "\\d+(?:\\.\\d+)+",
+    },
     version | default = "3.26.4",
     name = "geocode-glib-src-%{version}",
     tag = "Source",

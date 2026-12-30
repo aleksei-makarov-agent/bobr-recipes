@@ -15,6 +15,11 @@ fun pkgs =>
   let matching_version = cargo.matching_version "glycin" in
 
   let glycin_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://gitlab.gnome.org/GNOME/glycin.git",
+      include_regex = "\\d+(?:\\.\\d+)+",
+    },
     version | default = "2.2.6",
     name = "glycin-src-%{version}",
     tag = "Source",

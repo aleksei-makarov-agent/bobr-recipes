@@ -13,6 +13,11 @@ let branch = recipe.version_prefix 2 in
 
 fun pkgs =>
   let gobject_introspection_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://gitlab.gnome.org/GNOME/gobject-introspection.git",
+      include_regex = "\\d+\\.\\d*[02468]\\.\\d+",
+    },
     version | default = "1.86.0",
     name = "gobject-introspection-src-%{version}",
     tag = "Source",

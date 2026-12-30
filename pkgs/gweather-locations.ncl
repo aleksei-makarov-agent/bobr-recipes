@@ -8,6 +8,11 @@
 # Configure version and hash through `pkgs.gweather_locations_src`.
 fun pkgs =>
   let gweather_locations_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://gitlab.gnome.org/GNOME/gweather-locations.git",
+      include_regex = "\\d+(?:\\.\\d+)+",
+    },
     version | default = "2026.2",
     name = "gweather-locations-src-%{version}",
     tag = "Source",

@@ -3,6 +3,11 @@
 # Configure version and hash through `pkgs.libgudev_src`.
 fun pkgs =>
   let libgudev_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://gitlab.gnome.org/GNOME/libgudev.git",
+      include_regex = "\\d+",
+    },
     version | default = "238",
     name = "libgudev-src-%{version}",
     tag = "Source",

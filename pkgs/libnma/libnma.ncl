@@ -9,6 +9,11 @@
 # Configure version and hash through `pkgs.libnma_src`.
 fun pkgs =>
   let libnma_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://gitlab.gnome.org/GNOME/libnma.git",
+      include_regex = "\\d+(?:\\.\\d+)+",
+    },
     version | default = "1.10.6",
     name = "libnma-src-%{version}",
     tag = "Source",

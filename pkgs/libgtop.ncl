@@ -6,6 +6,13 @@ fun pkgs =>
   let series = recipe.version_prefix 2 in
 
   let libgtop_src = {
+    # AGENTS: The historical 3.18.0 tag is not a libgtop release line.
+    nvchecker = {
+      source = "git",
+      git = "https://gitlab.gnome.org/GNOME/libgtop.git",
+      include_regex = "\\d+(?:\\.\\d+)+",
+      ignored = "3.18.0",
+    },
     version | default = "2.41.5",
     name = "libgtop-src-%{version}",
     tag = "Source",

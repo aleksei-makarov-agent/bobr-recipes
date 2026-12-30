@@ -6,6 +6,12 @@ let branch = recipe.version_prefix 2 in
 
 fun pkgs =>
   let libxml2_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://gitlab.gnome.org/GNOME/libxml2.git",
+      include_regex = "v\\d+(?:\\.\\d+)+",
+      prefix = "v",
+    },
     version | default = "2.15.4",
     name = "libxml2-src-%{version}",
     tag = "Source",

@@ -10,6 +10,11 @@ fun pkgs =>
   let series = recipe.version_prefix 1 in
 
   let gnome_session_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://gitlab.gnome.org/GNOME/gnome-session.git",
+      include_regex = "\\d+(?:\\.\\d+)+",
+    },
     version | default = "51.0",
     name = "gnome-session-src-%{version}",
     tag = "Source",

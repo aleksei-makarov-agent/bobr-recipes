@@ -10,6 +10,11 @@ let series = recipe.version_prefix 2 in
 
 fun pkgs =>
   let gcr_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://gitlab.gnome.org/GNOME/gcr.git",
+      include_regex = "\\d+\\.\\d+\\.(?!9\\d)\\d+",
+    },
     version | default = "4.4.1",
     name = "gcr-src-%{version}",
     tag = "Source",
