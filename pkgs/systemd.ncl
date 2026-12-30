@@ -8,10 +8,10 @@ fun pkgs =>
       include_regex = "v\\d+(?:\\.\\d+)*",
       prefix = "v",
     },
-    version | default = "262.2",
+    version | default = "263",
     name = "systemd-src-%{version}",
     tag = "Source",
-    object_hash | default = "116432ee9dce9bfef4c7da7963c6de41899ab44197f2876ee99545707a5c7c1f",
+    object_hash | default = "0749f85aab882f95d0125077682276e4b3553af9e818ac10a8e16844f46c6851",
     origin = {
       tag = "Http",
       url = "https://github.com/systemd/systemd/archive/v%{version}/systemd-%{version}.tar.gz",
