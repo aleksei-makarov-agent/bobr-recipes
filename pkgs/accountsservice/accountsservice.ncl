@@ -7,6 +7,11 @@
 # Configure version and hash through `pkgs.accountsservice_src`.
 fun pkgs =>
   let accountsservice_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://gitlab.freedesktop.org/accountsservice/accountsservice.git",
+      include_regex = "\\d+(?:\\.\\d+)+",
+    },
     version | default = "26.27.3",
     name = "accountsservice-src-%{version}",
     tag = "Source",

@@ -1,5 +1,11 @@
 fun pkgs =>
   let libevdev_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://gitlab.freedesktop.org/libevdev/libevdev.git",
+      include_regex = "libevdev-\\d+(?:\\.\\d+)+",
+      prefix = "libevdev-",
+    },
     version | default = "1.14.0",
     name = "libevdev-src-%{version}",
     tag = "Source",

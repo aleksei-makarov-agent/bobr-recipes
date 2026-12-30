@@ -1,5 +1,12 @@
 fun pkgs =>
   let xkeyboard_config_src = {
+    # AGENTS: Check GitLab releases; the X.org archive can lag behind.
+    nvchecker = {
+      source = "git",
+      git = "https://gitlab.freedesktop.org/xkeyboard-config/xkeyboard-config.git",
+      include_regex = "xkeyboard-config-\\d+(?:\\.\\d+)+",
+      prefix = "xkeyboard-config-",
+    },
     version | default = "2.48",
     name = "xkeyboard-config-src-%{version}",
     tag = "Source",

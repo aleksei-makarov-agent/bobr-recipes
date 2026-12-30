@@ -2,6 +2,12 @@ let recipe = import "../recipe-lib.ncl" in
 
 fun pkgs =>
   let tar_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://git.savannah.gnu.org/git/tar.git",
+      include_regex = "v\\d+(?:\\.\\d+)+",
+      prefix = "v",
+    },
     version | default = "1.35",
     name = "tar-src-%{version}",
     tag = "Source",

@@ -12,6 +12,11 @@
 # Configure version and hash through `pkgs.libei_src`.
 fun pkgs =>
   let libei_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://gitlab.freedesktop.org/libinput/libei.git",
+      include_regex = "\\d+\\.\\d+\\.(?!9\\d)\\d+",
+    },
     version | default = "1.6.0",
     name = "libei-src-%{version}",
     tag = "Source",

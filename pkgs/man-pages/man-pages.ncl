@@ -2,6 +2,12 @@ let recipe = import "../../recipe-lib.ncl" in
 
 fun pkgs =>
   let man_pages_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://git.kernel.org/pub/scm/docs/man-pages/man-pages.git",
+      include_regex = "man-pages-\\d+(?:\\.\\d+)+",
+      prefix = "man-pages-",
+    },
     version | default = "6.21",
     name = "man-pages-src-%{version}",
     tag = "Source",

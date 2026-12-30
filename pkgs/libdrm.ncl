@@ -2,6 +2,12 @@ let recipe = import "../recipe-lib.ncl" in
 
 fun pkgs =>
   let libdrm_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://gitlab.freedesktop.org/mesa/drm.git",
+      include_regex = "libdrm-\\d+(?:\\.\\d+)+",
+      prefix = "libdrm-",
+    },
     version | default = "2.4.134",
     name = "libdrm-src-%{version}",
     tag = "Source",

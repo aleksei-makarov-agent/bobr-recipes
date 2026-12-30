@@ -2,6 +2,12 @@ let recipe = import "../recipe-lib.ncl" in
 
 fun pkgs =>
   let grep_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://git.savannah.gnu.org/git/grep.git",
+      include_regex = "v\\d+(?:\\.\\d+)+",
+      prefix = "v",
+    },
     version | default = "3.12",
     name = "grep-src-%{version}",
     tag = "Source",

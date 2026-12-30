@@ -3,6 +3,12 @@ let recipe = import "../recipe-lib.ncl" in
 fun pkgs =>
   # Configure version and hash through pkgs.acl_src.
   let acl_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://git.savannah.gnu.org/git/acl.git",
+      include_regex = "v\\d+(?:\\.\\d+)+",
+      prefix = "v",
+    },
     version | default = "2.4.0",
     name = "acl-src-%{version}",
     tag = "Source",

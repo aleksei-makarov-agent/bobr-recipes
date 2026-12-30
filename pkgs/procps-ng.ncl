@@ -1,6 +1,12 @@
 fun pkgs =>
   # Configure version and hash through pkgs.procps_ng_src.
   let procps_ng_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://gitlab.com/procps-ng/procps.git",
+      include_regex = "v\\d+(?:\\.\\d+)+",
+      prefix = "v",
+    },
     version | default = "4.0.8",
     name = "procps-ng-src-%{version}",
     tag = "Source",

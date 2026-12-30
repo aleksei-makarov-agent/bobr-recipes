@@ -1,5 +1,11 @@
 fun pkgs =>
   let erofs_utils_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://git.kernel.org/pub/scm/linux/kernel/git/xiang/erofs-utils.git",
+      include_regex = "v\\d+(?:\\.\\d+)+",
+      prefix = "v",
+    },
     version | default = "1.9.4",
     name = "erofs-utils-src-%{version}",
     tag = "Source",

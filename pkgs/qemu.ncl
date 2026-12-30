@@ -1,5 +1,11 @@
 fun pkgs =>
   let qemu_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://gitlab.com/qemu-project/qemu.git",
+      include_regex = "v\\d+(?:\\.\\d+)+",
+      prefix = "v",
+    },
     version | default = "11.2.0",
     name = "qemu-src-%{version}",
     tag = "Source",

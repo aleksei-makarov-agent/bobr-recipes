@@ -6,6 +6,12 @@
 # Configure version and hash through `pkgs.pulseaudio_src`.
 fun pkgs =>
   let pulseaudio_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://gitlab.freedesktop.org/pulseaudio/pulseaudio.git",
+      include_regex = "v\\d+(?:\\.\\d+)+",
+      prefix = "v",
+    },
     version | default = "17.0",
     name = "pulseaudio-src-%{version}",
     tag = "Source",

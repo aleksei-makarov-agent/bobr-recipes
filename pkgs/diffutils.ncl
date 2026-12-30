@@ -2,6 +2,12 @@ let recipe = import "../recipe-lib.ncl" in
 
 fun pkgs =>
   let diffutils_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://git.savannah.gnu.org/git/diffutils.git",
+      include_regex = "v\\d+(?:\\.\\d+)+",
+      prefix = "v",
+    },
     version | default = "3.12",
     name = "diffutils-src-%{version}",
     tag = "Source",

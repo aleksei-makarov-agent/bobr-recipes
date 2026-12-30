@@ -3,6 +3,12 @@ let recipe = import "../recipe-lib.ncl" in
 fun pkgs =>
   # Configure version and hash through pkgs.attr_src.
   let attr_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://git.savannah.gnu.org/git/attr.git",
+      include_regex = "v\\d+(?:\\.\\d+)+",
+      prefix = "v",
+    },
     version | default = "2.6.0",
     name = "attr-src-%{version}",
     tag = "Source",

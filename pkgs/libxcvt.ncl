@@ -5,6 +5,12 @@
 # Configure version and hash through `pkgs.libxcvt_src`.
 fun pkgs =>
   let libxcvt_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://gitlab.freedesktop.org/xorg/lib/libxcvt.git",
+      include_regex = "libxcvt-\\d+(?:\\.\\d+)+",
+      prefix = "libxcvt-",
+    },
     version | default = "0.1.3",
     name = "libxcvt-src-%{version}",
     tag = "Source",

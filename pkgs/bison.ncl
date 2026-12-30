@@ -2,6 +2,12 @@ let recipe = import "../recipe-lib.ncl" in
 
 fun pkgs =>
   let bison_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://git.savannah.gnu.org/git/bison.git",
+      include_regex = "v\\d+(?:\\.\\d+)+",
+      prefix = "v",
+    },
     version | default = "3.8.2",
     name = "bison-src-%{version}",
     tag = "Source",

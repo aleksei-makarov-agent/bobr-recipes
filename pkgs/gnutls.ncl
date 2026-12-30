@@ -8,6 +8,11 @@ fun pkgs =>
   let series = recipe.version_prefix 2 in
 
   let gnutls_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://gitlab.com/gnutls/gnutls.git",
+      include_regex = "\\d+(?:\\.\\d+)+",
+    },
     version | default = "3.8.14",
     name = "gnutls-src-%{version}",
     tag = "Source",

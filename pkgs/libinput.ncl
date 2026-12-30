@@ -1,5 +1,11 @@
 fun pkgs =>
   let libinput_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://gitlab.freedesktop.org/libinput/libinput.git",
+      include_regex = "\\d+(?:\\.\\d+)+",
+      exclude_regex = ".*\\.9\\d\\d",
+    },
     version | default = "1.33.1",
     name = "libinput-src-%{version}",
     tag = "Source",

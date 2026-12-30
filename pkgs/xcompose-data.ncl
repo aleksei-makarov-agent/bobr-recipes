@@ -2,6 +2,12 @@ let recipe = import "../recipe-lib.ncl" in
 
 fun pkgs =>
   let xcompose_data_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://gitlab.freedesktop.org/xorg/lib/libX11.git",
+      include_regex = "libX11-\\d+(?:\\.\\d+)+",
+      prefix = "libX11-",
+    },
     version | default = "1.8.14",
     name = "xcompose-data-src-%{version}",
     tag = "Source",

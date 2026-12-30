@@ -1,5 +1,10 @@
 fun pkgs =>
   let groff_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://git.savannah.gnu.org/git/groff.git",
+      include_regex = "\\d+(?:\\.\\d+)+",
+    },
     version | default = "1.25.0",
     name = "groff-src-%{version}",
     tag = "Source",

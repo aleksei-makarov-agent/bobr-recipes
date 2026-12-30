@@ -4,6 +4,12 @@ fun pkgs =>
   # Both stages share this Source unless an overlay replaces inputs.source
   # on one consumer. Version is recipe metadata, not a Source wire field.
   let gzip_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://git.savannah.gnu.org/git/gzip.git",
+      include_regex = "v\\d+(?:\\.\\d+)+",
+      prefix = "v",
+    },
     version | default = "1.15",
     name = "gzip-src-%{version}",
     tag = "Source",

@@ -12,6 +12,11 @@
 # Configure version and hash through `pkgs.networkmanager_src`.
 fun pkgs =>
   let networkmanager_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://gitlab.freedesktop.org/NetworkManager/NetworkManager.git",
+      include_regex = "\\d+\\.\\d*[02468]\\.\\d+",
+    },
     version | default = "1.58.1",
     name = "networkmanager-src-%{version}",
     tag = "Source",

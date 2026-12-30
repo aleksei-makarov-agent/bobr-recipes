@@ -1,5 +1,11 @@
 fun pkgs =>
   let texinfo_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://git.savannah.gnu.org/git/texinfo.git",
+      include_regex = "texinfo-\\d+(?:\\.\\d+)+",
+      prefix = "texinfo-",
+    },
     version | default = "7.3",
     name = "texinfo-src-%{version}",
     tag = "Source",

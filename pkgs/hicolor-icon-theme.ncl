@@ -3,6 +3,12 @@
 # Configure version and hash through `pkgs.hicolor_icon_theme_src`.
 fun pkgs =>
   let hicolor_icon_theme_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://gitlab.freedesktop.org/xdg/default-icon-theme.git",
+      include_regex = "v\\d+(?:\\.\\d+)+",
+      prefix = "v",
+    },
     version | default = "0.18",
     name = "hicolor-icon-theme-src-%{version}",
     tag = "Source",

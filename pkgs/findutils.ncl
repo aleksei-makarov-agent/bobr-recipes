@@ -2,6 +2,12 @@ let recipe = import "../recipe-lib.ncl" in
 
 fun pkgs =>
   let findutils_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://git.savannah.gnu.org/git/findutils.git",
+      include_regex = "v\\d+(?:\\.\\d+)+",
+      prefix = "v",
+    },
     version | default = "4.11.0",
     name = "findutils-src-%{version}",
     tag = "Source",

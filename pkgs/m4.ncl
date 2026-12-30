@@ -2,6 +2,12 @@ let recipe = import "../recipe-lib.ncl" in
 
 fun pkgs =>
   let m4_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://git.savannah.gnu.org/git/m4.git",
+      include_regex = "v\\d+(?:\\.\\d+)+",
+      prefix = "v",
+    },
     version | default = "1.4.21",
     name = "m4-src-%{version}",
     tag = "Source",

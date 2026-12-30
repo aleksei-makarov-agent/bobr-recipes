@@ -1,5 +1,10 @@
 fun pkgs =>
   let libdisplay_info_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://gitlab.freedesktop.org/emersion/libdisplay-info.git",
+      include_regex = "\\d+(?:\\.\\d+)+",
+    },
     version | default = "0.4.0",
     name = "libdisplay-info-src-%{version}",
     tag = "Source",

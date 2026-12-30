@@ -2,6 +2,12 @@ let recipe = import "../recipe-lib.ncl" in
 
 fun pkgs =>
   let coreutils_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://git.savannah.gnu.org/git/coreutils.git",
+      include_regex = "v\\d+(?:\\.\\d+)+",
+      prefix = "v",
+    },
     version | default = "9.13",
     name = "coreutils-src-%{version}",
     tag = "Source",

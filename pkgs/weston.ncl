@@ -1,5 +1,10 @@
 fun pkgs =>
   let weston_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://gitlab.freedesktop.org/wayland/weston.git",
+      include_regex = "\\d+\\.(?!9\\d\\.)\\d+\\.(?!9\\d)\\d+",
+    },
     version | default = "16.0.2",
     name = "weston-src-%{version}",
     tag = "Source",

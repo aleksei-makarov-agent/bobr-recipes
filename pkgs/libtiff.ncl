@@ -4,6 +4,12 @@
 # Configure version and hash through `pkgs.libtiff_src`.
 fun pkgs =>
   let libtiff_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://gitlab.com/libtiff/libtiff.git",
+      include_regex = "v\\d+(?:\\.\\d+)+",
+      prefix = "v",
+    },
     version | default = "4.7.2",
     name = "libtiff-src-%{version}",
     tag = "Source",

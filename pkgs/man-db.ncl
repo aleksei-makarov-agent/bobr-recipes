@@ -1,6 +1,11 @@
 fun pkgs =>
   # Configure version and hash through pkgs.man_db_src.
   let man_db_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://gitlab.com/man-db/man-db.git",
+      include_regex = "\\d+(?:\\.\\d+)+",
+    },
     version | default = "2.13.3",
     name = "man-db-src-%{version}",
     tag = "Source",

@@ -1,5 +1,10 @@
 fun pkgs =>
   let virglrenderer_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://gitlab.freedesktop.org/virgl/virglrenderer.git",
+      include_regex = "\\d+(?:\\.\\d+)+",
+    },
     version | default = "1.3.0",
     name = "virglrenderer-src-%{version}",
     tag = "Source",

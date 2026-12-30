@@ -2,6 +2,12 @@ let recipe = import "../recipe-lib.ncl" in
 
 fun pkgs =>
   let kmod_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://git.kernel.org/pub/scm/utils/kernel/kmod/kmod.git",
+      include_regex = "v\\d+(?:\\.\\d+)*",
+      prefix = "v",
+    },
     version | default = "34.4",
     name = "kmod-src-%{version}",
     tag = "Source",

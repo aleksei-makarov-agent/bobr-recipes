@@ -1,6 +1,12 @@
 fun pkgs =>
   # Configure version and hash through pkgs.iproute2_src.
   let iproute2_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://git.kernel.org/pub/scm/network/iproute2/iproute2.git",
+      include_regex = "v\\d+(?:\\.\\d+)+",
+      prefix = "v",
+    },
     version | default = "7.4.0",
     name = "iproute2-src-%{version}",
     tag = "Source",

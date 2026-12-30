@@ -2,6 +2,12 @@ let recipe = import "../recipe-lib.ncl" in
 
 fun pkgs =>
   let sed_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://git.savannah.gnu.org/git/sed.git",
+      include_regex = "v\\d+(?:\\.\\d+)+",
+      prefix = "v",
+    },
     version | default = "4.10",
     name = "sed-src-%{version}",
     tag = "Source",

@@ -1,5 +1,11 @@
 fun pkgs =>
   let mesa_demos_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://gitlab.freedesktop.org/mesa/demos.git",
+      include_regex = "mesa-demos-\\d+(?:\\.\\d+)+",
+      prefix = "mesa-demos-",
+    },
     version | default = "9.0.0",
     name = "mesa-demos-src-%{version}",
     tag = "Source",

@@ -8,6 +8,11 @@
 # Configure version and hash through `pkgs.geoclue_src`.
 fun pkgs =>
   let geoclue_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://gitlab.freedesktop.org/geoclue/geoclue.git",
+      include_regex = "\\d+(?:\\.\\d+)+",
+    },
     version | default = "2.8.2",
     name = "geoclue-src-%{version}",
     tag = "Source",

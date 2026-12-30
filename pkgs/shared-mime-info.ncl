@@ -4,6 +4,11 @@
 # Configure version and hash through `pkgs.shared_mime_info_src`.
 fun pkgs =>
   let shared_mime_info_src = {
+    nvchecker = {
+      source = "git",
+      git = "https://gitlab.freedesktop.org/xdg/shared-mime-info.git",
+      include_regex = "\\d+(?:\\.\\d+)+",
+    },
     version | default = "2.5.1",
     name = "shared-mime-info-src-%{version}",
     tag = "Source",
