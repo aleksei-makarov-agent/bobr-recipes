@@ -178,5 +178,6 @@ fun pkgs =>
   & (import "python-six.ncl") pkgs
   & (import "python-markupsafe.ncl") pkgs
   & (import "python-jinja2.ncl") pkgs
+  & (import "python-lxml.ncl") pkgs
   & (import "python-mako.ncl") pkgs
   & (import "python-pyyaml.ncl") pkgs
