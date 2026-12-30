@@ -2,6 +2,11 @@ let recipe = import "../recipe-lib.ncl" in
 
 fun pkgs =>
   let bash_src = {
+    nvchecker = {
+      source = "regex",
+      url = "https://ftp.gnu.org/gnu/bash/",
+      regex = "href=\"bash-([0-9]+[.][0-9]+)[.]tar[.]gz\"",
+    },
     version | default = "5.3",
     name = "bash-src-%{version}",
     tag = "Source",

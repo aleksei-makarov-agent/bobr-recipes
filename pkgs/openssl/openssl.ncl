@@ -3,6 +3,12 @@ let recipe = import "../../recipe-lib.ncl" in
 fun pkgs =>
   # Configure version and hash through pkgs.openssl_src.
   let openssl_src = {
+    nvchecker = {
+      source = "github",
+      github = "openssl/openssl",
+      use_latest_release = true,
+      prefix = "openssl-",
+    },
     version | default = "4.1.1",
     name = "openssl-src-%{version}",
     tag = "Source",

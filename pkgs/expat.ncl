@@ -1,6 +1,14 @@
 fun pkgs =>
   # Configure version and hash through pkgs.expat_src.
   let expat_src = {
+    nvchecker = {
+      source = "github",
+      github = "libexpat/libexpat",
+      use_latest_release = true,
+      prefix = "R_",
+      from_pattern = "_",
+      to_pattern = ".",
+    },
     version | default = "2.11.0",
     name = "expat-src-%{version}",
     tag = "Source",

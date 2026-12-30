@@ -9,6 +9,13 @@ let branch = recipe.version_prefix 2 in
 
 fun pkgs =>
   let glib_src = {
+    # AGENTS: Odd minor releases are development snapshots, including
+    # versions without a prerelease suffix.
+    nvchecker = {
+      source = "regex",
+      url = "https://download.gnome.org/sources/glib/cache.json",
+      regex = "glib-([0-9]+[.][0-9]*[02468][.][0-9]+)[.]tar[.]xz",
+    },
     version | default = "2.90.3",
     name = "glib-src-%{version}",
     tag = "Source",

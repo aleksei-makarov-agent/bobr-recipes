@@ -8,6 +8,12 @@ let br = import "../build-rootfs.ncl" in
 
 fun pkgs =>
   let ninja_src = {
+    nvchecker = {
+      source = "github",
+      github = "ninja-build/ninja",
+      use_latest_release = true,
+      prefix = "v",
+    },
     version | default = "1.13.2",
     name = "ninja-src-%{version}",
     tag = "Source",

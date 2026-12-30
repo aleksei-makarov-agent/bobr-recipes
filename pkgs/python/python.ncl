@@ -5,6 +5,11 @@ let br = import "../../build-rootfs.ncl" in
 # a pip-built wheel); the interpreter no longer bundles them.
 fun pkgs =>
   let python_src = {
+    nvchecker = {
+      source = "regex",
+      url = "https://www.python.org/downloads/source/",
+      regex = "Python-([0-9]+[.][0-9]+[.][0-9]+)[.]tar[.]xz",
+    },
     version | default = "3.15.3",
     name = "python-src-%{version}",
     tag = "Source",
