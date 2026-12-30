@@ -36,6 +36,7 @@
   import "dejagnu/dejagnu.ncl",
   import "dejavu/dejavu.ncl",
   import "diffutils.ncl",
+  import "docbook-xml.ncl",
   import "docutils.ncl",
   import "duktape/duktape.ncl",
   import "e2fsprogs/e2fsprogs.ncl",
