@@ -1,6 +1,6 @@
 fun pkgs =>
   let vulkan_tools_src = {
-    version | default = "1.4.370.0",
+    version | default = pkgs.vulkan_headers_src.version,
     name = "vulkan-tools-src-%{version}",
     tag = "Source",
     object_hash | default = "1fd217d1a7adc4dd224840bd4c606bd8d8423771ce98f7d6288baba2419fccc7",

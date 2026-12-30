@@ -7,6 +7,14 @@ let recipe = import "../recipe-lib.ncl" in
 
 fun pkgs =>
   let llvm_bin_src = {
+    # AGENTS: Refresh the libclc_src hash and match SPIRV-LLVM-Translator
+    # by major.minor. Read its headers pin from spirv-headers-tag.conf.
+    nvchecker = {
+      source = "git",
+      git = "https://github.com/llvm/llvm-project.git",
+      include_regex = "llvmorg-\\d+\\.\\d+\\.\\d+",
+      prefix = "llvmorg-",
+    },
     version | default = "23.1.8",
     name = "llvm-bin-src-%{version}",
     tag = "Source",

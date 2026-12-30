@@ -1,6 +1,6 @@
 fun pkgs =>
   let glslang_src = {
-    version | default = "1.4.370.0",
+    version | default = pkgs.vulkan_headers_src.version,
     name = "glslang-src-%{version}",
     tag = "Source",
     object_hash

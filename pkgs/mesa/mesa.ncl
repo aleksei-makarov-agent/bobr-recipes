@@ -1,5 +1,12 @@
 fun pkgs =>
   let mesa_src = {
+    # AGENTS: Check the exact venus-protocol version required by Mesa.
+    nvchecker = {
+      source = "git",
+      git = "https://gitlab.freedesktop.org/mesa/mesa.git",
+      include_regex = "mesa-\\d+(?:\\.\\d+)+",
+      prefix = "mesa-",
+    },
     version | default = "26.3.3",
     name = "mesa-src-%{version}",
     tag = "Source",

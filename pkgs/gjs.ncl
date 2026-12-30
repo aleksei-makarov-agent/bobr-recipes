@@ -13,6 +13,12 @@ let series = recipe.version_prefix 2 in
 
 fun pkgs =>
   let gjs_src = {
+    # AGENTS: On GJS updates check its required mozjs major and refresh that ESR.
+    nvchecker = {
+      source = "git",
+      git = "https://gitlab.gnome.org/GNOME/gjs.git",
+      include_regex = "\\d+\\.\\d*[02468]\\.\\d+",
+    },
     version | default = "1.90.2",
     name = "gjs-src-%{version}",
     tag = "Source",

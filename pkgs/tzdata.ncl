@@ -10,7 +10,7 @@ let recipe = import "../recipe-lib.ncl" in
 # release version.
 fun pkgs =>
   let tzcode_src = {
-    version | default = "2026f",
+    version | default = pkgs.tzdata_src.version,
     name = "tzcode-src-%{version}",
     tag = "Source",
     object_hash
@@ -24,6 +24,12 @@ fun pkgs =>
   in
 
   let tzdata_src = {
+    # AGENTS: Refresh the matching tzcode_src hash too.
+    nvchecker = {
+      source = "regex",
+      url = "https://data.iana.org/time-zones/tzdb/version",
+      regex = "^(\\d{4}[a-z])\\s*$",
+    },
     version | default = "2026f",
     name = "tzdata-src-%{version}",
     tag = "Source",
