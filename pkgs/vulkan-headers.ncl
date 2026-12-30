@@ -1,5 +1,13 @@
 fun pkgs =>
   let vulkan_headers_src = {
+    # AGENTS: Check the same vulkan-sdk tag for Vulkan-Loader, Vulkan-Tools,
+    # SPIRV-Headers, SPIRV-Tools and glslang. Refresh all six hashes.
+    nvchecker = {
+      source = "git",
+      git = "https://github.com/KhronosGroup/Vulkan-Headers.git",
+      include_regex = "vulkan-sdk-\\d+\\.\\d+\\.\\d+\\.\\d+",
+      prefix = "vulkan-sdk-",
+    },
     version | default = "1.4.370.0",
     name = "vulkan-headers-src-%{version}",
     tag = "Source",

@@ -2,6 +2,13 @@ let recipe = import "../recipe-lib.ncl" in
 
 fun pkgs =>
   let systemd_src = {
+    # AGENTS: Check availability and refresh the systemd_man_pages_src hash.
+    nvchecker = {
+      source = "git",
+      git = "https://github.com/systemd/systemd.git",
+      include_regex = "v\\d+(?:\\.\\d+)*",
+      prefix = "v",
+    },
     version | default = "262.2",
     name = "systemd-src-%{version}",
     tag = "Source",
@@ -14,7 +21,7 @@ fun pkgs =>
   in
 
   let systemd_man_pages_src = {
-    version | default = "262.2",
+    version | default = pkgs.systemd_src.version,
     name = "systemd-man-pages-src-%{version}",
     tag = "Source",
     object_hash | default = "24e499dd653c4ca1d9d1b9742587eb3d7bbb82f5d73c3ae4533086e76745594b",

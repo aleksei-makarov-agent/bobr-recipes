@@ -1,6 +1,6 @@
 fun pkgs =>
   let spirv_tools_src = {
-    version | default = "1.4.370.0",
+    version | default = pkgs.vulkan_headers_src.version,
     name = "spirv-tools-src-%{version}",
     tag = "Source",
     object_hash

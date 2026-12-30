@@ -9,6 +9,12 @@ let recipe = import "../recipe-lib.ncl" in
 # only appears in build rootfs closures.
 fun pkgs =>
   let rust_bin_src = {
+    # AGENTS: Refresh the matching rust_std_native_musl_src hash too.
+    nvchecker = {
+      source = "regex",
+      url = "https://static.rust-lang.org/dist/channel-rust-stable.toml",
+      regex = "\\[pkg\\.rust\\]\\s*version\\s*=\\s*\"(\\d+\\.\\d+\\.\\d+) ",
+    },
     version | default = "1.101.0",
     name = "rust-bin-src-%{version}",
     tag = "Source",

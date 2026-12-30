@@ -8,7 +8,7 @@ let recipe = import "../recipe-lib.ncl" in
 
 fun pkgs =>
   let libclc_src = {
-    version | default = "23.1.8",
+    version | default = pkgs.llvm_bin.inputs.source.version,
     name = "libclc-src-%{version}",
     tag = "Source",
     object_hash

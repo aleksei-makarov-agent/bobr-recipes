@@ -1,5 +1,7 @@
 fun pkgs =>
   let spirv_llvm_translator_src = {
+    # AGENTS: Follow llvm_bin_src and refresh spirv_headers_llvm_src from
+    # spirv-headers-tag.conf, not from the Vulkan SDK.
     version | default = "23.1.4",
     name = "spirv-llvm-translator-src-%{version}",
     tag = "Source",

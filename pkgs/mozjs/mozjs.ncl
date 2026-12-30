@@ -21,8 +21,8 @@ fun pkgs =>
   in
 
   let mozjs_src = {
-    # AGENTS: GJS requires a specific mozjs major version. Use the latest
-    # compatible release in that ESR branch, not necessarily the newest Firefox ESR.
+    # AGENTS: No independent nvchecker rule: GJS selects the mozjs major.
+    # Use the latest compatible release in that ESR branch.
     version | default = "140.17.0esr",
     name = "mozjs-src-%{version}",
     tag = "Source",
